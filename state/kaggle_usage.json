@@ -374,13 +374,14 @@
       "folder": "experiments/m3-dpo-iter",
       "kernel": "focarius/ember-m3-dpo-iter",
       "limit": 230,
-      "charged": 240,
+      "charged": 241,
       "source": "commit 7ce95e2, prediction 2d6129555e4d",
       "submitted": "2026-11-28T16:03:04+00:00",
-      "pending": true,
-      "status": "running",
+      "pending": false,
+      "status": "complete",
       "from_queue": true,
-      "id": "76120f7d6fce49e0b0239d0fd64ccd0b"
+      "id": "76120f7d6fce49e0b0239d0fd64ccd0b",
+      "finished": "2026-11-28T23:18:57+00:00"
     }
   ]
 }

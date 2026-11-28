@@ -86,3 +86,5 @@ ModuleNotFoundError: No module named 'six')
 - 2026-11-27 22:53 UTC `experiments/m3-dpo-iter/iter.py 230`: waiting, it needs 240 GPU minutes and 178 of the 1440 for the last 7 days are left
 - 2026-11-28 01:34 UTC `experiments/m3-dpo-iter/iter.py 230`: waiting, it needs 240 GPU minutes and 178 of the 1440 for the last 7 days are left
 - 2026-11-28 21:23 UTC `experiments/m3-dpo-iter/iter.py 230`: still running on Kaggle (focarius/ember-m3-dpo-iter); the next GPU run will collect it
+- 2026-11-28 23:19 UTC `experiments/m3-dpo-iter/iter.py 230` on Kaggle (focarius/ember-m3-dpo-iter): complete after about 241 min of GPU time (commit 7ce95e2, prediction 2d6129555e4d). Output: `experiments/m3-dpo-iter/gpu-output/`
+- 2026-11-28 23:19 UTC `experiments/m3-dpo-label/lab.py 275`: waiting, it needs 285 GPU minutes and 250 of the 1440 for the last 7 days are left

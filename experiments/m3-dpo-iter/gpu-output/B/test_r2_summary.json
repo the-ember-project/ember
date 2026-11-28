@@ -1,0 +1,25 @@
+{
+ "MIXR-BASE": {
+  "diff": -0.38,
+  "fixed": 126,
+  "broken": 131,
+  "p": 0.803
+ },
+ "bbh_date MIXR-BASE": null,
+ "acc": {
+  "BASE": 0.7225,
+  "MIXR": 0.7187
+ },
+ "bbh_date_acc": {
+  "BASE": 0.0,
+  "MIXR": 0.0
+ },
+ "n": {
+  "gsm8k": 1319,
+  "bbh_date": 0
+ },
+ "greedy_tok_per_q": {
+  "BASE": 235.4,
+  "MIXR": 222.6
+ }
+}
