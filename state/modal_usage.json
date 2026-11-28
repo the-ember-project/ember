@@ -12,6 +12,20 @@
       "minutes": 3,
       "status": "complete",
       "finished": "2026-11-28T05:06:04+00:00"
+    },
+    {
+      "line": "experiments/m3-soup-anchor/run.py 295",
+      "folder": "experiments/m3-soup-anchor",
+      "limit": 295,
+      "source": "commit 7ce95e2, prediction 59db4c4a5957",
+      "submitted": "2026-11-28T16:03:03+00:00",
+      "pending": false,
+      "dollars": 2.62,
+      "status": "complete",
+      "from_queue": true,
+      "id": "de6d67e1100e4e86ab347eb03c233492",
+      "minutes": 133,
+      "finished": "2026-11-28T18:16:13+00:00"
     }
   ]
 }

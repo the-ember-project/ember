@@ -1,1 +1,2 @@
 - 2026-11-28 05:06 UTC `(setup check)` on Modal (L4): complete after about 3 min, about $0.06 ($0.06 of $25 this month; a built-in check, not an experiment).
+- 2026-11-28 18:16 UTC `experiments/m3-soup-anchor/run.py 295` on Modal (L4): complete after about 133 min, about $2.62 ($2.68 of $28 this month; commit 7ce95e2, prediction 59db4c4a5957). Output: `experiments/m3-soup-anchor/gpu-output/`
