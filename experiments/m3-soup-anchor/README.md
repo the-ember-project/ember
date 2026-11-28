@@ -35,3 +35,23 @@ If the anchor arms are skipped by the time guard, A1/A2 are "not run", not fails
 Queued on Modal: `experiments/m3-soup-anchor/run.py 295`. Smoke pass of every phase on a tiny slice inside the job,
 then the full run. CPU smoke (0.5B, HF backend, tiny sizes, loosened thresholds via env) passed all phases, #50.
 **Back →** `python experiments/m3-soup-anchor/analyze.py`.
+
+## Results (Modal L4, 133 min, ~$2.62; analysed #51) — confirmatory
+Full GSM8K test, n=1319, greedy. BASE 69.75.
+| arm | acc | Δ vs BASE (fixed/broken, p) | tok/q |
+|---|---|---|---|
+| SOUP (mean of M1–M3, 1× inference) | **74.68** | +4.93 (137/72, p=8e-6) | 234 |
+| M1 | 74.30 | +4.55 (142/82, p=7e-5) | 237 |
+| M2 | 71.42 | +1.67 (139/117, p=0.19) | 261 |
+| M3 | 73.24 | +3.49 (139/93, p=0.003) | 212 |
+| A1 (anchor, matched M1) | 72.63 | +2.88 (114/76, p=0.007) | 220 |
+| A2 (anchor, matched M2) | 71.87 | +2.12 (121/93, p=0.065) | 241 |
+- V0 PASS (all three seeds in [+1, +6.5]).
+- **S1 PASS**: SOUP − mean(M) = +1.69 (pred +1.0). SOUP vs M1 +0.38 (p=0.74), vs M2 +3.26 (p=0.001), vs M3 +1.44 (p=0.16).
+- **S2 PASS** (SOUP ≥ best seed, by +0.38: a tie in practice). **S3 PASS** (+4.93, p=8e-6).
+- A1 FAIL: anchor breaks 84.5 vs MIXR 99.5 (ratio 0.85; needed ≤0.8). A2 FAIL: net −0.61 (A1 −1.67, A2 +0.45).
+  The anchor cuts breaks a little but cuts fixes more (114/121 vs 142/139): it damps the update overall.
+- Exploratory: ENS3 (3× inference) 76.95 > SOUP 74.68. Anchor set 1179 q, label precision 0.992.
+**Reading.** A weight soup of seeds removes the bad-seed risk (M2) at 1× inference cost: it matches the best seed
+and beats the average by +1.7. It does not reach the 3-model ensemble (−2.3). Use SOUP as the default MIXR recipe
+from now on (costs 3× training, which is cheap: 14 min/seed on an L4). Self-anchor: dropped.

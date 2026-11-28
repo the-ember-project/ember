@@ -87,3 +87,14 @@ gain as the middle one). Main cost: 8.7% of items all BASE samples got right get
 BASE's wrong vote answer: no imitation of vote errors. Changes are item-consistent across seeds; seeds disagree on
 ~16% of items; plurality of 3 seeds' greedy = 76.0 (≈ BASE G3). Ideas: anchor against AG breaks; seed soup.
 Related: Lin et al. 2605.19444 (TTRL gains = sharpening); ScPO 2411.04109 is the COT-majority DPO arm's precedent.
+
+## Iteration and soups: results (#51)
+- **m3-dpo-iter (confirmatory): a 2nd MIXR-DPO round does not compound.** 2 chains, 2000 fresh q/round, reference
+  reset to merged R1: R2−R1m −4.47 (p=3e-4) / −0.38. R1 at 2000 q +1.9/+2.4. Round-2 labels were *more* precise;
+  round-2 DPO margins grew 2–3× (over-optimisation against a sharper reference is my best guess, untested).
+  Unlike Iterative RPO (gold labels, larger models) — no compounding at 1.5B with self-labels in this form.
+- **m3-soup-anchor (confirmatory): seed soup works.** Exact mean of 3 MIXR seed LoRA deltas: 74.68 vs seeds
+  74.3/71.4/73.2 (S1 +1.69 over mean; = best seed), +4.93 over BASE (p=8e-6), 1× inference. 3-model ensemble 76.95.
+  Self-anchor NLL on own all-agree greedy CoT: breaks −15% but fixes −18%, net −0.6 → dropped.
+  Matches model-soup literature (Wortsman 2203.05482): averaging fine-tunes from one init beats the average member.
+- Next: m3-dpo-data (all 7473 train q in one round vs 3000; 2-seed soups; mix7 on soup = M5 check).

@@ -22,13 +22,15 @@
 - Gridwalk PAL gain needs the demo's domain solver (two neutral demos fail); out of M2. In-context memory: null.
 
 ## Next steps (in order)
-1. **m3-dpo-iter queued on Kaggle (`iter.py 230`, #45):** does label-free MIXR-DPO compound over a 2nd round?
-   2 chains (A, B), 2000 train q per round, round 2 from merged R1 on fresh q. I1 mean R2−R1m ≥+1 & both >0 (pred
-   +1.2, PASS ~55%); I2 both p<.05 (pred FAIL); I3 R2−BASE ≥+5 (pred +4.5 FAIL); I4 R1 replication at 2000 q.
-   Needs ~230 GPU min (window frees ~220 by 11-27 17:00, ~515 by 11-28 20:00). **Back →** `python experiments/m3-dpo-iter/analyze.py`.
-   If I1 PASS: data-matched control (1 round on 4000 q) to separate iteration from data, then round 3.
-2. **Done #45:** m3-dpo-rep (M3 met, mean +3.8, 3 seeds); gsm8k-orm cap-fix H2u FAIL (−4.8). GSM8K test greedy: 3B 85.2 vs MIXR-1.5B ~73.5.
-3. **m3-dpo-label queued on Kaggle (`lab.py 220`, #46), behind m3-dpo-iter:** same 3000 train q; arms MIXR (4th seed),
+1. **Done #51: m3-dpo-iter** — I1 FAIL: 2nd round R2−R1m −4.5/−0.4 (reference reset to R1m); I4 PASS (R1 +2.2 at 2000 q).
+   M6 not met in this form. **m3-soup-anchor** — S1–S3 PASS: SOUP of 3 seeds 74.68 (+4.93, +1.69 over seed mean, 1×
+   inference); anchor A1/A2 FAIL (dropped). SOUP is now the default recipe.
+2. **m3-dpo-data queued on Modal (`run.py 270`, #51):** all 7473 train q in ONE round (reference BASE) vs first 3000,
+   2 seeds each, 2-seed soups SOUPL/SOUPS, mix7 on SOUPL+BASE. D1 mean(L)−mean(S) ≥+1 & SOUPL>SOUPS (pred +1.0, ~45%);
+   D2 SOUPL−BASE ≥+5 p<.01; D3 SOUPS−mean(S) ≥+0.5; D4 mix7(SOUPL) ≥83.2 ≤1377 tok/q (pred 80.5 FAIL); D5 mix7 gain ≥+2.
+   **Back →** `python experiments/m3-dpo-data/analyze.py`. D1 PASS → add unlabeled GSM-style questions from other
+   sources. M6 retry options (if worth it): round 2 keeping BASE reference / lower lr / soup-then-iterate.
+3. **m3-dpo-label queued on Kaggle (`lab.py 275`, #46), next in line (needs 285 min; window frees ~11-29):** same 3000 train q; arms MIXR (4th seed),
    GOLD (label ceiling), T3D (chosen = 3B-teacher CoT agreeing with 3B vote, rejected = 1.5B's own; no gold; 2 seeds).
    L1 GOLD−MIXR ≥+2 & p<.05 (pred +1.0/+1.5, FAIL); L2 mean T3D−MIXR ≥+2 both >0 (pred +1.0, FAIL); L3 T3D−BASE ≥+3
    each p<.05 (pred PASS); L4 best T3D ≥ 3B greedy −2 = 83.2 (pred FAIL). **Back →** `python experiments/m3-dpo-label/analyze.py`.
@@ -37,15 +39,7 @@
    V1 M5: both T3D seeds' mix7 ≥ 83.2 at ≤1377 tok/q (pred ~80.5, FAIL); V2 mix7(MIXR)−mix7(BASE) ≥+2 p<.05 (pred +1.5);
    V3 mix7(BASE)−greedy ≥+5 (pred PASS). Queue limit 275 min. Also fixed an empty-arm crash in build_pairs.
    If V1 FAILs by >2: next M5 lever is more distillation data (all 7.4k train q, 3B-vote labels) rather than more voters.
-4. **Done #47:** m3-dpo-mech (analysis of 3 MIXR seeds by BASE-sample strata): P1–P3 PASS, P4 FAIL. Gain = +136 fixed
-   −85 broken/seed; breaks of all-agree-correct items (8.7%) are the main cost; no imitation of vote errors; ENS3 of seeds
-   76.0. Candidate GPU arms after the queue: (a) DPO + SFT/KL anchor on own agreed-correct outputs to cut AG breaks,
-   (b) weight soup of 2–3 MIXR seed adapters (1× inference). Pick by whether m3-dpo-label shows labels or content matter.
-4b. **m3-soup-anchor queued on Modal (`run.py 295`, #50, first Modal job):** one gen, 3 MIXR seeds sharing it (M1–M3),
-   SOUP = exact mean of their LoRA deltas (rank-64 LoRA, 1× inference), ANCH = MIXR + NLL on own greedy CoT of all-agree
-   train q (A1/A2 matched to M1/M2, run only if time allows). S1 SOUP−mean(M) ≥+1 (pred +1.0, ~50%); S2 SOUP ≥ best M;
-   S3 SOUP−BASE ≥+4 p<.01; A1 ANCH breaks ≤0.8× MIXR; A2 ANCH net ≥ MIXR +0.5 (pred FAIL). **Back →**
-   `python experiments/m3-soup-anchor/analyze.py`. If S1 passes: soup the label job's arms too / soup + mix7 for M5.
+4. Done #47: m3-dpo-mech (gain = +136 fixed −85 broken/seed). Done #51: soup works, anchor doesn't.
 5. **Done #49:** mix7-earlystop (analysis): lossless PAL-first stopping gives identical mix7 answers at 0.72× tokens
    (1113 → 804 tok/q on mixvote2; E1 FAIL 18.8% in list order, E2 PASS). Apply to m3-dpo-label arms if mix7 > 1377 tok/q.
    Thread 4: Modal approved #50 (one L4/job, ≤300 min, ~$28/mo ≈ +10–15% throughput; main value: no Kaggle quota wait).

@@ -33,3 +33,19 @@ Primary comparison is R2 vs R1m on the same test items (paired sign test), per c
 - Exploratory: pair counts and label precision per round (train_stats), PAL exec/agreement in round 2, response length.
 - Reading: I1 PASS → the label-free loop compounds at least once at 1.5B; next is a 3rd round / data-matched control
   (one round on 4000 q) to separate iteration from data. I1 FAIL with pairs ≥500 → one round captures the gain.
+
+## Results (Kaggle 2×T4, 241 min; analysed #51) — confirmatory
+Full GSM8K test, n=1319, greedy. Validity: BASE 69.67 ✓; merge |R1m−R1| 0.15 ✓; parsed 100% ✓; round-2 pairs 1047/1076 ✓.
+| chain | R1−BASE | R2−R1m | R2−BASE |
+|---|---|---|---|
+| A | +1.90 (123/98, p=0.11) | **−4.47** (101/160, p=3e-4) | −2.73 (p=0.036) |
+| B | +2.43 (127/95, p=0.037) | −0.38 (126/131, p=0.80) | +2.20 (p=0.069) |
+- **I1 FAIL** (mean R2−R1m −2.43, pred +1.2). I2 FAIL. I3 FAIL (mean R2−BASE −0.27). **I4 PASS** (mean R1−BASE +2.16).
+- Round-2 label precision was *higher* than round 1 (MIXR 0.947/0.958 vs 0.937/0.914), so worse labels don't explain it.
+  Round-2 DPO reached larger reward margins (final logratio margin 3.6/3.9 vs 1.3/2.3 in round 1): the sharper R1m
+  model separates its own pairs more easily and moves further from its new reference. Boxed answers rose 442 → 716
+  in chain A, but broken items' tails show ordinary reasoning errors, not format failures. Response length unchanged.
+**Reading.** With this recipe (fresh LoRA, reference reset to R1m, same lr/β), a second label-free round does not
+compound and can hurt badly (one chain −4.5). M6 not met in this form. Not tested: keeping the BASE reference in round 2,
+lower lr, or soup-then-iterate. More data in a single round (reference = BASE) is the cleaner way to use more
+questions: tested in m3-dpo-data.

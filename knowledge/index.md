@@ -21,6 +21,6 @@ needs demo's solver: gridwalk-fairpal 2.5%, gridwalk-analogpal 4.5%), gridwalk2-
 math-verify (1.7B ORM WSC8 +5.0 over SC8; −4.4 vs 3B; voters.py), math-select / math-selfverify / math-conf (no selector beats SC/ORM).
 **Training (M3/M5/M6):** m3-selfdistill (SFT null), m3-dpo (GOLD +5.5, COT-maj +3.1), m3-dpo2/3 (MIXR +4.2/+5.3 on held-out train),
 m3-vs-3b, m3-stack (MIXR +3.3 on full test; G3(MIXR) −7.6 vs 3B), m3-dpo-rep (+2.9/+5.3 → M3 met), **m3-dpo-mech** (#47 gain mechanism),
-m3-dpo-iter (2nd round, queued), m3-dpo-label (GOLD vs MIXR vs 3B-teacher T3D, queued), m3-soup-anchor (seed soup + self-anchor, Modal, queued), m3-gridwalk (+16.8), m3-gw-iter (R2>R1),
+m3-dpo-iter (2nd round: −4.5/−0.4, no compounding), m3-dpo-label (GOLD vs MIXR vs 3B-teacher T3D, queued), m3-soup-anchor (3-seed soup +4.9, +1.7 over seed mean; anchor null), m3-dpo-data (7473 vs 3000 q, soups, mix7; Modal queued), m3-gridwalk (+16.8), m3-gw-iter (R2>R1),
 m3-gw-eq, m3-math (format), m3-math-stack (DPO +0.8), m3-grpo (pilot), m3-grpo-main (MAJ +3.8, GOLD +1.6), m3-grpo-rep (MAJ +3.0/+1.1),
 m3-grpo-orm (RM reward +1.5/+2.2; M5 −4.6), m3-grpo-unsloth (speed test).

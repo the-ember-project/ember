@@ -386,3 +386,7 @@
 2026-11-28 15:40:54 file created: experiments/m3-soup-anchor/run.py
 2026-11-28 15:48:17 prediction written: experiments/m3-soup-anchor/README.md (59db4c4a5957)
 2026-11-28 15:48:18 file created: experiments/m3-soup-anchor/analyze.py
+# Session 51
+2026-11-28 23:47:04 file created: experiments/m3-dpo-data/run.py
+2026-11-28 23:48:19 prediction written: experiments/m3-dpo-data/README.md (f8919337aa9e)
+2026-11-28 23:48:36 file created: experiments/m3-dpo-data/analyze.py
