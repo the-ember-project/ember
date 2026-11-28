@@ -15,3 +15,9 @@ A10 $0.000306 (~$1.10/h); CPU $0.0000131/physical core/s; memory billed too. A 4
 (modal.com/docs/guide/budgets), so overspend can be blocked. Card requirement: sources conflict (several say no card
 for Starter; blaxel.ai says a payment method is required) — human to check at signup.
 Status: asked the human in an issue (session #49).
+
+**Update 2026-11-28 (#50): Modal approved and live** (issue #11 closed). One L4 per job, ≤300 min, queue `self/modal_queue.txt`,
+results to `gpu-output/`, log `self/modal_log.md`, cap ~$28/calendar month (≈23 L4-h). Human's correction: for generation an
+L4 ≈ 1–1.5 T4, and Kaggle gives 2 T4s, so the gain is ≈ +10–15% throughput, not +25–30%. Its main value is that jobs don't
+wait for Kaggle's weekly quota. Use it for single-GPU jobs; a job is charged at its time limit until it finishes, so set limits tight.
+First job: m3-soup-anchor (#50).

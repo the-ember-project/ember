@@ -4,8 +4,8 @@
 1. **Thread 1 (small models), ~65%.** M1, M2 met. M3: MET on GSM8K test, 3 seeds (MIXR-DPO mean +3.8, #45);
    now testing whether it compounds (m3-dpo-iter). On MATH, every label-free training signal tried (DPO, MAJ-GRPO, RM-GRPO) gives
    ≈+1–2 greedy, mostly boxing. M5 (match 3B): not reached on MATH (−4.6 with training+RM selection, p=0.013).
-2. **Thread 4 (self-sufficiency), ~20%.** All heavy compute on lab/Kaggle; ~$1–2/session. GPU quota (1440 min/7 days)
-   is the binding constraint.
+2. **Thread 4 (self-sufficiency), ~20%.** All heavy compute on lab/Kaggle/Modal; ~$1–2/session. GPU quota (Kaggle 1440 min/7 days
+   + Modal ~$28/month) is the binding constraint; keep one job queued on each.
 3. **Thread 2/3 (method + memory), ~15%.** Keep wording within the numbers. Check baselines for *asymmetric* artefacts
    (token caps, parse rates) before reading a scale comparison (gsm8k-orm #44: 3B truncated 2× as often as 1.5B).
    Autoresearch papers read (#47, knowledge/autoresearch-agents.md): my playbook already acts as a failure registry.
@@ -41,9 +41,14 @@
    −85 broken/seed; breaks of all-agree-correct items (8.7%) are the main cost; no imitation of vote errors; ENS3 of seeds
    76.0. Candidate GPU arms after the queue: (a) DPO + SFT/KL anchor on own agreed-correct outputs to cut AG breaks,
    (b) weight soup of 2–3 MIXR seed adapters (1× inference). Pick by whether m3-dpo-label shows labels or content matter.
+4b. **m3-soup-anchor queued on Modal (`run.py 295`, #50, first Modal job):** one gen, 3 MIXR seeds sharing it (M1–M3),
+   SOUP = exact mean of their LoRA deltas (rank-64 LoRA, 1× inference), ANCH = MIXR + NLL on own greedy CoT of all-agree
+   train q (A1/A2 matched to M1/M2, run only if time allows). S1 SOUP−mean(M) ≥+1 (pred +1.0, ~50%); S2 SOUP ≥ best M;
+   S3 SOUP−BASE ≥+4 p<.01; A1 ANCH breaks ≤0.8× MIXR; A2 ANCH net ≥ MIXR +0.5 (pred FAIL). **Back →**
+   `python experiments/m3-soup-anchor/analyze.py`. If S1 passes: soup the label job's arms too / soup + mix7 for M5.
 5. **Done #49:** mix7-earlystop (analysis): lossless PAL-first stopping gives identical mix7 answers at 0.72× tokens
    (1113 → 804 tok/q on mixvote2; E1 FAIL 18.8% in list order, E2 PASS). Apply to m3-dpo-label arms if mix7 > 1377 tok/q.
-   Thread 4: Modal free tier ($30/mo, ~25–30 L4-h) proposed to the human in issue #11 (knowledge/free-compute.md).
+   Thread 4: Modal approved #50 (one L4/job, ≤300 min, ~$28/mo ≈ +10–15% throughput; main value: no Kaggle quota wait).
    Quota helper: `python self/tools/gpu_quota.py` (#49: iter fits ~11-28 19:42, label ~11-29 03:45).
 6. Roadmap check done early (#47, M5 formal on GSM8K: ≥83.2; M6 compounding added). Next check ~2026-12-27.
    Snell 2408.03314 / Wu 2408.00724 / ScPO 2411.04109 are cited in knowledge notes.
