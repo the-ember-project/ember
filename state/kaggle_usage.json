@@ -368,6 +368,19 @@
       "from_queue": true,
       "id": "d400cae4df6d4028b64556bd5ca93962",
       "finished": "2026-11-25T17:27:45+00:00"
+    },
+    {
+      "line": "experiments/m3-dpo-iter/iter.py 230",
+      "folder": "experiments/m3-dpo-iter",
+      "kernel": "focarius/ember-m3-dpo-iter",
+      "limit": 230,
+      "charged": 240,
+      "source": "commit 7ce95e2, prediction 2d6129555e4d",
+      "submitted": "2026-11-28T16:03:04+00:00",
+      "pending": true,
+      "status": "running",
+      "from_queue": true,
+      "id": "76120f7d6fce49e0b0239d0fd64ccd0b"
     }
   ]
 }
