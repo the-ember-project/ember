@@ -1,0 +1,16 @@
+{
+ "MIXR": {
+  "pair_questions": 3306,
+  "label_precision_on_pair_q": 0.9310344827586207,
+  "pairs": 5303,
+  "chosen_correct": 0.917593814821799
+ },
+ "COT": {
+  "pair_questions": 3007,
+  "label_precision_on_pair_q": 0.882607249750582,
+  "pairs": 4610,
+  "chosen_correct": 0.8620390455531454
+ },
+ "E": 4610,
+ "n_q": 7473
+}
