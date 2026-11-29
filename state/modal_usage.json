@@ -26,6 +26,20 @@
       "id": "de6d67e1100e4e86ab347eb03c233492",
       "minutes": 133,
       "finished": "2026-11-28T18:16:13+00:00"
+    },
+    {
+      "line": "experiments/m3-dpo-data/run.py 270",
+      "folder": "experiments/m3-dpo-data",
+      "limit": 270,
+      "source": "commit 630544b, prediction f8919337aa9e",
+      "submitted": "2026-11-28T23:55:17+00:00",
+      "pending": false,
+      "dollars": 4.64,
+      "status": "complete",
+      "from_queue": true,
+      "id": "5143720c1d794ba98d0d5f8dec6f53fe",
+      "minutes": 236,
+      "finished": "2026-11-29T03:51:29+00:00"
     }
   ]
 }

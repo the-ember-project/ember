@@ -1,0 +1,18 @@
+{
+ "SOUPL": {
+  "mix7_acc": 0.7559,
+  "g3_acc": 0.74,
+  "mix7_tok_per_q": 1528.1,
+  "cot_tok_per_q": 671.9,
+  "pal_tok_per_q": 856.2,
+  "pal_exec_rate": 0.8041
+ },
+ "BASE": {
+  "mix7_acc": 0.7703,
+  "g3_acc": 0.7627,
+  "mix7_tok_per_q": 1122.3,
+  "cot_tok_per_q": 447.4,
+  "pal_tok_per_q": 675.0,
+  "pal_exec_rate": 0.9046
+ }
+}
