@@ -1,0 +1,26 @@
+{
+ "T3D": {
+  "mix7_acc": 0.8029,
+  "g3_acc": 0.7726,
+  "mix7_tok_per_q": 1505.1,
+  "cot_tok_per_q": 584.9,
+  "pal_tok_per_q": 920.2,
+  "pal_exec_rate": 0.8775
+ },
+ "MIXR": {
+  "mix7_acc": 0.7983,
+  "g3_acc": 0.7824,
+  "mix7_tok_per_q": 1304.5,
+  "cot_tok_per_q": 538.0,
+  "pal_tok_per_q": 766.5,
+  "pal_exec_rate": 0.8696
+ },
+ "BASE": {
+  "mix7_acc": 0.7733,
+  "g3_acc": 0.7483,
+  "mix7_tok_per_q": 1125.8,
+  "cot_tok_per_q": 448.4,
+  "pal_tok_per_q": 677.4,
+  "pal_exec_rate": 0.8975
+ }
+}

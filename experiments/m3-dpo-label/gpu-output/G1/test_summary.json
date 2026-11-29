@@ -1,0 +1,18 @@
+{
+ "acc": {
+  "GOLD": 0.74,
+  "T3D": 0.7642
+ },
+ "bbh_date_acc": {
+  "GOLD": 0.0,
+  "T3D": 0.0
+ },
+ "n": {
+  "gsm8k": 1319,
+  "bbh_date": 0
+ },
+ "greedy_tok_per_q": {
+  "GOLD": 256.4,
+  "T3D": 287.5
+ }
+}

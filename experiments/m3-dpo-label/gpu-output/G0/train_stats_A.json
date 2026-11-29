@@ -1,0 +1,21 @@
+{
+ "MIXR": {
+  "pair_questions": 1318,
+  "label_precision_on_pair_q": 0.9309559939301972,
+  "pairs": 2108,
+  "chosen_correct": 0.9198292220113852
+ },
+ "GOLD": {
+  "pair_questions": 1602,
+  "label_precision_on_pair_q": 1.0,
+  "pairs": 2572,
+  "chosen_correct": 1.0
+ },
+ "T3D": {
+  "pair_questions": 1544,
+  "label_precision_on_pair_q": 0.9624352331606217,
+  "pairs": 2551,
+  "chosen_correct": 0.9560956487651902
+ },
+ "E": 2000
+}

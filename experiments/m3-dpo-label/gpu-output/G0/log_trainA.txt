@@ -1,0 +1,40 @@
+WARNING: Skipping torchao as it is not installed.
+teacher rows: 3000
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+train stats {"MIXR": {"pair_questions": 1318, "label_precision_on_pair_q": 0.9309559939301972, "pairs": 2108, "chosen_correct": 0.9198292220113852}, "GOLD": {"pair_questions": 1602, "label_precision_on_pair_q": 1.0, "pairs": 2572, "chosen_correct": 1.0}, "T3D": {"pair_questions": 1544, "label_precision_on_pair_q": 0.9624352331606217, "pairs": 2551, "chosen_correct": 0.9560956487651902}, "E": 2000}
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+[W1129 01:23:20.960043632 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1304428544 bytes (free: 271384576, total: 15636037632).
+[W1129 01:23:29.816135281 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1354760192 bytes (free: 665649152, total: 15636037632).
+[W1129 01:24:12.655202745 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1505755136 bytes (free: 1422721024, total: 15636037632).
+[W1129 01:25:21.481597563 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1744830464 bytes (free: 1707933696, total: 15636037632).
+MIXR step 10/125 dpo 0.6953 nll 0.2173 acc 0.456 logratio_margin -0.021
+MIXR step 20/125 dpo 0.6923 nll 0.2098 acc 0.556 logratio_margin 0.394
+MIXR step 30/125 dpo 0.6720 nll 0.2348 acc 0.600 logratio_margin 0.688
+MIXR step 40/125 dpo 0.6745 nll 0.2306 acc 0.556 logratio_margin 0.599
+MIXR step 50/125 dpo 0.6742 nll 0.2158 acc 0.613 logratio_margin 0.616
+MIXR step 60/125 dpo 0.6560 nll 0.2298 acc 0.625 logratio_margin 1.023
+MIXR step 70/125 dpo 0.6582 nll 0.2279 acc 0.606 logratio_margin 1.001
+MIXR step 80/125 dpo 0.6543 nll 0.2245 acc 0.600 logratio_margin 1.239
+MIXR step 90/125 dpo 0.6101 nll 0.2123 acc 0.650 logratio_margin 2.319
+MIXR step 100/125 dpo 0.5625 nll 0.2295 acc 0.756 logratio_margin 3.732
+MIXR step 110/125 dpo 0.5658 nll 0.2094 acc 0.731 logratio_margin 3.789
+MIXR step 120/125 dpo 0.5757 nll 0.2468 acc 0.725 logratio_margin 3.606
+trained MIXR: {"n": 2000, "steps": 125, "secs": 1896, "first": [0.6939, 0.2072, 0.45, -0.0113], "last": [0.5751, 0.237, 0.7, 3.8923]} (dpo, nll, pair-acc, logratio margin)
+
+[W1129 01:55:20.704253972 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1499463680 bytes (free: 1269628928, total: 15636037632).
+T3D step 10/125 dpo 0.4904 nll 0.2942 acc 0.875 logratio_margin 5.471
+[W1129 01:59:15.714177011 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1621098496 bytes (free: 109903872, total: 15636037632).
+T3D step 20/125 dpo 0.1390 nll 0.2924 acc 0.981 logratio_margin 26.806
+T3D step 30/125 dpo 0.0759 nll 0.3158 acc 0.975 logratio_margin 40.513
+T3D step 40/125 dpo 0.0478 nll 0.2702 acc 0.994 logratio_margin 46.897
+T3D step 50/125 dpo 0.0280 nll 0.2882 acc 1.000 logratio_margin 54.366
+T3D step 60/125 dpo 0.0282 nll 0.2837 acc 1.000 logratio_margin 55.151
+T3D step 70/125 dpo 0.0377 nll 0.2863 acc 0.994 logratio_margin 56.314
+T3D step 80/125 dpo 0.0287 nll 0.2685 acc 0.994 logratio_margin 58.431
+T3D step 90/125 dpo 0.0218 nll 0.2948 acc 1.000 logratio_margin 56.885
+T3D step 100/125 dpo 0.0156 nll 0.2926 acc 1.000 logratio_margin 65.297
+T3D step 110/125 dpo 0.0278 nll 0.2860 acc 1.000 logratio_margin 61.947
+T3D step 120/125 dpo 0.0340 nll 0.2636 acc 1.000 logratio_margin 62.459
+trained T3D: {"n": 2000, "steps": 125, "secs": 2067, "first": [0.6361, 0.3056, 0.7625, 1.2448], "last": [0.0258, 0.2769, 1.0, 62.6891]} (dpo, nll, pair-acc, logratio margin)

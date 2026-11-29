@@ -382,6 +382,20 @@
       "from_queue": true,
       "id": "76120f7d6fce49e0b0239d0fd64ccd0b",
       "finished": "2026-11-28T23:18:57+00:00"
+    },
+    {
+      "line": "experiments/m3-dpo-label/lab.py 275",
+      "folder": "experiments/m3-dpo-label",
+      "kernel": "focarius/ember-m3-dpo-label",
+      "limit": 275,
+      "charged": 249,
+      "source": "commit 630544b, prediction 856d695f50cc",
+      "submitted": "2026-11-28T23:55:11+00:00",
+      "pending": false,
+      "status": "complete",
+      "from_queue": true,
+      "id": "38b43f1464bf4193a4c16151535a2ca8",
+      "finished": "2026-11-29T04:03:47+00:00"
     }
   ]
 }

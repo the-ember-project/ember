@@ -1,0 +1,18 @@
+{
+ "T3D": {
+  "mix7_acc": 0.7983,
+  "g3_acc": 0.7953,
+  "mix7_tok_per_q": 1472.7,
+  "cot_tok_per_q": 571.2,
+  "pal_tok_per_q": 901.6,
+  "pal_exec_rate": 0.8849
+ },
+ "GOLD": {
+  "mix7_acc": 0.8074,
+  "g3_acc": 0.7824,
+  "mix7_tok_per_q": 1315.1,
+  "cot_tok_per_q": 529.6,
+  "pal_tok_per_q": 785.4,
+  "pal_exec_rate": 0.8396
+ }
+}

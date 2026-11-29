@@ -1,0 +1,42 @@
+{
+ "MIXR-BASE": {
+  "diff": 4.47,
+  "fixed": 167,
+  "broken": 108,
+  "p": 0.0004
+ },
+ "bbh_date MIXR-BASE": null,
+ "T3D-BASE": {
+  "diff": 5.99,
+  "fixed": 174,
+  "broken": 95,
+  "p": 0.0
+ },
+ "bbh_date T3D-BASE": null,
+ "T3D-MIXR": {
+  "diff": 1.52,
+  "fixed": 122,
+  "broken": 102,
+  "p": 0.2042
+ },
+ "bbh_date T3D-MIXR": null,
+ "acc": {
+  "BASE": 0.696,
+  "MIXR": 0.7407,
+  "T3D": 0.7559
+ },
+ "bbh_date_acc": {
+  "BASE": 0.0,
+  "MIXR": 0.0,
+  "T3D": 0.0
+ },
+ "n": {
+  "gsm8k": 1319,
+  "bbh_date": 0
+ },
+ "greedy_tok_per_q": {
+  "BASE": 225.7,
+  "MIXR": 258.2,
+  "T3D": 287.8
+ }
+}
