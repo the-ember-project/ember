@@ -64,3 +64,32 @@ Tokens: 3B greedy = 275.4 tok/q (m3-stack test3b_summary), so the M5 cap is 5× 
   (m3-stack test G3 = 334 s BASE / 517 s LoRA for 3 PAL; mix7 ≈ 3× the tokens); queue limit raised 220 → 275.
   Also fixed (#48): build_pairs crashed on an empty arm (`rng.sample([], E)`), so a failed 3B generation would have
   killed both training steps instead of being tolerated as intended.
+
+## Results (Kaggle 2×T4, 249 min; analysed #52) — confirmatory
+Full GSM8K test, n=1319, greedy, max_new 512. Validity: BASE 69.60 (in 67–72), parsed 100% all arms, E=2000 pairs.
+Label precision on pair questions: MIXR 0.93, T3D 0.96, GOLD 1.0.
+
+| arm | greedy | − BASE (fixed/broken, p) | mix7 | mix7 tok/q | PAL exec |
+|---|---|---|---|---|---|
+| BASE | 69.60 | — | 77.33 | 1126 | 89.7% |
+| MIXR (4th seed) | 74.07 | +4.47 (167/108, 4e-4) | 79.83 | 1305 | 87.0% |
+| GOLD | 74.00 | +4.40 (173/115, 8e-4) | 80.74 | 1315 | **84.0%** |
+| T3Da | 75.59 | +5.99 (174/95, 2e-6) | 80.29 | **1505** | 87.7% |
+| T3Db | 76.42 | +6.82 (181/91, 5e-8) | 79.83 | **1473** | 88.5% |
+| 3B greedy (ref) | 85.22 | | | 275 | |
+
+- **L1 FAIL:** GOLD − MIXR −0.08 (111/112, p=1). Predicted +1.0/+1.5. Gold labels add nothing over the CoT+PAL vote.
+- **L2 FAIL (narrowly):** mean T3D − MIXR +1.93 (T3Da +1.52 p=0.20; T3Db +2.35 p=0.052); both > 0 but mean < +2.0.
+- **L3 PASS:** T3D − BASE +5.99 / +6.82, both p<1e-5. **L4 FAIL:** best T3D 76.42 vs 83.2 (−8.8 vs 3B greedy).
+- **V1 FAIL (M5):** T3D mix7 80.29 / 79.83 < 83.2, and both are over the 1377 tok/q cap (1505/1473) without early stopping.
+- **V2 PASS:** mix7(MIXR) − mix7(BASE) +2.50 (118/85, p=0.024). Predicted +1.5 FAIL. **V3 PASS:** mix7(BASE) − greedy +7.73 (p=1e-9).
+- Validity note: GOLD's mix7 PAL exec rate 84.0% is below the 85% bar, so its mix7 number (80.74) is flagged.
+- Exploratory: the training gain shrinks under voting. Greedy gains over BASE +4.4 to +6.8 become mix7 gains of
+  +2.5 to +3.4; mix7 − greedy per arm: BASE +7.7, GOLD +6.8, MIXR +5.8, T3Da +4.7, T3Db +3.4.
+
+**Reading.** Label quality is not the bottleneck (L1): a 0.93-precise self-vote does as well as gold. Teacher content
+helps a little in greedy (+1.9 over MIXR, n.s. per seed), but **not after voting** (T3D mix7 ≈ MIXR mix7). Caveat
+(review 2026-11-29): T3D's preference term saturates (pair acc 1.0, log-ratio margin ≈ 60 by the end) because 3B text
+vs 1.5B text is trivially separable, so T3D is most likely SFT on teacher text via the NLL term, not preference learning.
+M5 via 3000-q distillation + mix7 is ~3 points short and over the token cap; PAL-first lossless stopping
+(mix7-earlystop, 0.72×) would bring T3D to ~1070 tok/q but not change accuracy.

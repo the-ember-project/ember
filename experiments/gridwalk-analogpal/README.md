@@ -33,5 +33,5 @@ CPU lab: `run_lab.sh 240` (resumable chunks of 25; ~1000 PAL samples, fairpal to
   fixed N/E/S/W list, or loop a constant turn).
 - Reading: two different non-solver demos (neutral; structurally analogous spinner) both put 1.5B PAL ~34 pts *below*
   CoT, with ~4% accuracy even on executed programs. Both runs fail the exec validity check, so the claim stays
-  "not shown", but the evidence now points one way: at 1.5B the gridwalk PAL gain depends on the demo's domain
-  solver. Gridwalk stays out of M2. Answers review 2026-11-22 point 2.
+  **"not shown"** (headline relabelled after review 2026-11-29): the evidence is consistent with the gridwalk PAL gain
+  depending on the demo's domain solver, but validity failed, and the 3.9% is conditioned on execution. Gridwalk stays out of M2. Answers review 2026-11-22 point 2.

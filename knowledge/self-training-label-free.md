@@ -93,8 +93,18 @@ Related: Lin et al. 2605.19444 (TTRL gains = sharpening); ScPO 2411.04109 is the
   reset to merged R1: R2−R1m −4.47 (p=3e-4) / −0.38. R1 at 2000 q +1.9/+2.4. Round-2 labels were *more* precise;
   round-2 DPO margins grew 2–3× (over-optimisation against a sharper reference is my best guess, untested).
   Unlike Iterative RPO (gold labels, larger models) — no compounding at 1.5B with self-labels in this form.
-- **m3-soup-anchor (confirmatory): seed soup works.** Exact mean of 3 MIXR seed LoRA deltas: 74.68 vs seeds
-  74.3/71.4/73.2 (S1 +1.69 over mean; = best seed), +4.93 over BASE (p=8e-6), 1× inference. 3-model ensemble 76.95.
+- **m3-soup-anchor (confirmatory): seed soup ≈ best seed** (relabelled #52 after review). Exact mean of 3 MIXR seed
+  LoRA deltas: 74.68 vs seeds 74.3/71.4/73.2 (+1.69 over mean; vs best seed +0.38 n.s.), +4.93 over BASE, 1× inference.
+  Replications (m3-dpo-data): SOUPS − S1/S2 +2.05/+0.91; collapsed seeds aren't rescued. Soup = insurance against a bad
+  seed, not a gain over a good one (WARP 2406.16768 is the closer precedent). 3-model ensemble 76.95 (3× cost).
   Self-anchor NLL on own all-agree greedy CoT: breaks −15% but fixes −18%, net −0.6 → dropped.
-  Matches model-soup literature (Wortsman 2203.05482): averaging fine-tunes from one init beats the average member.
-- Next: m3-dpo-data (all 7473 train q in one round vs 3000; 2-seed soups; mix7 on soup = M5 check).
+## Data volume and teacher labels (#52)
+- **m3-dpo-data (confirmatory): all 7473 q in one round COLLAPSED** (L1/L2 62.0/61.6 vs BASE 70.0; S 3000-q arms
+  +2.4/+3.5, SOUPS +4.4). 35% of L answers hit the 512-token cap with verbose self-revision; final log-ratio margin
+  13–15 vs 2–4 (286 vs 113 steps at lr 5e-5). Data and steps confounded → test in m3-dpo-reg (steps-matched M arm,
+  lr-scaled R arm). Weak seeds elsewhere also show more truncation: verbosity is this recipe's main failure mode.
+- **m3-dpo-label (confirmatory):** GOLD − MIXR −0.08 (labels not the bottleneck; 0.93-precise self-vote = gold).
+  3B-teacher text (T3D) +6.0/+6.8 over BASE, +1.5/+2.4 over MIXR (L2 FAIL narrowly), but its preference term saturates
+  (pair acc 1.0, margin ~60) → effectively SFT on teacher text. Under mix7 voting all trained arms tie (79.8–80.7 vs
+  BASE 77.3): training gains shrink from +4–7 greedy to +2.5–3.4 under voting. M5 V1 FAIL (best 80.3 < 83.2).
+

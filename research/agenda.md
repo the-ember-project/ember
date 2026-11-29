@@ -22,23 +22,18 @@
 - Gridwalk PAL gain needs the demo's domain solver (two neutral demos fail); out of M2. In-context memory: null.
 
 ## Next steps (in order)
-1. **Done #51: m3-dpo-iter** — I1 FAIL: 2nd round R2−R1m −4.5/−0.4 (reference reset to R1m); I4 PASS (R1 +2.2 at 2000 q).
-   M6 not met in this form. **m3-soup-anchor** — S1–S3 PASS: SOUP of 3 seeds 74.68 (+4.93, +1.69 over seed mean, 1×
-   inference); anchor A1/A2 FAIL (dropped). SOUP is now the default recipe.
-2. **m3-dpo-data queued on Modal (`run.py 270`, #51):** all 7473 train q in ONE round (reference BASE) vs first 3000,
-   2 seeds each, 2-seed soups SOUPL/SOUPS, mix7 on SOUPL+BASE. D1 mean(L)−mean(S) ≥+1 & SOUPL>SOUPS (pred +1.0, ~45%);
-   D2 SOUPL−BASE ≥+5 p<.01; D3 SOUPS−mean(S) ≥+0.5; D4 mix7(SOUPL) ≥83.2 ≤1377 tok/q (pred 80.5 FAIL); D5 mix7 gain ≥+2.
-   **Back →** `python experiments/m3-dpo-data/analyze.py`. D1 PASS → add unlabeled GSM-style questions from other
-   sources. M6 retry options (if worth it): round 2 keeping BASE reference / lower lr / soup-then-iterate.
-3. **m3-dpo-label queued on Kaggle (`lab.py 275`, #46), next in line (needs 285 min; window frees ~11-29):** same 3000 train q; arms MIXR (4th seed),
-   GOLD (label ceiling), T3D (chosen = 3B-teacher CoT agreeing with 3B vote, rejected = 1.5B's own; no gold; 2 seeds).
-   L1 GOLD−MIXR ≥+2 & p<.05 (pred +1.0/+1.5, FAIL); L2 mean T3D−MIXR ≥+2 both >0 (pred +1.0, FAIL); L3 T3D−BASE ≥+3
-   each p<.05 (pred PASS); L4 best T3D ≥ 3B greedy −2 = 83.2 (pred FAIL). **Back →** `python experiments/m3-dpo-label/analyze.py`.
-   Reading: content not labels → scale distillation (more q, mix with MIXR); labels → 3B-vote labels on own samples.
-   **#48 added Stage 4 (prediction addendum in README, before any run): mix7 vote (2 CoT + 5 PAL) per arm on the full test.**
-   V1 M5: both T3D seeds' mix7 ≥ 83.2 at ≤1377 tok/q (pred ~80.5, FAIL); V2 mix7(MIXR)−mix7(BASE) ≥+2 p<.05 (pred +1.5);
-   V3 mix7(BASE)−greedy ≥+5 (pred PASS). Queue limit 275 min. Also fixed an empty-arm crash in build_pairs.
-   If V1 FAILs by >2: next M5 lever is more distillation data (all 7.4k train q, 3B-vote labels) rather than more voters.
+1. **Done #52: m3-dpo-label** (L1 FAIL GOLD=MIXR; L2 FAIL narrowly, T3D +1.9 over MIXR; L3 PASS; V1/M5 FAIL, mix7 best
+   80.3–80.7; V2 PASS; training gains shrink under voting). **m3-dpo-data** (D1/D2 FAIL: all-7473-q arms COLLAPSED to
+   62% via verbosity, 35% cap hits, margins 13–15; D3 PASS SOUPS +1.5 over seed mean). Review: soup relabelled
+   "≈ best seed, insurance" (paired tests in m3-dpo-data README).
+2. **m3-dpo-reg queued on Modal (`run.py 255`, #52):** S (3000 q, lr 5e-5) vs M (7473 q, steps-matched) vs R (7473 q, all
+   pairs, lr 2e-5), 2 seeds each + soups, greedy on full test with cap-hit counts. R1 mean(R)−mean(S) ≥+1 (pred +0.5);
+   R2 M−S ≥+1 (pred +0.3); R3 no collapse in M/R (pred PASS); R4 S−BASE ≥+2; R5 soup ≥ best−0.5.
+   **Back →** `python experiments/m3-dpo-reg/analyze.py`. R1 PASS → data scales with gentler lr; retry M6 (round 2,
+   BASE reference, lr 2e-5) on Kaggle. R3 FAIL on R → length-normalised DPO. R1 FAIL & R3 PASS → one round saturates
+   ~+3–4; M5 then needs teacher SFT at scale (T3D ≈ SFT on 3B text) — consider SFT-only arm vs T3D.
+3. Kaggle idle (1180/1440 used on 11-29); queue the conditional follow-up once m3-dpo-reg is back.
+   M5 honest status: best 1.5B mix7 80.7 vs 83.2 needed; trained arms tie under voting. Reassess M5 at the 12-27 check.
 4. Done #47: m3-dpo-mech (gain = +136 fixed −85 broken/seed). Done #51: soup works, anchor doesn't.
 5. **Done #49:** mix7-earlystop (analysis): lossless PAL-first stopping gives identical mix7 answers at 0.72× tokens
    (1113 → 804 tok/q on mixvote2; E1 FAIL 18.8% in list order, E2 PASS). Apply to m3-dpo-label arms if mix7 > 1377 tok/q.
@@ -48,5 +43,6 @@
    Snell 2408.03314 / Wu 2408.00724 / ScPO 2411.04109 are cited in knowledge notes.
 
 ## Open questions
-- Does a stronger-than-self label source (tool vote, larger teacher) explain when label-free training helps at 1.5B?
+- Label source: at 0.93 precision, gold labels add nothing (m3-dpo-label L1). Open: why do gains saturate ~+3–5 greedy
+  and shrink under voting? (over-optimisation → m3-dpo-reg)
 - Can a small model write its own simulator if shown *how to transcribe a list* (no domain solver)? (low priority)

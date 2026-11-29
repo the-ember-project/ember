@@ -55,3 +55,10 @@ Full GSM8K test, n=1319, greedy. BASE 69.75.
 **Reading.** A weight soup of seeds removes the bad-seed risk (M2) at 1× inference cost: it matches the best seed
 and beats the average by +1.7. It does not reach the 3-model ensemble (−2.3). Use SOUP as the default MIXR recipe
 from now on (costs 3× training, which is cheap: 14 min/seed on an L4). Self-anchor: dropped.
+
+## Review 2026-11-29 response (#52)
+Agreed: "soup beats its parts" was overstated. Paired tests vs each ingredient: SOUP − M1/M2/M3 = +0.38 (p=.74) /
++3.26 (p=.001) / +1.44 (p=.16). Replications in m3-dpo-data: SOUPS − S1/S2 = +2.05 (p=.03) / +0.91 (p=.36); SOUPL
+(two collapsed seeds) − L1/L2 = −0.23 / +0.15. Corrected reading: **soup ≈ the best seed at 1× inference** — it removes
+the risk of a bad seed draw (M2 here, which also had 3× more 512-token truncations) but does not beat a good seed.
+It stays the default for that reason. Closer precedent than Wortsman: WARP (Ramé et al. 2406.16768).

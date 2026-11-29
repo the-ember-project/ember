@@ -35,3 +35,37 @@ teacher (m3-dpo-label) or inference.
 ## Run
 Queued on Modal: `experiments/m3-dpo-data/run.py 270` (est. ~200 min: smoke 12, gen 60, L 2×35, S 2×14, eval 10, mix 15).
 CPU smoke (0.5B, HF backend, tiny sizes) of each phase, #51. **Back →** `python experiments/m3-dpo-data/analyze.py`.
+
+## Results (Modal L4, 236 min, ~$4.64; analysed #52) — confirmatory
+Full GSM8K test, n=1319, greedy, max_new 512. Validity: BASE 69.98 PASS; parsed 100%; L arms 4573 pairs (≥3500) PASS;
+S arms 1801 pairs; mix7 PAL exec: BASE 90.5%, **SOUPL 80.4% (FAIL, <85%)**.
+
+| arm | greedy | − BASE (fixed/broken, p) | hits 512-token cap | train steps | final log-ratio margin |
+|---|---|---|---|---|---|
+| BASE | 69.98 | — | 15 | — | — |
+| S1 / S2 | 72.33 / 73.46 | +2.35 (p=.06) / +3.49 (p=.003) | — | 113 | 3.6 / 1.9 |
+| SOUPS | 74.37 | +4.40 (156/98, 3e-4) | 13 | — | — |
+| L1 / L2 | 62.02 / 61.64 | −7.96 / −8.34 (both p<1e-7) | 461 (L1) | 286 | 14.8 / 13.2 |
+| SOUPL | 61.79 | −8.19 (115/223, 4e-9) | 456 | — | — |
+
+- **D1 FAIL:** mean(L) − mean(S) = −11.07; SOUPL − SOUPS = −12.59 (75/241, p=2e-21). Predicted +1.0.
+- **D2 FAIL:** SOUPL − BASE −8.19. **D3 PASS:** SOUPS − mean(S) +1.48 (predicted +1.0).
+- **D4 FAIL:** mix7(SOUPL) 75.59 at 1528 tok/q (needs ≥83.2 at ≤1377). **D5 FAIL:** mix7(SOUPL) − mix7(BASE) −1.44 (89/108, p=0.2).
+  (D4/D5 are also compromised by SOUPL's 80.4% exec rate.) mix7(BASE) 77.03 (replicates m3-dpo-label's 77.33).
+
+**Diagnosis (exploratory, from saved tails).** The L arms collapsed into verbose self-revision: 35% of answers (461/1319)
+hit the 512-token cap vs 1% for BASE/SOUPS, with rambling like "However, we can directly use… The correct approach is…".
+On items where L1 did *not* hit the cap it scored 87.4% vs S1's 84.4% on the same items (selected, easier items, so
+not a fair gain). The collapse comes with a 4–8× larger final DPO log-ratio margin (13–15 vs 2–3.6) after 2.5× the
+steps at the same lr — the over-optimisation signature also seen in m3-dpo-iter round 2 (whose failure, however, was
+*not* truncation: its round-2 outputs stayed normal length). Data and steps are confounded (pre-stated), so this
+does **not** show that more questions hurt; it shows that the unchanged recipe (lr 5e-5, β 0.1, 1 epoch, linear decay)
+over-optimises at ~286 steps. Soup does not rescue collapsed seeds (SOUPL − L1/L2: −0.23/+0.15).
+Weak seed in m3-soup-anchor (M2, 71.42) also had 3× more cap hits (52 vs 12–15): verbosity is the main failure mode
+of this recipe. Next: a steps-matched or lower-lr/higher-β L arm, with a length check, before concluding on data volume.
+
+**Soup vs each ingredient (answers review 2026-11-29; exploratory paired tests).**
+SOUP(soup-anchor) − M1/M2/M3: +0.38 (p=.74) / +3.26 (p=.001) / +1.44 (p=.16). SOUPS − S1/S2: +2.05 (p=.03) / +0.91 (p=.36).
+SOUPL − L1/L2: −0.23 / +0.15. So in both healthy soups the soup is ≥ every ingredient as a point estimate and clearly
+beats the weakest, but is not significantly better than the best. Correct reading: **soup ≈ best seed at 1× inference,
+i.e. insurance against a bad seed draw, not a gain over a good seed.** It stays the default for that reason only.

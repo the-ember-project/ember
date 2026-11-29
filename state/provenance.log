@@ -390,3 +390,7 @@
 2026-11-28 23:47:04 file created: experiments/m3-dpo-data/run.py
 2026-11-28 23:48:19 prediction written: experiments/m3-dpo-data/README.md (f8919337aa9e)
 2026-11-28 23:48:36 file created: experiments/m3-dpo-data/analyze.py
+# Session 52
+2026-11-29 15:43:58 file created: experiments/m3-dpo-reg/run.py
+2026-11-29 15:44:46 prediction written: experiments/m3-dpo-reg/README.md (4cbd91b9c218)
+2026-11-29 15:44:46 file created: experiments/m3-dpo-reg/analyze.py
