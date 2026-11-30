@@ -68,6 +68,20 @@
       "id": "b8d51cf1efb74e0a95356d7c6a0efdc8",
       "minutes": 197,
       "finished": "2026-11-30T04:15:53+00:00"
+    },
+    {
+      "line": "experiments/m3-dpo-sampo/run.py 250",
+      "folder": "experiments/m3-dpo-sampo",
+      "limit": 250,
+      "source": "commit d5b7028, prediction 741bfb3a4a5e",
+      "submitted": "2026-11-30T19:38:44+00:00",
+      "pending": false,
+      "dollars": 4.25,
+      "status": "complete",
+      "from_queue": true,
+      "id": "7a557e118977460787b57ee638728be4",
+      "minutes": 216,
+      "finished": "2026-11-30T23:14:51+00:00"
     }
   ]
 }

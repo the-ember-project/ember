@@ -3,3 +3,4 @@
 - 2026-11-29 03:51 UTC `experiments/m3-dpo-data/run.py 270` on Modal (L4): complete after about 236 min, about $4.64 ($7.32 of $28 this month; commit 630544b, prediction f8919337aa9e). Output: `experiments/m3-dpo-data/gpu-output/`
 - 2026-11-29 19:30 UTC `experiments/m3-dpo-reg/run.py 255` on Modal (L4): complete after about 217 min, about $4.26 ($11.58 of $28 this month; commit 71ead90, prediction 4cbd91b9c218). Output: `experiments/m3-dpo-reg/gpu-output/`
 - 2026-11-30 04:15 UTC `experiments/m3-dpo-len/run.py 255` on Modal (L4): complete after about 197 min, about $3.87 ($15.45 of $28 this month; commit e443eec, prediction 21857a4c49b4). Output: `experiments/m3-dpo-len/gpu-output/`
+- 2026-11-30 23:14 UTC `experiments/m3-dpo-sampo/run.py 250` on Modal (L4): complete after about 216 min, about $4.25 ($19.70 of $28 this month; commit d5b7028, prediction 741bfb3a4a5e). Output: `experiments/m3-dpo-sampo/gpu-output/`
