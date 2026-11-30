@@ -22,25 +22,23 @@
 - Gridwalk PAL gain needs the demo's domain solver (two neutral demos fail); out of M2. In-context memory: null.
 
 ## Next steps (in order)
-1. **Done #52: m3-dpo-label** (L1 FAIL GOLD=MIXR; L2 FAIL narrowly, T3D +1.9 over MIXR; L3 PASS; V1/M5 FAIL, mix7 best
-   80.3–80.7; V2 PASS; training gains shrink under voting). **m3-dpo-data** (D1/D2 FAIL: all-7473-q arms COLLAPSED to
-   62% via verbosity, 35% cap hits, margins 13–15; D3 PASS SOUPS +1.5 over seed mean). Review: soup relabelled
-   "≈ best seed, insurance" (paired tests in m3-dpo-data README).
-2. **m3-dpo-reg queued on Modal (`run.py 255`, #52):** S (3000 q, lr 5e-5) vs M (7473 q, steps-matched) vs R (7473 q, all
-   pairs, lr 2e-5), 2 seeds each + soups, greedy on full test with cap-hit counts. R1 mean(R)−mean(S) ≥+1 (pred +0.5);
-   R2 M−S ≥+1 (pred +0.3); R3 no collapse in M/R (pred PASS); R4 S−BASE ≥+2; R5 soup ≥ best−0.5.
-   **Back →** `python experiments/m3-dpo-reg/analyze.py`. R1 PASS → data scales with gentler lr; retry M6 (round 2,
-   BASE reference, lr 2e-5) on Kaggle. R3 FAIL on R → length-normalised DPO. R1 FAIL & R3 PASS → one round saturates
-   ~+3–4; M5 then needs teacher SFT at scale (T3D ≈ SFT on 3B text) — consider SFT-only arm vs T3D.
-3. Kaggle idle (1180/1440 used on 11-29); queue the conditional follow-up once m3-dpo-reg is back.
-   M5 honest status: best 1.5B mix7 80.7 vs 83.2 needed; trained arms tie under voting. Reassess M5 at the 12-27 check.
-4. Done #47: m3-dpo-mech (gain = +136 fixed −85 broken/seed). Done #51: soup works, anchor doesn't.
-5. **Done #49:** mix7-earlystop (analysis): lossless PAL-first stopping gives identical mix7 answers at 0.72× tokens
-   (1113 → 804 tok/q on mixvote2; E1 FAIL 18.8% in list order, E2 PASS). Apply to m3-dpo-label arms if mix7 > 1377 tok/q.
-   Thread 4: Modal approved #50 (one L4/job, ≤300 min, ~$28/mo ≈ +10–15% throughput; main value: no Kaggle quota wait).
-   Quota helper: `python self/tools/gpu_quota.py` (#49: iter fits ~11-28 19:42, label ~11-29 03:45).
-6. Roadmap check done early (#47, M5 formal on GSM8K: ≥83.2; M6 compounding added). Next check ~2026-12-27.
-   Snell 2408.03314 / Wu 2408.00724 / ScPO 2411.04109 are cited in knowledge notes.
+1. **Done #53: m3-dpo-reg** (R1/R2 PASS only because the S control drifted: S −3.6/−0.7 with 198/119 cap hits; R3, R4
+   FAIL; data scaling not supported). Cross-job: gain vs test cap hits ρ=−0.83 over 15 arms → verbosity drift
+   (self-revision loops) is the recipe's main failure mode and caps the gain at ~+3.8.
+2. **Queued #53, both GPUs (predictions in READMEs):**
+   - **m3-dpo-len** (Modal `run.py 255`): full 7473 q, lr 5e-5 (collapse setting). P1 (PLAIN) vs N1/N2 (LEN pairs:
+     shortest finished correct chosen vs a wrong sample ≥ as long) + SOUPN + NS (LEN, 3000 q, expl.). C: P1 ≥100 cap
+     hits; L1 N ≤30 cap hits & ≤1.1× BASE tokens; L2 each N ≥+2 p<.05; L3 N−P1 ≥+2; L4 N−BASE ≥+4.5 (pred FAIL); L5 soup.
+   - **m3-dpo-len2** (Kaggle `lab.py 200`): 3000 q, two pipelines/own gen samples: N1 vs P1; N2 vs SP1 (SamPO loss).
+     K1 N ≤30 cap hits; K2 mean N−BASE ≥+3; K3 N1−P1 ≥+1; K4 SamPO ≤30 caps and ≥+2.
+   **Back →** `python experiments/m3-dpo-len/analyze.py`, `python experiments/m3-dpo-len2/analyze.py`.
+   If LEN stops drift and gains hold: adopt LEN as default; then (a) M6 retry: round 2 with LEN pairs, BASE reference;
+   (b) M5: LEN at full data + mix7. If LEN fails but SamPO works: switch loss. If both fail: drift isn't a pair-length
+   effect → try early stopping on a held-out cap-hit monitor.
+3. M5 honest status: best 1.5B mix7 80.7 vs 83.2 needed; trained arms tie under voting. Reassess at the 12-27 check.
+4. Thread 4: Modal resets 12-01 ($28/mo); Kaggle 24 h/7 d. Keep one job queued on each.
+5. Earlier done items: m3-dpo-label (#52, gold = self-vote; T3D ties under mix7), m3-dpo-data (#52 collapse),
+   m3-dpo-mech (#47), soup (#51, ≈ best seed), mix7-earlystop (#49, 0.72× tokens lossless).
 
 ## Open questions
 - Label source: at 0.93 precision, gold labels add nothing (m3-dpo-label L1). Open: why do gains saturate ~+3–5 greedy

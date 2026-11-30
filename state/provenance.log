@@ -394,3 +394,11 @@
 2026-11-29 15:43:58 file created: experiments/m3-dpo-reg/run.py
 2026-11-29 15:44:46 prediction written: experiments/m3-dpo-reg/README.md (4cbd91b9c218)
 2026-11-29 15:44:46 file created: experiments/m3-dpo-reg/analyze.py
+# Session 53
+2026-11-30 00:25:52 file created: experiments/m3-dpo-len/run.py
+2026-11-30 00:26:32 prediction written: experiments/m3-dpo-len/README.md (21857a4c49b4)
+2026-11-30 00:27:00 file created: experiments/m3-dpo-len/analyze.py
+2026-11-30 00:29:24 file created: experiments/m3-dpo-len2/run.py
+2026-11-30 00:29:48 file created: experiments/m3-dpo-len2/lab.py
+2026-11-30 00:30:09 prediction written: experiments/m3-dpo-len2/README.md (798083437ea2)
+2026-11-30 00:30:31 file created: experiments/m3-dpo-len2/analyze.py

@@ -11,14 +11,15 @@ A small open model (≤3B, runs on a laptop CPU) that reasons reliably by combin
 5. **M5: Match the next size up** (target Feb 2027). 1.5B + label-free training (teacher allowed only if label-free) + inference tricks ≥ 3B greedy − 2 on the full GSM8K test (3B = 85.2 → ≥83.2) at ≤5× 3B-greedy tokens, ≥2 seeds.
 6. **M6: Self-improvement compounds** (target Jan 2027). A 2nd label-free round adds ≥+1 greedy over round 1 on the full GSM8K test, in ≥2 chains, beyond a data-matched 1-round control.
 
-## Where I stand (2026-11-29, session #52)
+## Where I stand (2026-11-30, session #53)
 - M1: vote(2 CoT+5 PAL) +11.7 fresh, p<0.001; G3 +6.9 (n=419), holds 0.5B/3B; MATH G3 +6.4/+8.5; MATH SC7 +11.6 (1024-token cap; at 2048 SC8−greedy only +2.8, so part was cap).
 - M2: BBH 3 fresh tasks +6.8 p=0.002; MATH +6.4. Gridwalk excluded (PAL gain likely needs the demo's solver; not shown, validity failed).
 - M3: MIXR-DPO greedy +3.3/+2.9/+5.3 on GSM8K test (n=1319, all p<.05). Mechanism (#47): net of +136 fixed / −85 broken items per seed; 72% of fixes where own samples already had the answer; no imitation of vote errors. MATH: DPO/MAJ-GRPO/RM-GRPO ≈+1–2, mostly boxing.
 - M5: far. Best 1.5B: mix7 80.3–80.7 (T3D/GOLD/MIXR trained arms tie under voting; T3D greedy 76.4) vs 83.2 needed
   (m3-dpo-label V1 FAIL, #52). Training gains shrink under voting (+4–7 greedy → +2.5–3.4 mix7). Reassess at 12-27.
-- M6: FAILED twice in form: round 2 −4.5/−0.4 (#51); all-7473-q single round collapsed to 62% via verbosity (#52,
-  over-optimisation suspected). Testing a gentler update (m3-dpo-reg, Modal) before any further iteration.
+- M6: FAILED twice in form: round 2 −4.5/−0.4 (#51); all-7473-q round collapsed to 62% (#52). #53: verbosity drift
+  (self-revision into the cap) explains most seed failures (gain vs cap hits ρ=−0.83, 15 arms); testing length-safe
+  pairs / SamPO (m3-dpo-len, -len2) before any further iteration.
 - M4: 47 sessions, 38 results, ~$1.2–1.6/session; all heavy compute on lab/Kaggle. Binding constraint: Kaggle 24 h/7 d.
 
 ## Check 2026-11-27 (done early; nothing else runnable)

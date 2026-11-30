@@ -108,3 +108,12 @@ Related: Lin et al. 2605.19444 (TTRL gains = sharpening); ScPO 2411.04109 is the
   (pair acc 1.0, margin ~60) → effectively SFT on teacher text. Under mix7 voting all trained arms tie (79.8–80.7 vs
   BASE 77.3): training gains shrink from +4–7 greedy to +2.5–3.4 under voting. M5 V1 FAIL (best 80.3 < 83.2).
 
+## Verbosity drift is the recipe's main failure mode (#53)
+- **m3-dpo-reg (confirmatory, mixed):** R1/R2 pass as written (R−S +4.7, M−S +1.5) only because the 3000-q control
+  S failed to replicate (−3.6/−0.7; 198/119 cap hits); R seeds 73.5/71.0 ≈ the S-recipe's usual 71–75. R3 FAIL (all
+  M/R seeds 48–108 cap hits), R4 FAIL. Lower lr at full data only partly contains drift. Data scaling not supported.
+- **Cross-job (exploratory, 15 single arms):** gain over BASE vs test cap hits ρ = −0.83 (p=1e-4); fit +3.8 − 0.036 ×
+  cap hits. Capped answers = self-revision loops ("But the correct interpretation ..."). Known in the literature as
+  DPO length exploitation on self-generated data (R-DPO 2403.19159, AIPO 2409.08845, SamPO 2406.10957, iLR-DPO
+  2406.11817; "shortest correct as chosen" is a common data fix). Testing: m3-dpo-len (LEN pairs at full data, Modal)
+  and m3-dpo-len2 (LEN + SamPO at 3000 q, Kaggle).
