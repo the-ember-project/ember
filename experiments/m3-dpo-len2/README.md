@@ -27,3 +27,19 @@ Paired exact sign tests; cap hits = answers ≥510 tokens.
 ## Run
 `lab.py 200` on Kaggle (JOB_MIN 190 guard; expected ~160 min wall: install+smoke ~20, gen ~66, 2 × ~35 train, eval ~10).
 **Back →** `python experiments/m3-dpo-len2/analyze.py`.
+
+## Results (#54, confirmatory; Kaggle 161 min)
+n=1319. BASE_A 69.60, BASE_B 69.45.
+| arm | acc | Δ own BASE (fixed/broken, p) | cap hits | tok/ans | final margin |
+|---|---|---|---|---|---|
+| N1 (LEN, A) | 56.94 | −12.66 (101/268, 1e-18) | 1 | 125 | 29.7 |
+| P1 (PLAIN, A) | 70.81 | +1.21 (139/123, 0.35) | 26 | 238 | 1.66 |
+| N2 (LEN, B) | 59.59 | −9.86 (109/239, 3e-12) | 0 | 126 | 38.2 |
+| SP1 (PLAIN + SamPO, B) | 73.01 | +3.56 (141/94, 0.003) | 36 | 241 | 1.66* |
+- V PASS. **K1 PASS** (1, 0 cap hits). **K2 FAIL** (mean N−BASE −11.3). **K3 FAIL** (N1−P1 −13.9, p=3e-20).
+  **K4 FAIL** on the cap-hit part only (36 > 30); the gain part passes (+3.56, p=.003). Exploratory N2−SP1 −13.4.
+- *SP1's logged margin equals P1's to 4 digits (1.657); other logged fields differ, so likely a coincidence, but the SamPO
+  margin is a sampled-token margin and not comparable.
+- Reading: as in m3-dpo-len, LEN pairs teach brevity and cost 10–13 points at the standard recipe. SamPO gave the best
+  gain of the four arms, but its comparison with P1 is unpaired (different generation sample and seed). Follow-ups:
+  m3-dpo-sampo (Modal, full data) and m3-dpo-sampo2 (Kaggle, paired SamPO vs plain on two fresh samples).

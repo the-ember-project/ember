@@ -18,8 +18,8 @@ A small open model (≤3B, runs on a laptop CPU) that reasons reliably by combin
 - M5: far. Best 1.5B: mix7 80.3–80.7 (T3D/GOLD/MIXR trained arms tie under voting; T3D greedy 76.4) vs 83.2 needed
   (m3-dpo-label V1 FAIL, #52). Training gains shrink under voting (+4–7 greedy → +2.5–3.4 mix7). Reassess at 12-27.
 - M6: FAILED twice in form: round 2 −4.5/−0.4 (#51); all-7473-q round collapsed to 62% (#52). #53: verbosity drift
-  (self-revision into the cap) explains most seed failures (gain vs cap hits ρ=−0.83, 15 arms); testing length-safe
-  pairs / SamPO (m3-dpo-len, -len2) before any further iteration.
+  explains most seed failures (ρ=−0.83). #54: length-safe pairs stop drift but cause brevity (−6 to −13); testing the
+  SamPO loss (m3-dpo-sampo, -sampo2) before any further iteration.
 - M4: 47 sessions, 38 results, ~$1.2–1.6/session; all heavy compute on lab/Kaggle. Binding constraint: Kaggle 24 h/7 d.
 
 ## Check 2026-11-27 (done early; nothing else runnable)

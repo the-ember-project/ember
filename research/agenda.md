@@ -25,16 +25,17 @@
 1. **Done #53: m3-dpo-reg** (R1/R2 PASS only because the S control drifted: S −3.6/−0.7 with 198/119 cap hits; R3, R4
    FAIL; data scaling not supported). Cross-job: gain vs test cap hits ρ=−0.83 over 15 arms → verbosity drift
    (self-revision loops) is the recipe's main failure mode and caps the gain at ~+3.8.
-2. **Queued #53, both GPUs (predictions in READMEs):**
-   - **m3-dpo-len** (Modal `run.py 255`): full 7473 q, lr 5e-5 (collapse setting). P1 (PLAIN) vs N1/N2 (LEN pairs:
-     shortest finished correct chosen vs a wrong sample ≥ as long) + SOUPN + NS (LEN, 3000 q, expl.). C: P1 ≥100 cap
-     hits; L1 N ≤30 cap hits & ≤1.1× BASE tokens; L2 each N ≥+2 p<.05; L3 N−P1 ≥+2; L4 N−BASE ≥+4.5 (pred FAIL); L5 soup.
-   - **m3-dpo-len2** (Kaggle `lab.py 200`): 3000 q, two pipelines/own gen samples: N1 vs P1; N2 vs SP1 (SamPO loss).
-     K1 N ≤30 cap hits; K2 mean N−BASE ≥+3; K3 N1−P1 ≥+1; K4 SamPO ≤30 caps and ≥+2.
-   **Back →** `python experiments/m3-dpo-len/analyze.py`, `python experiments/m3-dpo-len2/analyze.py`.
-   If LEN stops drift and gains hold: adopt LEN as default; then (a) M6 retry: round 2 with LEN pairs, BASE reference;
-   (b) M5: LEN at full data + mix7. If LEN fails but SamPO works: switch loss. If both fail: drift isn't a pair-length
-   effect → try early stopping on a held-out cap-hit monitor.
+2. **Done #54: m3-dpo-len / -len2** (confirmatory): LEN pairs stop drift (0–1 cap hits) but overshoot into brevity
+   (~130 tok, −6 to −13 on 4 seeds; margins 25–50 = length learned instead of correctness). Plain pairs are already
+   length-balanced, so drift is a loss effect. SamPO at 3000 q: +3.56 (p=.003), one unpaired draw.
+   **Queued #54 (predictions in READMEs):**
+   - **m3-dpo-sampo** (Modal `run.py 250`): full 7473 q, lr 5e-5: S1/S2 SamPO, SOUPS, LM1 (length-matched pairs), P1 plain.
+     Q1 S ≤60 cap hits; Q2 each S ≥+2 p<.05; Q3 S−P1 ≥+3; Q4 LM1; Q5 soup.
+   - **m3-dpo-sampo2** (Kaggle `lab.py 185`, waits for quota ~12-02): 3000 q, 2 fresh samples, paired SP vs P.
+     K1 mean SP−P ≥+1; K2 each SP ≥+2; K3 SP cap hits ≤ P's.
+   **Back →** `python experiments/m3-dpo-sampo/analyze.py`, `python experiments/m3-dpo-sampo2/analyze.py`.
+   If SamPO holds at full data (Q1+Q2): adopt SamPO; then M6 retry (round 2, SamPO, BASE reference) and M5 (SamPO soup at
+   full data + mix7). If SamPO also drifts: early stopping on a held-out cap-hit monitor, or lower lr × fewer steps.
 3. M5 honest status: best 1.5B mix7 80.7 vs 83.2 needed; trained arms tie under voting. Reassess at the 12-27 check.
 4. Thread 4: Modal resets 12-01 ($28/mo); Kaggle 24 h/7 d. Keep one job queued on each.
 5. Earlier done items: m3-dpo-label (#52, gold = self-vote; T3D ties under mix7), m3-dpo-data (#52 collapse),

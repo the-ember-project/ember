@@ -34,3 +34,20 @@ L1 FAIL → the drift is not driven by pair length; try a loss-side fix (length-
 
 ## Run
 `run.py 255` on Modal. CPU smoke (0.5B, HF backend, tiny sizes) before queuing. **Back →** `python experiments/m3-dpo-len/analyze.py`.
+
+## Results (#54, confirmatory; Modal 197 min, $3.87)
+n=1319. BASE 69.83 (15 cap hits, 225 tok/answer).
+| arm | acc | Δ BASE (fixed/broken, p) | cap hits | tok/ans | final margin |
+|---|---|---|---|---|---|
+| N1 (LEN) | 63.68 | −6.14 (106/187, 3e-6) | 0 | 137 | 49.6 |
+| N2 (LEN) | 63.23 | −6.60 (118/205, 2e-6) | 0 | 131 | 48.5 |
+| SOUPN | 64.37 | −5.46 (116/188, 4e-5) | 0 | 134 | – |
+| NS (LEN, 3000 q, expl.) | 62.77 | −7.05 (p=4e-7) | 0 | 121 | 24.6 |
+| P1 (PLAIN) | 58.07 | −11.75 (116/271, 2e-15) | 518 | 337 | 12.3 |
+- V PASS (E=4370). C yes (P1 collapsed again: 518 cap hits).
+- **L1 PASS** (0 cap hits; 131–137 tok ≤ 247). **L2 FAIL** (both N −6). **L3 PASS** (N−P1 +5.4; +5.6 p=2e-4, +5.2 p=4e-4).
+  **L4 FAIL**. L5 PASS (SOUPN +0.68 over N1).
+- Reading: LEN pairs stop the drift but **overshoot into brevity**: answers shrink to ~60% of BASE length and accuracy falls 6
+  points. The final margins (~49, vs 12 for P1) show length is a trivially separable feature: DPO learns "shorter" rather than
+  "correct". The plain pairs are length-balanced (chosen 227 vs rejected 232 tok; chosen longer 49%), so the plain-recipe
+  drift is not a pair-length bias. The LEN fix is dropped. Next: m3-dpo-sampo (SamPO loss, length-matched pairs).

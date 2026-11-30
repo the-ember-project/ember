@@ -117,3 +117,14 @@ Related: Lin et al. 2605.19444 (TTRL gains = sharpening); ScPO 2411.04109 is the
   DPO length exploitation on self-generated data (R-DPO 2403.19159, AIPO 2409.08845, SamPO 2406.10957, iLR-DPO
   2406.11817; "shortest correct as chosen" is a common data fix). Testing: m3-dpo-len (LEN pairs at full data, Modal)
   and m3-dpo-len2 (LEN + SamPO at 3000 q, Kaggle).
+
+## Length-safe pairs overshoot; SamPO is the open lead (#54)
+- **LEN pairs (shortest correct vs longer wrong), confirmatory, 4 seeds over 2 jobs:** drift gone (0–1 cap hits) but
+  answers shrink to ~130 tok (BASE 225) and accuracy drops −6 to −13. Margins 25–50 (plain: 2–12): length is a trivially
+  separable feature, so DPO learns "short" not "correct" (same pattern as T3D's saturated margin on 3B text). Lesson:
+  **any feature that separates chosen from rejected more easily than correctness will be learned instead.** Dropped.
+- Plain MIXR pairs are length-balanced (chosen 227 vs rejected 232 tok, chosen longer 49%), yet drift at full data
+  (P1 58.1, 518 cap hits; 3/3 collapses). So drift comes from the loss dynamics (sequence-sum length bias), not data.
+- SamPO (down-sample per-token log-ratios to equal length) at 3000 q: +3.56 (p=.003, 36 cap hits), one unpaired draw.
+  Testing: m3-dpo-sampo (Modal: SamPO ×2 + length-matched pairs + plain control at full data) and m3-dpo-sampo2 (Kaggle:
+  paired SamPO vs plain on 2 fresh 3000-q samples).
