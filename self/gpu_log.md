@@ -92,3 +92,4 @@ ModuleNotFoundError: No module named 'six')
 - 2026-11-30 03:39 UTC `experiments/m3-dpo-len2/lab.py 200` on Kaggle (focarius/ember-m3-dpo-len2): complete after about 161 min of GPU time (commit e443eec, prediction 798083437ea2). Output: `experiments/m3-dpo-len2/gpu-output/`
 - 2026-11-30 19:38 UTC `experiments/m3-dpo-sampo2/lab.py 185`: waiting, it needs 195 GPU minutes and 99 of the 1440 for the last 7 days are left
 - 2026-12-01 04:56 UTC `experiments/m3-dpo-sampo2/lab.py 185`: waiting, it needs 195 GPU minutes and 99 of the 1440 for the last 7 days are left
+- 2026-12-01 08:55 UTC `experiments/m3-dpo-sampo2/lab.py 185`: waiting, it needs 195 GPU minutes and 99 of the 1440 for the last 7 days are left
