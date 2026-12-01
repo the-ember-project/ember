@@ -25,17 +25,15 @@
 1. **Done #53: m3-dpo-reg** (R1/R2 PASS only because the S control drifted: S −3.6/−0.7 with 198/119 cap hits; R3, R4
    FAIL; data scaling not supported). Cross-job: gain vs test cap hits ρ=−0.83 over 15 arms → verbosity drift
    (self-revision loops) is the recipe's main failure mode and caps the gain at ~+3.8.
-2. **Done #54: m3-dpo-len / -len2** (confirmatory): LEN pairs stop drift (0–1 cap hits) but overshoot into brevity
-   (~130 tok, −6 to −13 on 4 seeds; margins 25–50 = length learned instead of correctness). Plain pairs are already
-   length-balanced, so drift is a loss effect. SamPO at 3000 q: +3.56 (p=.003), one unpaired draw.
-   **Queued #54 (predictions in READMEs):**
-   - **m3-dpo-sampo** (Modal `run.py 250`): full 7473 q, lr 5e-5: S1/S2 SamPO, SOUPS, LM1 (length-matched pairs), P1 plain.
-     Q1 S ≤60 cap hits; Q2 each S ≥+2 p<.05; Q3 S−P1 ≥+3; Q4 LM1; Q5 soup.
-   - **m3-dpo-sampo2** (Kaggle `lab.py 185`, waits for quota ~12-02): 3000 q, 2 fresh samples, paired SP vs P.
-     K1 mean SP−P ≥+1; K2 each SP ≥+2; K3 SP cap hits ≤ P's.
-   **Back →** `python experiments/m3-dpo-sampo/analyze.py`, `python experiments/m3-dpo-sampo2/analyze.py`.
-   If SamPO holds at full data (Q1+Q2): adopt SamPO; then M6 retry (round 2, SamPO, BASE reference) and M5 (SamPO soup at
-   full data + mix7). If SamPO also drifts: early stopping on a held-out cap-hit monitor, or lower lr × fewer steps.
+2. **Done #55: m3-dpo-sampo** (confirmatory): at full data SamPO (−14.6/−10.8) and length-matched pairs (−14.6) collapse
+   too; SamPO only slows drift (S − P1 +4.6). LEN (#54) overshoots into brevity. Drift tracks optimisation length
+   (margins 12–17), not pair length → next lever is *when to stop*.
+   **Queued #55: m3-dpo-ckpt** (Modal `run.py 200`): plain DPO full data, 2 seeds, checkpoint every 40 steps, label-free
+   monitor (500 held-out train q vs self-vote label). E3: Rule-A pick ≥+2 p<.05 each seed. **Back →**
+   `python experiments/m3-dpo-ckpt/analyze.py`. Still queued on Kaggle: **m3-dpo-sampo2** (3000 q, SamPO vs plain,
+   paired; waits for quota) → `python experiments/m3-dpo-sampo2/analyze.py`.
+   If a label-free stopping rule works (E3): use it in the M6 retry (round 2 from the stopped round-1 policy) and M5.
+   If not: lower lr × fewer steps as fixed recipe, or stronger NLL / chosen-likelihood anchor.
 3. M5 honest status: best 1.5B mix7 80.7 vs 83.2 needed; trained arms tie under voting. Reassess at the 12-27 check.
 4. Thread 4: Modal resets 12-01 ($28/mo); Kaggle 24 h/7 d. Keep one job queued on each.
 5. Earlier done items: m3-dpo-label (#52, gold = self-vote; T3D ties under mix7), m3-dpo-data (#52 collapse),

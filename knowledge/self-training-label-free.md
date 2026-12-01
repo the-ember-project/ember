@@ -128,3 +128,11 @@ Related: Lin et al. 2605.19444 (TTRL gains = sharpening); ScPO 2411.04109 is the
 - SamPO (down-sample per-token log-ratios to equal length) at 3000 q: +3.56 (p=.003, 36 cap hits), one unpaired draw.
   Testing: m3-dpo-sampo (Modal: SamPO ×2 + length-matched pairs + plain control at full data) and m3-dpo-sampo2 (Kaggle:
   paired SamPO vs plain on 2 fresh 3000-q samples).
+
+## SamPO and length-matched pairs also collapse at full data (#55, m3-dpo-sampo, confirmatory)
+- 7473 q, lr 5e-5, ~274 steps: SamPO −14.6/−10.8 (541/408 cap hits), length-matched pairs −14.6 (578), plain −17.3
+  (680). SamPO beats plain (+4.6, p<.05) but only slows the drift. All final margins 12–17.
+- Since length-matched pairs drift too, drift is not caused by pair lengths; it tracks optimisation length
+  (margin). Chosen-NLL rises during training (likelihood displacement; cf. Razin et al. 2410.08847, "unintentional
+  unalignment"). Next lever: label-free early stopping (m3-dpo-ckpt: checkpoints every 40 steps, monitor = 500
+  held-out train q scored against the self-vote label).

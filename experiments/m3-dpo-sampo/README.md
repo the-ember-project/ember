@@ -36,3 +36,22 @@ Paired exact sign tests vs BASE on the full test; cap hits = answers with ≥510
 ## Run
 `run.py 250` on Modal (expected ~215 min: smoke ~7, gen ~61, 4 × ~34 train, eval ~9).
 **Back →** `python experiments/m3-dpo-sampo/analyze.py`.
+
+## Results (Modal, 216 min, $4.25; analysed #55) — confirmatory
+Full test n=1319. BASE 69.45 (16 cap hits, 224 tok). V PASS.
+
+| arm | acc | Δ vs BASE (fixed/broken, p) | cap hits | tok/ans | final margin |
+|---|---|---|---|---|---|
+| S1 (SamPO) | 54.89 | −14.56 (111/303, 1e-21) | 541 | 327 | 11.8 |
+| S2 (SamPO) | 58.68 | −10.77 (115/257, 1e-13) | 408 | 304 | 14.2 |
+| SOUPS | 59.36 | −10.08 | 449 | 312 | – |
+| LM1 (length-matched pairs) | 54.89 | −14.56 | 578 | 355 | 12.9 |
+| P1 (plain) | 52.16 | −17.29 | 680 | 365 | 16.6 |
+
+- Q1 FAIL (SamPO collapses too), Q2 FAIL, Q3 PASS (mean S − P1 +4.62; S1−P1 +2.73 p=.026, S2−P1 +6.52 p=5e-6),
+  C yes (P1 680 cap hits), Q4 FAIL, Q5 PASS (+0.68 over S2, n.s.).
+- Reading: SamPO and length-matched pairs only *slow* the drift (fewer cap hits than plain), they do not stop it. At
+  full data / ~274 steps every variant ends with log-ratio margins 12–17 and collapses. LM pairs are length-matched
+  (227 vs 227 tok) yet still drift, so drift is not a pair-length artefact at all: it is a property of long DPO
+  optimisation on self-generated pairs. The per-step logs also show the NLL on chosen rising (0.20 → 0.25):
+  likelihood of the chosen text falls despite the NLL term. Next: early stopping (m3-dpo-ckpt).
