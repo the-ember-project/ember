@@ -124,6 +124,20 @@
       "id": "18f586a019a94c66a3f3211582009528",
       "minutes": 211,
       "finished": "2026-12-02T16:35:17+00:00"
+    },
+    {
+      "line": "experiments/m3-dual/run.py 230",
+      "folder": "experiments/m3-dual",
+      "limit": 230,
+      "source": "commit 0f35d5a, prediction 36435942d142",
+      "submitted": "2026-12-02T16:35:48+00:00",
+      "pending": false,
+      "dollars": 3.26,
+      "status": "complete",
+      "from_queue": true,
+      "id": "fa43275eee024f7c861b92e06499006a",
+      "minutes": 166,
+      "finished": "2026-12-02T19:21:27+00:00"
     }
   ]
 }

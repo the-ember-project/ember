@@ -1,0 +1,26 @@
+{
+ "D_s60": {
+  "mix7_acc": 0.7862,
+  "g3_acc": 0.768,
+  "mix7_tok_per_q": 1138.2,
+  "cot_tok_per_q": 443.2,
+  "pal_tok_per_q": 695.0,
+  "pal_exec_rate": 0.9807
+ },
+ "C_s80": {
+  "mix7_acc": 0.8143,
+  "g3_acc": 0.7908,
+  "mix7_tok_per_q": 1155.6,
+  "cot_tok_per_q": 432.1,
+  "pal_tok_per_q": 723.5,
+  "pal_exec_rate": 0.8575
+ },
+ "BASE": {
+  "mix7_acc": 0.7642,
+  "g3_acc": 0.743,
+  "mix7_tok_per_q": 1123.7,
+  "cot_tok_per_q": 447.8,
+  "pal_tok_per_q": 675.9,
+  "pal_exec_rate": 0.897
+ }
+}
