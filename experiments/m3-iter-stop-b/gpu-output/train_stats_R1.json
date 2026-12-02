@@ -1,0 +1,54 @@
+{
+ "MIXR": {
+  "pair_questions": 1495,
+  "label_precision_on_pair_q": 0.9324414715719064,
+  "pairs": 2379,
+  "chosen_correct": 0.9230769230769231,
+  "chosen_ntok": 229.05128205128204,
+  "rejected_ntok": 230.4577553593947,
+  "chosen_trunc": 0.0025220680958385876,
+  "rejected_trunc": 0.01807482135350988,
+  "chosen_longer": 0.5086170659941152,
+  "E": 2379
+ },
+ "COT": {
+  "pair_questions": 1328,
+  "label_precision_on_pair_q": 0.8960843373493976,
+  "pairs": 2007,
+  "chosen_correct": 0.8794220229197808,
+  "chosen_ntok": 226.66467364225213,
+  "rejected_ntok": 227.6512207274539,
+  "chosen_trunc": 0.003487792725460887,
+  "rejected_trunc": 0.018933731938216243,
+  "chosen_longer": 0.5146985550572994,
+  "E": 2007
+ },
+ "LEN": {
+  "pair_questions": 1344,
+  "label_precision_on_pair_q": 0.9263392857142857,
+  "pairs": 1969,
+  "chosen_correct": 0.9156932453021839,
+  "chosen_ntok": 179.50634840020314,
+  "rejected_ntok": 257.6297613001524,
+  "chosen_trunc": 0.0,
+  "rejected_trunc": 0.025393600812595226,
+  "chosen_longer": 0.0,
+  "E": 1969
+ },
+ "LM": {
+  "pair_questions": 1330,
+  "label_precision_on_pair_q": 0.9285714285714286,
+  "pairs": 1959,
+  "chosen_correct": 0.9218989280245024,
+  "chosen_ntok": 228.84022460439,
+  "rejected_ntok": 228.29606942317508,
+  "chosen_trunc": 0.0,
+  "rejected_trunc": 0.0,
+  "chosen_longer": 0.5165900969882593,
+  "E": 1959
+ },
+ "E": 1959,
+ "n_q": 3487,
+ "anchor_items": 1372,
+ "anchor_correct": 0.9919825072886297
+}

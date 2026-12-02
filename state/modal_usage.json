@@ -110,6 +110,20 @@
       "id": "8b4bfa2dc41046f09f9862eaef276b1c",
       "minutes": 206,
       "finished": "2026-12-02T06:36:41+00:00"
+    },
+    {
+      "line": "experiments/m3-iter-stop-b/run.py 250",
+      "folder": "experiments/m3-iter-stop-b",
+      "limit": 250,
+      "source": "commit 22f356f, prediction 9c4f0b9d95b1",
+      "submitted": "2026-12-02T13:04:19+00:00",
+      "pending": false,
+      "dollars": 4.15,
+      "status": "complete",
+      "from_queue": true,
+      "id": "18f586a019a94c66a3f3211582009528",
+      "minutes": 211,
+      "finished": "2026-12-02T16:35:17+00:00"
     }
   ]
 }
