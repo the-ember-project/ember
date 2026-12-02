@@ -20,3 +20,17 @@ Paired exact sign tests; cap hits = answers ≥510 tokens.
 
 ## Run
 `lab.py 185` on Kaggle (expected ~160 min, as m3-dpo-len2). **Back →** `python experiments/m3-dpo-sampo2/analyze.py`.
+
+## Results (Kaggle, 165 min; confirmatory)
+3000 q, two fresh gen samples (A, B), same pairs/seed per SamPO-vs-plain pair; full test n=1319.
+| arm | acc | vs BASE | cap hits | final margin |
+|---|---|---|---|---|
+| P2 (plain, sample A) | 74.91 | +5.23 (p=3e-5) | 40 | 4.69 |
+| SP2 (SamPO, A) | 74.37 | +4.70 (p=1e-4) | 40 | 3.66 |
+| P3 (plain, sample B) | 64.82 | −4.70 (p=8e-4) | 287 | 8.30 |
+| SP3 (SamPO, B) | 68.69 | −0.83 (p=.56) | 113 | 4.14 |
+- SP2 − P2 = −0.53 (p=.62); SP3 − P3 = +3.87 (p=5e-4).
+- **K1 FAIL** (mean +1.67 but SP2−P2 < 0). **K2 FAIL** (SP3 −0.83). **K3 PASS** (153 ≤ 327 cap hits).
+- Reading: SamPO slows verbosity drift (fewer cap hits, lower margin) but does not prevent it; on draw B both drifted.
+  Plain DPO at 3000 q drifted in 1 of 2 draws (P3 margin 8.3, matching the "margin > ~8 = danger" rule). Combined
+  with m3-dpo-sampo (full data: SamPO collapses), SamPO is dropped; label-free checkpoint stopping (m3-dpo-ckpt) is the fix.

@@ -35,3 +35,29 @@ Metric: greedy accuracy on full GSM8K test, paired sign test. Cap hits = ntok �
 
 ## Run
 CPU smoke (0.5B, HF, SMOKE_ONLY) passed every phase incl. merge, max_steps, picks; analyze.py ran on its output. `run.py 250` on Modal (chain A) and `experiments/m3-iter-stop-b/run.py 250` (chain B). Analysis: `analyze.py [dir]`.
+
+## Results — chain A (Modal, 206 min, $4.04; confirmatory)
+Full GSM8K test n=1319, BASE 69.75. Rule-A picks: R1 s40, R2 s40, C s40 (all early; finals drifted).
+| arm | acc | vs BASE | cap hits | tok |
+|---|---|---|---|---|
+| R1p (half data, stopped) | 75.21 | +5.46 (136/64, p=4e-7) | 2 | 233 |
+| R1m (merged) | 75.13 | +5.38 | 5 | 233 |
+| R2p (round 2, stopped) | 75.13 | +5.38 (168/97) | 13 | 232 |
+| R2 final (no stop) | 71.87 | +2.12 (p=.12) | 314 | 305 |
+| Cp (1 round, all data, stopped) | 74.53 | +4.78 (p=1e-5) | 18 | 220 |
+- **S1 PASS** (+5.46). **S2 FAIL** (R2p − R1p = −0.08, 98/99). **S3 FAIL** (R2p − Cp = +0.61, 112/104, p=.63).
+  **S4 PASS** (−0.08 ≥ −0.5). **S5 PASS** (13). Validity all pass. **M6 not met** (needs S2+S3 in both chains;
+  chain A already fails). Chain B still queued as a replication.
+- Monitor: R2 rose only 94.39 → 95.07 (R1: 90.97 → 94.30). Round 1 already closes most of the greedy-vs-own-vote gap.
+- Half data stopped (R1p +5.46) ≥ all data stopped (Cp +4.78): more questions don't help once stopping is used.
+
+**Exploratory diagnosis (gen files, train split half B, 3986 q; contaminated split, relative only):**
+| generator | CoT sample acc | PAL sample acc | vote acc | labelled q | label prec | q with ≥1 wrong CoT (pairable) |
+|---|---|---|---|---|---|---|
+| BASE (gen0) | 76.1 | 66.8 | 89.1 | 3423 | 95.9 | 1753 |
+| R1m (gen1) | 81.8 | 68.4 | 92.4 | 3546 | 96.8 | 1424 |
+Round 1 lifts CoT samples +5.7 but PAL only +1.6, so the vote (+3.3) rises less than the policy; round 2 gets
+slightly better labels but 19% fewer informative questions and a much smaller greedy-vs-vote gap to close.
+Reading: label-free DPO here is *sharpening* toward the model's own vote (cf. Huang et al. 2024 "self-improvement
+via sharpening"); it saturates once greedy ≈ vote. Compounding would need the label source (vote) itself to improve
+— e.g. train the PAL format too, so the vote rises in step. Hypothesis for a next M6 attempt, untested.

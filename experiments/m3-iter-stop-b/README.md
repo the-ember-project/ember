@@ -10,3 +10,8 @@ counts as met only if S2 and S3 pass in both chains.
 
 ## Run
 `run.py 250` on Modal. Analysis: `python experiments/m3-iter-stop/analyze.py experiments/m3-iter-stop-b/gpu-output`.
+
+## Run change (#57)
+Moved from Modal to Kaggle (one T4, `run.py 360`) to use idle free quota; Modal now runs m3-dual. Only change:
+in-job time budget JOB_MIN default 240 → 340 (T4 is slower). Predictions unchanged. Chain A already failed S2/S3,
+so M6 cannot be met in this form; chain B is now a replication of S1/S2/S3.

@@ -525,7 +525,7 @@ def main():
         except BaseException:
             import traceback; traceback.print_exc(); rc = 1
         import gc; gc.collect(); sys.stdout.flush(); sys.stderr.flush(); os._exit(rc)
-    T0 = time.time(); LIMIT = float(os.environ.get("JOB_MIN", "240")) * 60
+    T0 = time.time(); LIMIT = float(os.environ.get("JOB_MIN", "340")) * 60
     if a.backend == "auto":
         a.backend = "hf"
         try:

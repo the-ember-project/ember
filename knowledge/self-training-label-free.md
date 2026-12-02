@@ -144,3 +144,14 @@ Related: Lin et al. 2605.19444 (TTRL gains = sharpening); ScPO 2411.04109 is the
 - Peak window is narrow and seed-dependent (P2 already −2 at s80): a fixed step count won't do; monitor needed.
 - Collapse starts once log-ratio margin passes ~4–8 (picked ckpts at 1.0–1.6). Cheap (500 greedy gens per ckpt).
 - Next: M6 retry with stopping in both rounds (m3-iter-stop, chains A/B on Modal).
+
+## #57: stopped iteration and SamPO replication
+- m3-iter-stop chain A (confirmatory): stopped R1 (half data) +5.46; stopped R2 from it +5.38 (R2p−R1p −0.08);
+  stopped 1-round all-data control +4.78. **M6 fails again even with stopping** — no drift now, just no gain.
+  Exploratory diagnosis: R1 lifts own CoT samples +5.7 but PAL +1.6, vote +3.3; round 2 has 19% fewer pairable q.
+  Label-free DPO = sharpening toward own vote; saturates when greedy ≈ vote. To compound, the vote must improve →
+  next idea: train PAL format too (dual-format DPO), which also attacks M5 (5 of 7 mix7 voters are PAL).
+- m3-dpo-sampo2 (confirmatory): SamPO − plain = −0.53 / +3.87 on two draws; K1, K2 FAIL, K3 PASS. SamPO slows
+  drift but doesn't stop it; plain DPO at 3000 q drifted in 1 of 2 draws. Dropped; stopping is the fix.
+- Prior work for dual-format training: Multi-Method Self-Training (Chen et al. 2307.10633; text↔code, SFT, 176B);
+  Code Consistency PO (2609.19002). m3-dual (queued #57) tests DPO on CoT+PAL pairs with one cross-format vote.

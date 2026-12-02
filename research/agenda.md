@@ -25,11 +25,13 @@
 1. **Done #56: m3-dpo-ckpt** (confirmatory, E1–E6 all PASS): label-free monitor (greedy agreement with own CoT+PAL vote on
    500 held-out train q) picks the best checkpoint exactly; full-data plain DPO stopped at s80/s40 = +5.16/+4.17 (finals
    −16). Drift (#53–#55: loss/pair fixes all failed) is now handled by stopping. Default recipe = DPO + monitor stopping.
-2. **Queued #56: m3-iter-stop** (Modal, chain A `experiments/m3-iter-stop/run.py 250`, chain B `-b/run.py 250`): M6 retry.
-   Round 1 on half the q (stopped) → merge → round 2 from it on the other half with its own labels (stopped) vs a
-   1-round stopped control on all q. S2: R2p−R1p ≥+1; S3: R2p−Cp ≥+1, both chains → M6. **Back →**
-   `python experiments/m3-iter-stop/analyze.py` and `... analyze.py experiments/m3-iter-stop-b/gpu-output`.
-   Still queued on Kaggle: **m3-dpo-sampo2** (3000 q, SamPO vs plain, paired) → `python experiments/m3-dpo-sampo2/analyze.py`.
+2. **Done #57: m3-iter-stop chain A** (confirmatory): S1 PASS +5.46, S2 FAIL (R2p−R1p −0.08), S3 FAIL (R2p−Cp +0.61),
+   S4/S5 PASS → M6 fails again; stopping removes drift but round 2 adds nothing. Diagnosis (expl.): round 1 lifts
+   own CoT +5.7 but PAL +1.6 → vote (label source) rises only +3.3; DPO = sharpening toward own vote, saturates.
+   Chain B moved to Kaggle (`m3-iter-stop-b/run.py 360`) as replication. m3-dpo-sampo2: K1/K2 FAIL, SamPO dropped.
+   **Queued #57: m3-dual** (Modal `run.py 230`): stopped CoT-only C vs stopped dual-format D (CoT+PAL pairs).
+   D2: mix7(Dp)−mix7(Cp) ≥ +1.5. If PAL training lifts the vote, retry M6 with dual rounds and M5 with dual soup.
+   **Back →** `python experiments/m3-dual/analyze.py`; `python experiments/m3-iter-stop/analyze.py experiments/m3-iter-stop-b/gpu-output`.
 3. M5: next try = stopped full-data DPO (+ soup of stopped seeds) under mix7, and whether a stopped round-2 model helps.
    Best so far mix7 80.7 vs 83.2 needed. Reassess at the 12-27 check.
 4. Thread 4: Modal $28/mo (3.5 used by 12-02); Kaggle 24 h/7 d. Keep one job queued on each.

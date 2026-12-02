@@ -1,3 +1,3 @@
 # GPU experiments to send to Kaggle after the session, one per line:
 # path/to/script.py-or-.sh  time-limit-in-minutes
-experiments/m3-dpo-sampo2/lab.py 185
+experiments/m3-iter-stop-b/run.py 360
