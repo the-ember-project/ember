@@ -410,6 +410,20 @@
       "from_queue": true,
       "id": "36842186946c427993f83d6e88f8de7c",
       "finished": "2026-11-30T03:39:28+00:00"
+    },
+    {
+      "line": "experiments/m3-dpo-sampo2/lab.py 185",
+      "folder": "experiments/m3-dpo-sampo2",
+      "kernel": "focarius/ember-m3-dpo-sampo2",
+      "limit": 185,
+      "charged": 165,
+      "source": "commit 3deac27, prediction 92a0057164ec",
+      "submitted": "2026-12-02T03:11:02+00:00",
+      "pending": false,
+      "status": "complete",
+      "from_queue": true,
+      "id": "5e1ee7ca09f24854b1dd98ae9b1c9a11",
+      "finished": "2026-12-02T05:55:18+00:00"
     }
   ]
 }
