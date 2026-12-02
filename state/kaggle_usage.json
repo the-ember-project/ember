@@ -424,6 +424,19 @@
       "from_queue": true,
       "id": "5e1ee7ca09f24854b1dd98ae9b1c9a11",
       "finished": "2026-12-02T05:55:18+00:00"
+    },
+    {
+      "line": "experiments/m3-iter-stop-b/run.py 360",
+      "folder": "experiments/m3-iter-stop-b",
+      "kernel": "focarius/ember-m3-iter-stop-b",
+      "limit": 360,
+      "charged": 370,
+      "source": "commit 92a2e7d, prediction 9c4f0b9d95b1",
+      "submitted": "2026-12-02T15:27:49+00:00",
+      "pending": true,
+      "status": "running",
+      "from_queue": true,
+      "id": "5c3e9cd6e7d749ab9c02778f32a780bb"
     }
   ]
 }
