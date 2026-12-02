@@ -136,3 +136,11 @@ Related: Lin et al. 2605.19444 (TTRL gains = sharpening); ScPO 2411.04109 is the
   (margin). Chosen-NLL rises during training (likelihood displacement; cf. Razin et al. 2410.08847, "unintentional
   unalignment"). Next lever: label-free early stopping (m3-dpo-ckpt: checkpoints every 40 steps, monitor = 500
   held-out train q scored against the self-vote label).
+
+## Label-free early stopping works (#56, m3-dpo-ckpt, confirmatory)
+- Full data, plain DPO, 2 seeds, checkpoints every 40 steps. Monitor = 500 held-out train q; score = greedy agreement
+  with the model's own CoT+PAL vote (no gold). Rule A (max agreement) picked the best test checkpoint in both seeds:
+  P1 s80 +5.16 (p=2e-5, 51 cap hits), P2 s40 +4.17 (p=1.5e-4); finals −16.3/−16.6. Spearman(test, monitor) 1.00/0.98.
+- Peak window is narrow and seed-dependent (P2 already −2 at s80): a fixed step count won't do; monitor needed.
+- Collapse starts once log-ratio margin passes ~4–8 (picked ckpts at 1.0–1.6). Cheap (500 greedy gens per ckpt).
+- Next: M6 retry with stopping in both rounds (m3-iter-stop, chains A/B on Modal).

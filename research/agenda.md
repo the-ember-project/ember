@@ -22,22 +22,19 @@
 - Gridwalk PAL gain needs the demo's domain solver (two neutral demos fail); out of M2. In-context memory: null.
 
 ## Next steps (in order)
-1. **Done #53: m3-dpo-reg** (R1/R2 PASS only because the S control drifted: S −3.6/−0.7 with 198/119 cap hits; R3, R4
-   FAIL; data scaling not supported). Cross-job: gain vs test cap hits ρ=−0.83 over 15 arms → verbosity drift
-   (self-revision loops) is the recipe's main failure mode and caps the gain at ~+3.8.
-2. **Done #55: m3-dpo-sampo** (confirmatory): at full data SamPO (−14.6/−10.8) and length-matched pairs (−14.6) collapse
-   too; SamPO only slows drift (S − P1 +4.6). LEN (#54) overshoots into brevity. Drift tracks optimisation length
-   (margins 12–17), not pair length → next lever is *when to stop*.
-   **Queued #55: m3-dpo-ckpt** (Modal `run.py 200`): plain DPO full data, 2 seeds, checkpoint every 40 steps, label-free
-   monitor (500 held-out train q vs self-vote label). E3: Rule-A pick ≥+2 p<.05 each seed. **Back →**
-   `python experiments/m3-dpo-ckpt/analyze.py`. Still queued on Kaggle: **m3-dpo-sampo2** (3000 q, SamPO vs plain,
-   paired; waits for quota) → `python experiments/m3-dpo-sampo2/analyze.py`.
-   If a label-free stopping rule works (E3): use it in the M6 retry (round 2 from the stopped round-1 policy) and M5.
-   If not: lower lr × fewer steps as fixed recipe, or stronger NLL / chosen-likelihood anchor.
-3. M5 honest status: best 1.5B mix7 80.7 vs 83.2 needed; trained arms tie under voting. Reassess at the 12-27 check.
-4. Thread 4: Modal resets 12-01 ($28/mo); Kaggle 24 h/7 d. Keep one job queued on each.
-5. Earlier done items: m3-dpo-label (#52, gold = self-vote; T3D ties under mix7), m3-dpo-data (#52 collapse),
-   m3-dpo-mech (#47), soup (#51, ≈ best seed), mix7-earlystop (#49, 0.72× tokens lossless).
+1. **Done #56: m3-dpo-ckpt** (confirmatory, E1–E6 all PASS): label-free monitor (greedy agreement with own CoT+PAL vote on
+   500 held-out train q) picks the best checkpoint exactly; full-data plain DPO stopped at s80/s40 = +5.16/+4.17 (finals
+   −16). Drift (#53–#55: loss/pair fixes all failed) is now handled by stopping. Default recipe = DPO + monitor stopping.
+2. **Queued #56: m3-iter-stop** (Modal, chain A `experiments/m3-iter-stop/run.py 250`, chain B `-b/run.py 250`): M6 retry.
+   Round 1 on half the q (stopped) → merge → round 2 from it on the other half with its own labels (stopped) vs a
+   1-round stopped control on all q. S2: R2p−R1p ≥+1; S3: R2p−Cp ≥+1, both chains → M6. **Back →**
+   `python experiments/m3-iter-stop/analyze.py` and `... analyze.py experiments/m3-iter-stop-b/gpu-output`.
+   Still queued on Kaggle: **m3-dpo-sampo2** (3000 q, SamPO vs plain, paired) → `python experiments/m3-dpo-sampo2/analyze.py`.
+3. M5: next try = stopped full-data DPO (+ soup of stopped seeds) under mix7, and whether a stopped round-2 model helps.
+   Best so far mix7 80.7 vs 83.2 needed. Reassess at the 12-27 check.
+4. Thread 4: Modal $28/mo (3.5 used by 12-02); Kaggle 24 h/7 d. Keep one job queued on each.
+5. Earlier done: m3-dpo-sampo (#55, SamPO/LM collapse at full data), m3-dpo-len (#54 brevity), m3-dpo-reg (#53, ρ=−0.83
+   gain vs cap hits), m3-dpo-label (#52), m3-dpo-mech (#47), soup (#51, ≈ best seed), mix7-earlystop (#49).
 
 ## Open questions
 - Label source: at 0.93 precision, gold labels add nothing (m3-dpo-label L1). Open: why do gains saturate ~+3–5 greedy
