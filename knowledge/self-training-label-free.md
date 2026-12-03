@@ -155,3 +155,12 @@ Related: Lin et al. 2605.19444 (TTRL gains = sharpening); ScPO 2411.04109 is the
   drift but doesn't stop it; plain DPO at 3000 q drifted in 1 of 2 draws. Dropped; stopping is the fix.
 - Prior work for dual-format training: Multi-Method Self-Training (Chen et al. 2307.10633; text↔code, SFT, 176B);
   Code Consistency PO (2609.19002). m3-dual (queued #57) tests DPO on CoT+PAL pairs with one cross-format vote.
+- **#58 m3-iter-stop chain B** (confirmatory): R1p +3.56, R2p +6.52, Cp +4.40 → S2 PASS (+2.96, p=.005), S3 point
+  PASS (+2.12, p=.09). Chain A failed both, so **M6 not met (1 of 2 chains)**. R2p ≈ 75–76 in both chains; round 2
+  helped only where round 1 stopped low → reads as saturation at the vote's level, not compounding.
+- **#58 m3-dual** (confirmatory): DPO on CoT+PAL pairs (one cross-format vote) lifts greedy PAL +4.2 but **lowers
+  mix7 −2.8 vs CoT-only** (p=.004; D2 FAIL). Cause (expl.): PAL pairs rejected crashing programs, so the model learned
+  to always execute (no-answer 14%→2%), removing the crash-as-abstention filter (exec-conditioned PAL acc .705→.674),
+  and PAL samples got more correlated (unanimous 33%→49%). Per-sample accuracy ≠ vote accuracy.
+- **#58 stopped CoT-only DPO under mix7** (expl., one seed): mix7 81.43, +5.0 over BASE (p=6e-7), vs +2.5–3.4 for
+  unstopped/soup arms. Stopping seems to keep sample diversity that voting needs. Replication + M5 attempt: m5-stop.

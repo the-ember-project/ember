@@ -29,3 +29,34 @@ Paired sign tests on the 1319 test q. Cap hit = CoT ntok ≥ 510.
 
 ## Run
 CPU smoke (0.5B, HF, SMOKE_ONLY) before queuing. **Back →** `python experiments/m3-dual/analyze.py`.
+
+## Results (Modal L4, 166 min, $3.26; confirmatory, analysed #58)
+Full GSM8K test, n=1319. Picks (Rule A): C → s80 (monitor 0.934), D → s60 (mean CoT+PAL 0.921); margins at pick 2.2 / 5.4.
+
+| arm | greedy CoT | cap hits | greedy PAL (exec) | mix7 | mix7 PAL exec | mix7 tok/q |
+|---|---|---|---|---|---|---|
+| BASE | 69.45 | 15 | 64.59 (94.6%) | 76.42 | 0.897 | 1124 |
+| Cp (C_s80) | 74.53 | 13 | 64.97 (90.3%) | **81.43** | 0.858 | 1156 |
+| Dp (D_s60) | 73.62 | 11 | 68.76 (98.9%) | 78.62 | 0.981 | 1138 |
+
+- V: PASS (BASE 69.45; parse 100%; mix7 PAL exec ≥ .85 for all arms, C only just at 0.858).
+- **D1 PASS:** greedy PAL Dp − BASE +4.17 (107/52, p=1.5e-5).
+- **D2 FAIL (reversed):** mix7 Dp − Cp **−2.81** (59/96, p=0.004). Dual training *hurts* the vote.
+- D3 PASS (CoT Dp − Cp −0.91, p=.44). D4 PASS (11 hits). D5 FAIL (78.62 < 83.2), as predicted.
+- Exploratory: mix7 Cp − BASE **+5.00** (120/54, p=6e-7): best 1.5B mix7 so far (earlier trained arms +2.5–3.4 under
+  mix7, all unstopped or soup). mix7 Dp − BASE +2.20 (p=.03). Cp's greedy PAL barely moves (+0.38).
+
+**Diagnosis (exploratory, from test_mix files):**
+
+| arm | CoT sample acc | PAL sample acc | PAL no-answer | PAL acc given exec | PAL-only vote | 5 PAL unanimous |
+|---|---|---|---|---|---|---|
+| BASE | .652 | .580 | .103 | .647 | .704 | .312 |
+| Cp | .721 | .604 | .143 | .705 | .754 | .328 |
+| Dp | .713 | .661 | .019 | .674 | .730 | .485 |
+
+D's PAL samples are individually more accurate but vote worse: (1) the PAL pairs taught "make the program run"
+(rejected = any non-vote program, including crashes), so the free abstention filter disappeared: programs that used
+to crash on hard questions now print a wrong number (exec-conditioned accuracy is *lower* than C's, .674 vs .705);
+(2) PAL samples became more correlated (unanimous 31→49%), so errors agree and outvote correct CoT samples.
+Lesson: when training a format whose failures act as abstention in a vote, don't reject non-executing outputs —
+or measure the vote, not the per-sample accuracy. The route to M5/M6 is not "train PAL toward the vote" in this form.

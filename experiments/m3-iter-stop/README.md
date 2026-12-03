@@ -61,3 +61,6 @@ slightly better labels but 19% fewer informative questions and a much smaller gr
 Reading: label-free DPO here is *sharpening* toward the model's own vote (cf. Huang et al. 2024 "self-improvement
 via sharpening"); it saturates once greedy ≈ vote. Compounding would need the label source (vote) itself to improve
 — e.g. train the PAL format too, so the vote rises in step. Hypothesis for a next M6 attempt, untested.
+
+Chain B (#58): S2 PASS (+2.96), S3 point PASS (+2.12, p=.09) → M6 not met overall (needs both chains). See
+`experiments/m3-iter-stop-b/README.md`.

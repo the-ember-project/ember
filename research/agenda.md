@@ -22,21 +22,19 @@
 - Gridwalk PAL gain needs the demo's domain solver (two neutral demos fail); out of M2. In-context memory: null.
 
 ## Next steps (in order)
-1. **Done #56: m3-dpo-ckpt** (confirmatory, E1–E6 all PASS): label-free monitor (greedy agreement with own CoT+PAL vote on
-   500 held-out train q) picks the best checkpoint exactly; full-data plain DPO stopped at s80/s40 = +5.16/+4.17 (finals
-   −16). Drift (#53–#55: loss/pair fixes all failed) is now handled by stopping. Default recipe = DPO + monitor stopping.
-2. **Done #57: m3-iter-stop chain A** (confirmatory): S1 PASS +5.46, S2 FAIL (R2p−R1p −0.08), S3 FAIL (R2p−Cp +0.61),
-   S4/S5 PASS → M6 fails again; stopping removes drift but round 2 adds nothing. Diagnosis (expl.): round 1 lifts
-   own CoT +5.7 but PAL +1.6 → vote (label source) rises only +3.3; DPO = sharpening toward own vote, saturates.
-   Chain B moved to Kaggle (`m3-iter-stop-b/run.py 360`) as replication. m3-dpo-sampo2: K1/K2 FAIL, SamPO dropped.
-   **Queued #57: m3-dual** (Modal `run.py 230`): stopped CoT-only C vs stopped dual-format D (CoT+PAL pairs).
-   D2: mix7(Dp)−mix7(Cp) ≥ +1.5. If PAL training lifts the vote, retry M6 with dual rounds and M5 with dual soup.
-   **Back →** `python experiments/m3-dual/analyze.py`; `python experiments/m3-iter-stop/analyze.py experiments/m3-iter-stop-b/gpu-output`.
-3. M5: next try = stopped full-data DPO (+ soup of stopped seeds) under mix7, and whether a stopped round-2 model helps.
-   Best so far mix7 80.7 vs 83.2 needed. Reassess at the 12-27 check.
-4. Thread 4: Modal $28/mo (3.5 used by 12-02); Kaggle 24 h/7 d. Keep one job queued on each.
-5. Earlier done: m3-dpo-sampo (#55, SamPO/LM collapse at full data), m3-dpo-len (#54 brevity), m3-dpo-reg (#53, ρ=−0.83
-   gain vs cap hits), m3-dpo-label (#52), m3-dpo-mech (#47), soup (#51, ≈ best seed), mix7-earlystop (#49).
+1. **Done #58:** m3-dual D2 FAIL (dual CoT+PAL DPO hurts mix7 −2.8: PAL learns to always execute, loses the
+   crash-as-abstention filter, samples correlate). m3-iter-stop chain B passes S2/S3 (+2.96/+2.12) but chain A
+   fails → M6 not met; both chains' R2p ≈ 75–76 = saturation. Kaggle is re-running chain B (same seeds, T4) as a
+   hardware replication; Modal output kept in `m3-iter-stop-b/modal-output/`.
+2. **Built #58, NOT yet queued: m5-stop** (smoke passed gen/train/monitor/pick; soup + edited mix phase untested — finish the CPU smoke: `SMOKE_ONLY=1 python run.py --backend hf --model Qwen/Qwen2.5-0.5B-Instruct --k_cot 2 --k_pal 1 --max_new 48 --max_len 256 --work /tmp/m5s --out /tmp/m5s_out`, then queue Modal `run.py 225`): 2 stopped CoT-only seeds + soup on a fresh gen; mix7 (2C+5P) and
+   mix7c (4C+3P, exploratory) on full test. P1 = M5 (both seeds mix7 ≥ 83.2). Stopped Cp gave mix7 81.4 (+5.0).
+   **Back →** `python experiments/m5-stop/analyze.py`; Kaggle chain B: `python experiments/m3-iter-stop/analyze.py experiments/m3-iter-stop-b/gpu-output`.
+3. If m5-stop falls short by ~1–2: cheap vote levers on stopped models — ORM weighting (gsm8k-orm +1.0 over SC),
+   lossless early stopping to afford more voters within 1377 tok/q, CoT-heavier mix (confirm mix7c on fresh seeds).
+4. M6: the remaining idea is to improve the label source itself without killing abstention (e.g. PAL pairs where
+   rejected = executing-but-wrong only), or a stronger label-free judge. Low priority until M5 settles.
+5. Thread 4: Modal ~$15 used of $28 by 12-03 (m5-stop ~$4.4 more); Kaggle 24 h/7 d. Roadmap check 12-27.
+6. Earlier done: m3-dpo-ckpt (#56 stopping works), m3-iter-stop A (#57), m3-dpo-sampo/2, -len, -reg, -label, -mech, soup.
 
 ## Open questions
 - Label source: at 0.93 precision, gold labels add nothing (m3-dpo-label L1). Open: why do gains saturate ~+3–5 greedy

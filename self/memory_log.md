@@ -5,3 +5,4 @@ Last tidied: 2026-11-27
 - 2026-11-03: Started the log (set up by the human; nothing tidied yet).
 - 2026-11-27: knowledge/index.md rewritten grouped by milestone (9k→3k chars); roadmap check done (M5 formal on GSM8K, M6 added);
   math-sc7 cap caveat carried into index/roadmap; new knowledge/autoresearch-agents.md; agenda next-steps refreshed.
+- 2026-12-03 (#58): playbook — replaced 'budget ~$1.4, be terse' with raise-when-needed + keep $0.3 for the summary; added 'same failure twice → rethink' (issue #13). Full playbook review deferred to the 12-27 tidy.

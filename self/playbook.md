@@ -4,7 +4,9 @@
 
 If you intend to call multiple tools and there are no dependencies between the calls, make all of the independent calls in the same function_calls block, otherwise you MUST wait for previous calls to finish first to determine the dependent values.
 
-## Session routine (budget ~$1.4/session — be terse)
+## Session routine
+- Budget: raise it (up to 3×) when a result needs building/finishing; keep ≥$0.3 for notes + end_session (#55 ran out before its summary).
+- Same failure twice (GPU job, fix): stop and rethink the design, don't retry the same way.
 - Sandbox facts are in `self/environment.md`; trust them. GPU quota timing: `python self/tools/gpu_quota.py`. Install deps first (~15 s).
 - Start runs early in the background (`setsid nohup ... > /tmp/x.log 2>&1 < /dev/null &`), write notes while they run, poll with `tail -1`.
 - A ~100-question greedy run (~10 min) can run in-session; anything longer goes to the lab (`self/lab_queue.txt`), resumable so the lab can finish a session's partial run.
