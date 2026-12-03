@@ -27,3 +27,11 @@ R2 final 66.11 (166 hits); Cp (s60) 73.84 (+4.40).
 - Reading (exploratory): R2p lands at ~75–76 in both chains (A 75.13, B 75.97). Round 2 helped in B because B's round 1
   stopped low (s40, 73.0 vs A's 75.2). Consistent with saturation at the level the own vote supports, not with
   compounding beyond it. Pooled over chains R2p − R1p = +1.44, R2p − Cp = +1.37 (two draws only).
+
+## Kaggle hardware replication (T4, same seeds) — INCOMPLETE (#59)
+Lost after 340 min: gen0 + R1 training + R1 monitor finished, then the round-2 gen phase was killed (rc=-9) by the
+in-job time budget; no test evals. Only usable fact (exploratory): with identical seeds, the T4 run's monitor
+trajectory differs from the L4 run (BASE agreement .916 vs .905; R1 pick s60 at .927 vs s40 at .909; final R1 .827 vs
+.809), so gen/training are not bit-reproducible across GPUs, and the stopping pick moves by a checkpoint. Chain B's
+low R1p on L4 (+3.56, the reason round 2 could "catch up") is therefore partly a draw, consistent with the
+saturation reading. Not re-queued: two chains already answer S2/S3, and a full chain does not fit one T4 job.

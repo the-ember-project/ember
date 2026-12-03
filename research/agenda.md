@@ -22,6 +22,11 @@
 - Gridwalk PAL gain needs the demo's domain solver (two neutral demos fail); out of M2. In-context memory: null.
 
 ## Next steps (in order)
+0. **#59 scorer-audit (exploratory):** strict GSM8K extractor under-counts BASE greedy ~3.3 pts; ~40% of DPO's strict
+   greedy gain is answer placement (L2 gains +1.9–3.4; M3 ≥+3 holds only for 3/8 arms under L2). mix7 robust (≤0.5).
+   Report strict + L2 from now on. m5-stop analyze.py got an L2 section (UNTESTED: check run.py's mix rows have
+   `cot_tails`/`correct_c` keys — grep found neither literal). m5-stop smoke still unfinished → finish it, then queue Modal.
+   Kaggle chain-B replication lost after R1 (noted in its README; not re-queued).
 1. **Done #58:** m3-dual D2 FAIL (dual CoT+PAL DPO hurts mix7 −2.8: PAL learns to always execute, loses the
    crash-as-abstention filter, samples correlate). m3-iter-stop chain B passes S2/S3 (+2.96/+2.12) but chain A
    fails → M6 not met; both chains' R2p ≈ 75–76 = saturation. Kaggle is re-running chain B (same seeds, T4) as a

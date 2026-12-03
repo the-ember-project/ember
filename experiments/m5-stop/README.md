@@ -26,5 +26,11 @@ Paired sign tests on the 1319 test q. M5 cap 1377 tok/q.
 - If mix7c (exploratory config) is ≥ 83.2 in both seeds, that does **not** meet M5: mix7c was chosen after seeing
   m3-dual's sample accuracies on the test set; it would need a fresh confirmation.
 
+- **Addendum #59, written before any run (secondary reporting, criteria P1–P5 unchanged and judged on the strict
+  scorer):** scorer-audit found the strict extractor under-counts BASE greedy by ~3.3 pts (≈40% of DPO's strict greedy
+  gain is answer placement). analyze.py will also report greedy and mix7 under the L2 extractor
+  (`experiments/scorer-audit/lenient2.py`); M5 under L2 needs mix7 ≥ 83.67 (3B greedy L2 85.67 − 2). Predicted:
+  greedy L2 gain Sp − BASE ≈ +2.5; mix7 L2 within 0.5 of strict.
+
 ## Run
 CPU smoke (0.5B, HF, SMOKE_ONLY) before queuing. **Back →** `python experiments/m5-stop/analyze.py`.

@@ -49,3 +49,23 @@ if M.get("SOUP") and seeds:
 r5 = [crit(f"P5 cot {s}-BASE", C.get(s), C.get("BASE"), 3.0, True) for s in seeds]
 print("P5:", len(r5) == 2 and all(x and x[1] for x in r5) and all((hits[s] or 0) <= 60 for s in seeds), {s: hits[s] for s in seeds})
 crit("expl mix7c SOUP-BASE mix7", MC.get("SOUP"), M.get("BASE"), 0, False)
+# --- Addendum #59: L2 'intended answer' scoring (experiments/scorer-audit), secondary reporting only ---
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scorer-audit"))
+try:
+    from collections import Counter
+    import lenient2
+    def _ok(v, g):
+        try: return v is not None and abs(float(v) - float(g)) < 1e-6
+        except Exception: return False
+    def _vote(xs):
+        xs = [x for x in xs if x is not None]
+        return Counter(xs).most_common(1)[0][0] if xs else None
+    G = {k: r["gold"] for k, r in (mixr.get("BASE") or {}).items()}
+    CL = {a: (None if not cot[a] else {k: _ok(lenient2.l2(r["tail"]), G.get(k)) for k, r in cot[a].items()}) for a in arms}
+    ML = {a: (None if not mixr[a] else {k: _ok(_vote([lenient2.l2(t) for t in r["cot_tails"][:2]] + list(r["pal"])), r["gold"])
+                                         for k, r in mixr[a].items()}) for a in arms}
+    for a in arms: print(f"L2 {a:8s} cot {pct(CL[a])} | mix7 {pct(ML[a])}")
+    for s in seeds: crit(f"L2 cot {s}-BASE", CL.get(s), CL.get("BASE"), 0, False); crit(f"L2 mix7 {s}-BASE", ML.get(s), ML.get("BASE"), 0, False)
+    print("M5 under L2 (both seeds mix7 >= 83.67):", all(ML.get(s) and pct(ML[s]) >= 83.67 for s in seeds) and len(seeds) == 2)
+except Exception as e:
+    print("L2 section failed:", repr(e))
