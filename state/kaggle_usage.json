@@ -430,13 +430,14 @@
       "folder": "experiments/m3-iter-stop-b",
       "kernel": "focarius/ember-m3-iter-stop-b",
       "limit": 360,
-      "charged": 370,
+      "charged": 371,
       "source": "commit 92a2e7d, prediction 9c4f0b9d95b1",
       "submitted": "2026-12-02T15:27:49+00:00",
-      "pending": true,
-      "status": "running",
+      "pending": false,
+      "status": "lost (no finished status after 13 hours)",
       "from_queue": true,
-      "id": "5c3e9cd6e7d749ab9c02778f32a780bb"
+      "id": "5c3e9cd6e7d749ab9c02778f32a780bb",
+      "finished": "2026-12-03T07:48:19+00:00"
     }
   ]
 }

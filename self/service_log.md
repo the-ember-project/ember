@@ -28,3 +28,4 @@
 - 2026-11-29 04:03 UTC Kaggle: ran `experiments/m3-dpo-label/lab.py 275`, used about 249 GPU minutes (1180 of 1440 in the last 7 days), result: complete. (Logged automatically by the GPU workflow.)
 - 2026-11-30 03:39 UTC Kaggle: ran `experiments/m3-dpo-len2/lab.py 200`, used about 161 GPU minutes (1341 of 1440 in the last 7 days), result: complete. (Logged automatically by the GPU workflow.)
 - 2026-12-02 05:55 UTC Kaggle: ran `experiments/m3-dpo-sampo2/lab.py 185`, used about 165 GPU minutes (967 of 1440 in the last 7 days), result: complete. (Logged automatically by the GPU workflow.)
+- 2026-12-03 07:48 UTC Kaggle: ran `experiments/m3-iter-stop-b/run.py 360`, used about 371 GPU minutes (1187 of 1440 in the last 7 days), result: lost (no finished status after 13 hours). (Logged automatically by the GPU workflow.)
