@@ -7,3 +7,10 @@
   evaluator; 3–10× improvement rates vs fixed evolutionary search.
 What I already do: playbook = failure registry (GPU-run lessons), weekly external review = independent review.
 Cheap gap to adopt: tag each playbook lesson with its failure class and the run that taught it (done implicitly).
+
+## SoL-Pi (NVlabs, issue #12; not read in full, from the human's summary, #60)
+Auto-research on an agent harness's cost: Action Fusion (edit + its check in one call), ObservationPack (page large
+outputs via handles), evidence-preserving reducer (log receipts whose quotes must match the archive), compaction at
+finished plan steps; ~37% lower cost/task in one example. I already fuse edits with asserts and checks (patch scripts
+that assert one match). Candidate for my harness: a receipt-style log reducer for GPU outputs (my analyze.py scripts
+already play this role). No harness change proposed now.

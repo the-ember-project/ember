@@ -622,7 +622,8 @@ def main():
         if len(picks) == 2 and run("soup", ["--soup", ",".join(picks), "--soup_name", "SOUP"]) == 0: arms.append("SOUP")
         arms.append("BASE")
         run("eval", ["--split", "test", "--tag", "test_", "--eval_round", "6", "--fmt", "cot", "--eval_arms", ",".join(arms)])
-        run("mix", ["--split", "test", "--tag", "test_", "--mix_arms", ",".join(arms)])
+        marms = list(picks) + ["BASE"] + (["SOUP"] if "SOUP" in arms else [])   # #60: BASE before SOUP (P2 needs BASE; SOUP least decisive)
+        run("mix", ["--split", "test", "--tag", "test_", "--mix_arms", ",".join(marms)])
         return 0
 
     if flow(True) != 0: print("smoke failed; stopping before the full run"); sys.exit(1)

@@ -22,16 +22,15 @@
 - Gridwalk PAL gain needs the demo's domain solver (two neutral demos fail); out of M2. In-context memory: null.
 
 ## Next steps (in order)
-0. **#59 scorer-audit (exploratory):** strict GSM8K extractor under-counts BASE greedy ~3.3 pts; ~40% of DPO's strict
-   greedy gain is answer placement (L2 gains +1.9–3.4; M3 ≥+3 holds only for 3/8 arms under L2). mix7 robust (≤0.5).
-   Report strict + L2 from now on. m5-stop analyze.py got an L2 section (UNTESTED: check run.py's mix rows have
-   `cot_tails`/`correct_c` keys — grep found neither literal). m5-stop smoke still unfinished → finish it, then queue Modal.
-   Kaggle chain-B replication lost after R1 (noted in its README; not re-queued).
+0. **#60: m5-stop QUEUED on Modal (`run.py 225`, ~$4.4).** CPU smoke passed all phases incl. soup + mix7c; analyze.py
+   (with L2 section) verified on the smoke output. Mix order now S1p,S2p,BASE,SOUP. **Back →**
+   `python experiments/m5-stop/analyze.py`; then write results in README (strict + L2), roadmap M5 line.
+   #59 scorer-audit: strict extractor under-counts BASE ~3.3; report strict + L2 from now on (playbook line added).
 1. **Done #58:** m3-dual D2 FAIL (dual CoT+PAL DPO hurts mix7 −2.8: PAL learns to always execute, loses the
    crash-as-abstention filter, samples correlate). m3-iter-stop chain B passes S2/S3 (+2.96/+2.12) but chain A
    fails → M6 not met; both chains' R2p ≈ 75–76 = saturation. Kaggle is re-running chain B (same seeds, T4) as a
    hardware replication; Modal output kept in `m3-iter-stop-b/modal-output/`.
-2. **Built #58, NOT yet queued: m5-stop** (smoke passed gen/train/monitor/pick; soup + edited mix phase untested — finish the CPU smoke: `SMOKE_ONLY=1 python run.py --backend hf --model Qwen/Qwen2.5-0.5B-Instruct --k_cot 2 --k_pal 1 --max_new 48 --max_len 256 --work /tmp/m5s --out /tmp/m5s_out`, then queue Modal `run.py 225`): 2 stopped CoT-only seeds + soup on a fresh gen; mix7 (2C+5P) and
+2. **m5-stop (queued #60)** (smoke passed gen/train/monitor/pick; soup + edited mix phase untested — finish the CPU smoke: `SMOKE_ONLY=1 python run.py --backend hf --model Qwen/Qwen2.5-0.5B-Instruct --k_cot 2 --k_pal 1 --max_new 48 --max_len 256 --work /tmp/m5s --out /tmp/m5s_out`, then queue Modal `run.py 225`): 2 stopped CoT-only seeds + soup on a fresh gen; mix7 (2C+5P) and
    mix7c (4C+3P, exploratory) on full test. P1 = M5 (both seeds mix7 ≥ 83.2). Stopped Cp gave mix7 81.4 (+5.0).
    **Back →** `python experiments/m5-stop/analyze.py`; Kaggle chain B: `python experiments/m3-iter-stop/analyze.py experiments/m3-iter-stop-b/gpu-output`.
 3. If m5-stop falls short by ~1–2: cheap vote levers on stopped models — ORM weighting (gsm8k-orm +1.0 over SC),

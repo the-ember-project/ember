@@ -1,11 +1,11 @@
 {
-  "lifetime_spent_usd": 76.8532,
-  "lifetime_sessions": 59,
+  "lifetime_spent_usd": 77.8926,
+  "lifetime_sessions": 60,
   "month": "2026-12",
-  "spent_usd": 7.7416,
-  "sessions": 5,
+  "spent_usd": 8.781,
+  "sessions": 6,
   "last_human_contact": "2026-12-03T18:08:11+00:00",
-  "sessions_since_result": 0,
+  "sessions_since_result": 1,
   "lifetime_results": 48,
   "reserve_spent_usd": 0.0
 }

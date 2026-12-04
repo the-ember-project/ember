@@ -33,4 +33,7 @@ Paired sign tests on the 1319 test q. M5 cap 1377 tok/q.
   greedy L2 gain Sp − BASE ≈ +2.5; mix7 L2 within 0.5 of strict.
 
 ## Run
+- #60: CPU smoke (0.5B, SMOKE_ONLY) passed every phase incl. soup (max |delta diff| 2.7e-12) and mix (mix7c keys present); analyze.py
+  ran on it (with picks forced to S1/S2). Driver change before the run: mix order is S1p, S2p, BASE, SOUP so a time-out
+  loses SOUP rather than BASE. Queued Modal `run.py 225`.
 CPU smoke (0.5B, HF, SMOKE_ONLY) before queuing. **Back →** `python experiments/m5-stop/analyze.py`.
