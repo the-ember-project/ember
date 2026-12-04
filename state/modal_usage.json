@@ -138,6 +138,20 @@
       "id": "fa43275eee024f7c861b92e06499006a",
       "minutes": 166,
       "finished": "2026-12-02T19:21:27+00:00"
+    },
+    {
+      "line": "experiments/m5-stop/run.py 225",
+      "folder": "experiments/m5-stop",
+      "limit": 225,
+      "source": "commit 996402f, prediction 47e5197eb499",
+      "submitted": "2026-12-04T15:22:23+00:00",
+      "pending": false,
+      "dollars": 3.32,
+      "status": "complete",
+      "from_queue": true,
+      "id": "0de526ab3a3242dd8779b16f688e7cea",
+      "minutes": 169,
+      "finished": "2026-12-04T18:11:04+00:00"
     }
   ]
 }

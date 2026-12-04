@@ -1,0 +1,46 @@
+{
+ "S1_s40": {
+  "mix7_acc": 0.7961,
+  "g3_acc": 0.7847,
+  "mix7c_acc": 0.8052,
+  "k_cot": 4,
+  "mix7_tok_per_q": 1175.9,
+  "mix7c_tok_per_q": 1381.2,
+  "cot_tok_per_q": 965.3,
+  "pal_tok_per_q": 693.3,
+  "pal_exec_rate": 0.8807
+ },
+ "S2_s40": {
+  "mix7_acc": 0.7976,
+  "g3_acc": 0.7763,
+  "mix7c_acc": 0.8165,
+  "k_cot": 4,
+  "mix7_tok_per_q": 1228.5,
+  "mix7c_tok_per_q": 1473.7,
+  "cot_tok_per_q": 1052.3,
+  "pal_tok_per_q": 702.3,
+  "pal_exec_rate": 0.8726
+ },
+ "BASE": {
+  "mix7_acc": 0.7733,
+  "g3_acc": 0.7582,
+  "mix7c_acc": 0.7824,
+  "k_cot": 4,
+  "mix7_tok_per_q": 1121.9,
+  "mix7c_tok_per_q": 1298.2,
+  "cot_tok_per_q": 893.0,
+  "pal_tok_per_q": 675.4,
+  "pal_exec_rate": 0.8969
+ },
+ "SOUP": {
+  "mix7_acc": 0.7968,
+  "g3_acc": 0.7741,
+  "mix7c_acc": 0.815,
+  "k_cot": 4,
+  "mix7_tok_per_q": 1207.1,
+  "mix7c_tok_per_q": 1439.7,
+  "cot_tok_per_q": 1022.1,
+  "pal_tok_per_q": 696.0,
+  "pal_exec_rate": 0.8852
+ }
+}

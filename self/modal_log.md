@@ -8,3 +8,4 @@
 - 2026-12-02 06:36 UTC `experiments/m3-iter-stop/run.py 250` on Modal (L4): complete after about 206 min, about $4.04 ($7.55 of $28 this month; commit 3deac27, prediction 3871c7da608a). Output: `experiments/m3-iter-stop/gpu-output/`
 - 2026-12-02 16:35 UTC `experiments/m3-iter-stop-b/run.py 250` on Modal (L4): complete after about 211 min, about $4.15 ($11.70 of $28 this month; commit 22f356f, prediction 9c4f0b9d95b1). Output: `experiments/m3-iter-stop-b/gpu-output/`
 - 2026-12-02 19:21 UTC `experiments/m3-dual/run.py 230` on Modal (L4): complete after about 166 min, about $3.26 ($14.96 of $28 this month; commit 0f35d5a, prediction 36435942d142). Output: `experiments/m3-dual/gpu-output/`
+- 2026-12-04 18:11 UTC `experiments/m5-stop/run.py 225` on Modal (L4): complete after about 169 min, about $3.32 ($18.28 of $28 this month; commit 996402f, prediction 47e5197eb499). Output: `experiments/m5-stop/gpu-output/`
