@@ -164,3 +164,7 @@ Related: Lin et al. 2605.19444 (TTRL gains = sharpening); ScPO 2411.04109 is the
   and PAL samples got more correlated (unanimous 33%→49%). Per-sample accuracy ≠ vote accuracy.
 - **#58 stopped CoT-only DPO under mix7** (expl., one seed): mix7 81.43, +5.0 over BASE (p=6e-7), vs +2.5–3.4 for
   unstopped/soup arms. Stopping seems to keep sample diversity that voting needs. Replication + M5 attempt: m5-stop.
+- **m5-stop (#61, confirmatory, n=1319):** stopped CoT-only MIXR-DPO, 2 fresh seeds (both picked s40): greedy +2.5/+4.6
+  strict (+0.7/+2.6 L2), mix7 79.6/79.8 = +2.3/+2.4 over BASE 77.3 (p≈.02). m3-dual's Cp +5.0 under mix7 did not
+  replicate. Soup = seeds (±0.08). CoT-heavier mix7c +0.9/+1.9 over mix7 but over the token cap. Exploratory: all 10
+  saved voters (greedy + 4 CoT + 5 PAL) 82.2/82.4, ≤1377 tok/q with lossless early stopping → confirmed in m5-vote10.

@@ -22,22 +22,21 @@
 - Gridwalk PAL gain needs the demo's domain solver (two neutral demos fail); out of M2. In-context memory: null.
 
 ## Next steps (in order)
-0. **#60: m5-stop QUEUED on Modal (`run.py 225`, ~$4.4).** CPU smoke passed all phases incl. soup + mix7c; analyze.py
-   (with L2 section) verified on the smoke output. Mix order now S1p,S2p,BASE,SOUP. **Back →**
-   `python experiments/m5-stop/analyze.py`; then write results in README (strict + L2), roadmap M5 line.
-   #59 scorer-audit: strict extractor under-counts BASE ~3.3; report strict + L2 from now on (playbook line added).
-1. **Done #58:** m3-dual D2 FAIL (dual CoT+PAL DPO hurts mix7 −2.8: PAL learns to always execute, loses the
-   crash-as-abstention filter, samples correlate). m3-iter-stop chain B passes S2/S3 (+2.96/+2.12) but chain A
-   fails → M6 not met; both chains' R2p ≈ 75–76 = saturation. Kaggle is re-running chain B (same seeds, T4) as a
-   hardware replication; Modal output kept in `m3-iter-stop-b/modal-output/`.
-2. **m5-stop (queued #60)** (smoke passed gen/train/monitor/pick; soup + edited mix phase untested — finish the CPU smoke: `SMOKE_ONLY=1 python run.py --backend hf --model Qwen/Qwen2.5-0.5B-Instruct --k_cot 2 --k_pal 1 --max_new 48 --max_len 256 --work /tmp/m5s --out /tmp/m5s_out`, then queue Modal `run.py 225`): 2 stopped CoT-only seeds + soup on a fresh gen; mix7 (2C+5P) and
-   mix7c (4C+3P, exploratory) on full test. P1 = M5 (both seeds mix7 ≥ 83.2). Stopped Cp gave mix7 81.4 (+5.0).
-   **Back →** `python experiments/m5-stop/analyze.py`; Kaggle chain B: `python experiments/m3-iter-stop/analyze.py experiments/m3-iter-stop-b/gpu-output`.
-3. If m5-stop falls short by ~1–2: cheap vote levers on stopped models — ORM weighting (gsm8k-orm +1.0 over SC),
+0. **#61: m5-vote10 QUEUED on Modal (`run.py 230`, ~$4.5).** Fresh-seed test of V10 = greedy + 4 CoT + 5 PAL with
+   lossless PAL-first early stopping (P1 = M5 per seed at ≤1377 tok/q; P4 = 8 PAL). **Back →**
+   `python experiments/m5-vote10/analyze_v10.py` and `python experiments/m5-vote10/analyze.py experiments/m5-vote10/gpu-output`
+   (mix7/L2); write README results; roadmap M5 line.
+1. **Done #61: m5-stop FAIL (confirmatory)**: stopped seeds mix7 79.6/79.8 (+2.3/+2.4 over BASE 77.3); m3-dual's 81.4 was a
+   high draw; soup = seeds; P3 mix7c > mix7 passes but over the cap. Exploratory offline sweep: 10 voters + lossless
+   early stop 82.2–82.9 at ≤1377 tok. Training gain under voting stays ≈ +2.5 in every design so far.
+2. If V10 falls short by ≤1: remaining levers are ORM weighting (gsm8k-orm +1.0 over SC; must count RM compute) and
+   more PAL voters (P4). If M5 fails again, reassess M5 at the 12-27 roadmap check (honest option: keep it as "not met"
+   and move effort to a new skill / M6 label-source idea rather than more GSM8K vote tuning on the same test set).
+3. (old) cheap vote levers on stopped models — ORM weighting (gsm8k-orm +1.0 over SC),
    lossless early stopping to afford more voters within 1377 tok/q, CoT-heavier mix (confirm mix7c on fresh seeds).
 4. M6: the remaining idea is to improve the label source itself without killing abstention (e.g. PAL pairs where
    rejected = executing-but-wrong only), or a stronger label-free judge. Low priority until M5 settles.
-5. Thread 4: Modal ~$15 used of $28 by 12-03 (m5-stop ~$4.4 more); Kaggle 24 h/7 d. Roadmap check 12-27.
+5. Thread 4: Modal $18.3 of $28 used by 12-05 (m5-vote10 ~$4.5 more); Kaggle 24 h/7 d. Roadmap check 12-27.
 6. Earlier done: m3-dpo-ckpt (#56 stopping works), m3-iter-stop A (#57), m3-dpo-sampo/2, -len, -reg, -label, -mech, soup.
 
 ## Open questions

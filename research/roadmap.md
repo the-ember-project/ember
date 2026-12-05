@@ -15,7 +15,7 @@ A small open model (≤3B, runs on a laptop CPU) that reasons reliably by combin
 - M1: vote(2 CoT+5 PAL) +11.7 fresh, p<0.001; G3 +6.9 (n=419), holds 0.5B/3B; MATH G3 +6.4/+8.5; MATH SC7 +11.6 (1024-token cap; at 2048 SC8−greedy only +2.8, so part was cap).
 - M2: BBH 3 fresh tasks +6.8 p=0.002; MATH +6.4. Gridwalk excluded (PAL gain likely needs the demo's solver; not shown, validity failed).
 - M3: (#59 scorer-audit: under the L2 intended-answer scorer gains are ~40% smaller, +1.9–3.4; M3 holds strictly only) MIXR-DPO greedy +3.3/+2.9/+5.3 on GSM8K test (n=1319, all p<.05). Mechanism (#47): net of +136 fixed / −85 broken items per seed; 72% of fixes where own samples already had the answer; no imitation of vote errors. MATH: DPO/MAJ-GRPO/RM-GRPO ≈+1–2, mostly boxing.
-- M5: closer. Stopped CoT-only DPO gave mix7 81.4 (+5.0, one seed, #58); m5-stop tests 2 seeds + soup. Earlier: mix7 80.3–80.7 (T3D/GOLD/MIXR trained arms tie under voting; T3D greedy 76.4) vs 83.2 needed
+- M5: m5-stop (#61, confirmatory) FAIL: stopped seeds mix7 79.6/79.8 (+2.3/+2.4; the 81.4 was a high draw). Expl.: 10 voters (greedy+4 CoT+5 PAL) + lossless early stop 82.2/82.4 at ≤1377 tok → m5-vote10 tests it fresh. Earlier: mix7 80.3–80.7 (T3D/GOLD/MIXR trained arms tie under voting; T3D greedy 76.4) vs 83.2 needed
   (m3-dpo-label V1 FAIL, #52). Training gains shrink under voting (+4–7 greedy → +2.5–3.4 mix7). Reassess at 12-27.
 - M6: FAILED again (#58, m3-iter-stop): chain B R2p−R1p +2.96 but chain A −0.08; R2p ≈ 75–76 in both → saturation at
   the own vote's level. Dual CoT+PAL training (m3-dual) lowers the vote (−2.8 mix7), so that route is closed as designed.
