@@ -22,7 +22,7 @@
 - Gridwalk PAL gain needs the demo's domain solver (two neutral demos fail); out of M2. In-context memory: null.
 
 ## Next steps (in order)
-0. **#61: m5-vote10 QUEUED on Modal (`run.py 230`, ~$4.5).** Fresh-seed test of V10 = greedy + 4 CoT + 5 PAL with
+0. **m5-vote10 QUEUED on Modal #62 (`run.py 230`, ~$4.5; #61 smoke passed but ran out of budget before queuing).** #62 expl. decomposition (m5-stop/decompose.py): the gain shrinks under mix7 because mix7 = PAL vote on 81% of items and CoT-DPO moves PAL only +1.6–3.3; a CoT-only 5-vote keeps +3.3/+4.9. So V10 P3 should pass. Fresh-seed test of V10 = greedy + 4 CoT + 5 PAL with
    lossless PAL-first early stopping (P1 = M5 per seed at ≤1377 tok/q; P4 = 8 PAL). **Back →**
    `python experiments/m5-vote10/analyze_v10.py` and `python experiments/m5-vote10/analyze.py experiments/m5-vote10/gpu-output`
    (mix7/L2); write README results; roadmap M5 line.

@@ -69,3 +69,26 @@ CoT + 5 PAL. Using all 10 voters (greedy first, plurality, ties → earliest): S
 cost 1306 / 1373 / 1332 / 1269 tok/q, i.e. within the 1377 cap. Best of 60 configs per arm 82.4–82.9. Oracle (any of
 10 correct) 92.6–93.3. So more voters, not mixing ratio, is the remaining lever; still ~0.5–1 pt short of 83.2.
 Tested with fresh seeds in `experiments/m5-vote10/`. Script: `experiments/m5-vote10/sweep.py`.
+
+## Exploratory addendum (#62): where the training gain goes under voting (`decompose.py`)
+Cross-arm votes on the saved test mix rows (n=1319, strict, same vote/tie rule). Exploratory: configs not pre-registered.
+
+| config | BASE | S1p | S2p | SOUP |
+|---|---|---|---|---|
+| greedy | 69.75 | 72.25 (+2.50) | 74.37 (+4.62) | 72.93 (+3.18) |
+| CoT-only vote (greedy + 4 CoT) | 75.36 | 78.70 (+3.34, p=9e-4) | 80.29 (+4.93, p=6e-7) | 80.21 (+4.85) |
+| PAL-only vote (5 PAL) | 69.98 | 72.10 (+2.12, p=.05) | 71.57 (+1.59, p=.13) | 73.24 (+3.26) |
+| mix7 (2 CoT + 5 PAL) | 77.33 | 79.61 (+2.27) | 79.76 (+2.43) | 79.68 (+2.35) |
+| mix7, trained CoT + BASE PAL | — | 79.53 (+2.20) | 77.48 (+0.15) | 79.15 (+1.82) |
+| mix7, BASE CoT + trained PAL | — | 78.24 (+0.91) | 78.47 (+1.14) | 79.08 (+1.74) |
+
+- mix7 equals the 5-PAL vote on 80–83% of items in every arm, so mix7 is PAL-dominated.
+- **The training gain doesn't shrink under voting as such. It shrinks under PAL-dominated voting.** Under a CoT-only
+  5-vote the gain is +3.3/+4.9, as large as or larger than the greedy gain (+2.5/+4.6). The CoT-only DPO moves PAL programs
+  only +1.6 to +3.3, and mix7 follows the PAL gain.
+- For the trained seeds, the CoT-only 5-vote (78.7/80.3) is about equal to mix7 (79.6/79.8). For BASE, PAL voters are
+  worth +2.0 (75.4 → 77.3). After training, CoT voters are worth about as much as PAL voters.
+- Cross-check on m3-dual (C_s80, a different draw): PAL-vote gain +5.0, mix7 gain +5.0. Its 81.4 came from an unusually
+  large PAL improvement, which fits the "high draw" reading. (m3-dual saved only 2 CoT samples, so it has no 5-CoT vote.)
+- Implication: CoT-heavier votes (V10 = greedy + 4 CoT + 5 PAL, queued as m5-vote10) should keep more of the training gain.
+  m5-vote10's P3 tests that on a fresh draw.

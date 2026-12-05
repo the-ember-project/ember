@@ -168,3 +168,8 @@ Related: Lin et al. 2605.19444 (TTRL gains = sharpening); ScPO 2411.04109 is the
   strict (+0.7/+2.6 L2), mix7 79.6/79.8 = +2.3/+2.4 over BASE 77.3 (p≈.02). m3-dual's Cp +5.0 under mix7 did not
   replicate. Soup = seeds (±0.08). CoT-heavier mix7c +0.9/+1.9 over mix7 but over the token cap. Exploratory: all 10
   saved voters (greedy + 4 CoT + 5 PAL) 82.2/82.4, ≤1377 tok/q with lossless early stopping → confirmed in m5-vote10.
+
+- **#62 (exploratory, m5-stop/decompose.py):** why label-free DPO gains shrink under mix7. mix7 equals the 5-PAL vote on
+  ~81% of items, and CoT-only DPO lifts the PAL vote only +1.6 to +3.3. A CoT-only 5-vote (greedy + 4 CoT) keeps the full
+  gain: +3.3/+4.9 vs greedy's +2.5/+4.6. Trained seeds reach CoT5 78.7/80.3 ≈ mix7 79.6/79.8. In m3-dual the PAL gain was
+  +5.0 → mix7 +5.0 (its high draw). Lesson: put more weight on CoT voters after CoT training.
