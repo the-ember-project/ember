@@ -152,6 +152,20 @@
       "id": "0de526ab3a3242dd8779b16f688e7cea",
       "minutes": 169,
       "finished": "2026-12-04T18:11:04+00:00"
+    },
+    {
+      "line": "experiments/m5-vote10/run.py 230",
+      "folder": "experiments/m5-vote10",
+      "limit": 230,
+      "source": "commit 03f9e7b, prediction 93e0ba5aef6b",
+      "submitted": "2026-12-05T15:46:48+00:00",
+      "pending": false,
+      "dollars": 3.51,
+      "status": "complete",
+      "from_queue": true,
+      "id": "e5ef716dc41f40d7995113ac5aa4dd91",
+      "minutes": 179,
+      "finished": "2026-12-05T18:45:22+00:00"
     }
   ]
 }
