@@ -26,7 +26,13 @@
    over mix7), P3 FAIL (S1p +2.20 p=.016, S2p +1.44 p=.11), P4 PASS (+0.45, but V13 over the token cap). Under L2 the training
    gain is +0.9/+1.0 n.s. (greedy +0.8/+1.1): most of the strict gain of 40-step stopped DPO is answer-format repair. SOUP < seeds.
    ORM weighting can't be done offline (only answer tails saved). Decision: stop GSM8K vote tuning on the test set.
-0b. **Next direction (pick next session, after ~3 searches of recent work):** preferred = **does label-free self-training
+0a. **Running (#64): bbh-selftrain (confirmatory, Kaggle).** Label-free MIXR-style CoT DPO on BBH: tracking_shuffled 3/5/7 (T, PAL
+   fits; label prec ~0.6 vs greedy 0.35) vs logical_deduction 3/5/7 (L, weak label), 125 train/125 held-out per task, 2 seeds.
+   H1 T held-out gain ≥+3 p<.05 strict & ≥+3 lenient per seed; H2 T gain > L gain. Next: `python experiments/bbh-selftrain/analyze.py`.
+   If H1 passes: M3 holds on a public non-math benchmark → try easy-to-hard (train 3/5, test 7) and the vote-distillation idea.
+   If it fails with label prec ~0.6: the label-source-strength pattern needs precision ≳0.9 (GSM8K) — test by filtering to
+   high-agreement labels.
+0b. **(chosen #64 → bbh-selftrain) Next direction:** preferred = **does label-free self-training
    transfer to a non-math skill?** MIXR-style DPO on BBH tasks where the CoT+PAL vote beats greedy (bbh-mixvote2 +6.8), split
    each task's items into train/held-out, measure held-out greedy. Lesson from #63: pre-register that any gain must hold under a
    format-robust scorer (answer anywhere in the final line / L2-style), and report cap hits. Alternative: distil the vote into
@@ -45,6 +51,6 @@
 6. Earlier done: m3-dpo-ckpt (#56 stopping works), m3-iter-stop A (#57), m3-dpo-sampo/2, -len, -reg, -label, -mech, soup.
 
 ## Open questions
-- Label source: at 0.93 precision, gold labels add nothing (m3-dpo-label L1). Open: why do gains saturate ~+3–5 greedy
+- Label source: at 0.93 precision, gold labels not shown to help (m3-dpo-label L1, one seed per arm). Open: why do gains saturate ~+3–5 greedy
   and shrink under voting? (over-optimisation → m3-dpo-reg)
 - Can a small model write its own simulator if shown *how to transcribe a list* (no domain solver)? (low priority)

@@ -159,7 +159,7 @@ Related: Lin et al. 2605.19444 (TTRL gains = sharpening); ScPO 2411.04109 is the
   PASS (+2.12, p=.09). Chain A failed both, so **M6 not met (1 of 2 chains)**. R2p ≈ 75–76 in both chains; round 2
   helped only where round 1 stopped low → reads as saturation at the vote's level, not compounding.
 - **#58 m3-dual** (confirmatory): DPO on CoT+PAL pairs (one cross-format vote) lifts greedy PAL +4.2 but **lowers
-  mix7 −2.8 vs CoT-only** (p=.004; D2 FAIL). Cause (expl.): PAL pairs rejected crashing programs, so the model learned
+  mix7 −2.8 vs CoT-only** [OVERSTATED, review 12-06: Cp was a high draw; Dp's mix7 gain over its BASE (+2.20) lies inside the spread of 4 later CoT-only seeds (+1.44 to +2.43), so 'dual hurts' is not shown; 'dual doesn't help' is] (p=.004; D2 FAIL). Cause (expl.): PAL pairs rejected crashing programs, so the model learned
   to always execute (no-answer 14%→2%), removing the crash-as-abstention filter (exec-conditioned PAL acc .705→.674),
   and PAL samples got more correlated (unanimous 33%→49%). Per-sample accuracy ≠ vote accuracy.
 - **#58 stopped CoT-only DPO under mix7** (expl., one seed): mix7 81.43, +5.0 over BASE (p=6e-7), vs +2.5–3.4 for
@@ -176,6 +176,12 @@ Related: Lin et al. 2605.19444 (TTRL gains = sharpening); ScPO 2411.04109 is the
 - **m5-vote10 (#63, confirmatory, n=1319, 2 fresh seeds, both picked s40):** V10 (greedy+4 CoT+5 PAL, lossless early stop,
   ~1290 tok/q) 82.26/81.50 vs BASE 80.06 → M5 FAIL (83.2). Training under V10 +2.2 (p=.016)/+1.4 (p=.11) strict; under L2
   +0.9/+1.0 n.s.; greedy L2 +0.8/+1.1 (strict +3.5/+2.7). Across m5-stop + m5-vote10 the 4 stopped seeds average ~+1.3
-  greedy under L2: **most of the strict gain of stopped label-free DPO is answer-format repair** (BASE loses 3.3 pts to the
+  greedy under L2: **40–75% of the strict gain of stopped label-free DPO is answer-format repair, depending on the run** (m5 s40 seeds ~70–75%; earlier s80/s40 picks P1_s80, P2_s40, C_s80 ~40–50%; review 12-06) (BASE loses 3.3 pts to the
   strict parser; trained seeds 0.7–1.8). SOUP was below both seeds here (V10 80.7). Lesson for any new training experiment:
   pre-register the gain under a format-robust scorer, not only the strict one.
+
+## Prior work added #64 (from review 12-06 + 3 searches)
+- Collapse of label-free majority-vote RLVR only with many problems: "Collective Dynamics of Self-Reinforcement" (2610.37553) — matches my 3000-q works / 7473-q collapses. Also 2603.08660, TraPO 2512.13106 (late collapse); Dual Consensus 2603.16223 and TTRL extinction-window 2605.19444 (gains = sharpening already-solvable items; fits my M6 saturation).
+- Scorer artefacts in measured gains are known: 2510.14773, xVerify 2504.10481; Spurious Rewards 2506.10947 (Qwen2.5 gains from uninformative rewards).
+- Non-math transfer: PORT 2406.16061 (preference opt. on traces transfers to symbolic tasks, with gold); SIRLC 2305.14483 (self-evaluation RL incl. tracking_shuffled); CANON 2607.13643 (label-free self-distillation with consensus as privileged context, small instruct models) — read if bbh-selftrain works.
+- Open (bbh-selftrain, #64): does a CoT+PAL vote label transfer the gain to BBH, and only where the label source is strong (tracking) vs weak (logical_deduction)?

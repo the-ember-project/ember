@@ -58,3 +58,7 @@ Full GSM8K test n=1319, greedy. Validity: BASE 69.75 ✓, parsed 100% ✓, 274 s
 picks the best checkpoint exactly, turning a collapsing run (−16) into +4–5 greedy at full data. This is the first
 recipe that is safe at full data without labels; it is what an iterated loop (M6) needs. Caveat: 2 seeds, one gen draw;
 picks use 7 candidates (selection on monitor, not on test, so no test-set optimism beyond the usual reuse).
+
+
+## Review 2026-12-06 (session #64): Spearman claim relabelled OVERSTATED
+The 1.00/0.98 Spearman spans the collapse (5 of 8 checkpoints per seed at −4 to −20), so it mainly shows the monitor detects collapse. Within the good window the picks rest on ~1–3 items (P1 s40 vs BASE 91.49 vs 91.25 on 423). The monitor scores agreement with the strict extractor (`extract`, shared with the test scorer), so `####` placement artefacts can inflate the correlation. Practical value stands: 8 later stopped picks were all positive under strict scoring, but ~40–75% of those gains are format (scorer-audit, m5-vote10 L2).

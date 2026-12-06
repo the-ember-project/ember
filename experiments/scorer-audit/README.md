@@ -34,7 +34,7 @@ one on 99%): BASE 76.42 → 76.95, Cp 81.43 → 81.73, Dp 78.62 → 78.92. **mix
   strict greedy gain from label-free DPO on GSM8K is the model learning to put its final answer where the extractor
   looks (`####`), not more correct answers.** Real (L2) greedy gains: +1.9 to +3.4 for good seeds, mean of the 8
   trained arms +2.2. 6 of 8 still p<.05.
-- M3 (≥ +3 greedy) is therefore only met under the strict scorer; under L2, 3 of 8 arms reach +3 (P1_s80, M1, SOUP).
+- M3 (≥ +3 greedy) is therefore only met under the strict scorer; under L2, 2 arms reach +3 (P1_s80, M1; SOUP is +2.96, just under — corrected #64 per review 12-06; the table has 9 trained rows).
   The earlier "not format" claim for GSM8K was wrong in part. Same lesson as m3-math (#29), missed on GSM8K because
   BASE's *parse rate* was ~100% (the strict scorer always finds some number).
 - Votes are robust: mix7 changes by ≤0.5 (5 of 7 voters are PAL, scored by execution). The M5 gap is unchanged in

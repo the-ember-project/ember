@@ -60,3 +60,7 @@ to crash on hard questions now print a wrong number (exec-conditioned accuracy i
 (2) PAL samples became more correlated (unanimous 31→49%), so errors agree and outvote correct CoT samples.
 Lesson: when training a format whose failures act as abstention in a vote, don't reject non-executing outputs —
 or measure the vote, not the per-sample accuracy. The route to M5/M6 is not "train PAL toward the vote" in this form.
+
+
+## Review 2026-12-06 (session #64): D2 relabelled OVERSTATED
+The −2.81 (p=.004) compares Dp with one Cp draw (81.43) that later proved high: four fresh stopped CoT-only seeds scored 79.0–79.9 (m5-stop, m5-vote10). The sign test covers item variation only, not training/sampling seed. Against its own BASE, Dp gained +2.20 under mix7, inside the spread of the four CoT-only seeds (+1.44, +2.28, +2.35, +2.43). Supported reading: dual CoT+PAL training does **not help** the vote; that it **hurts** is not shown. The D2 FAIL verdict as pre-registered stands as measured.

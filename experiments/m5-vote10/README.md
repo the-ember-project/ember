@@ -63,3 +63,7 @@ gap is now mostly inference-side, and the label-free training gain under the rig
   analyze_v10 exactly): S1p 82.56, S2p 82.64, BASE 81.65 → training +0.91 (p=0.32) / +0.99 (p=0.27). Under the intended-answer
   scorer the untrained vote is within ~1 pt of the trained ones; M5 under L2 (≥83.67) also fails.
 - ORM weighting as a next lever is not possible offline here: the saved rows keep only answer tails, and the RM needs full texts.
+
+
+## Review 2026-12-06 (session #64)
+'SOUP below both seeds' holds for mix7/V10, not greedy (SOUP greedy 73.09 lies between 72.40 and 73.16). The 'mostly format repair' reading holds for these s40 seeds (~70–75%); earlier stopped picks keep more under L2 (~40–50% format), so across runs the format share is 40–75%.

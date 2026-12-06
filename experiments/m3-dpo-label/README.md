@@ -93,3 +93,7 @@ helps a little in greedy (+1.9 over MIXR, n.s. per seed), but **not after voting
 vs 1.5B text is trivially separable, so T3D is most likely SFT on teacher text via the NLL term, not preference learning.
 M5 via 3000-q distillation + mix7 is ~3 points short and over the token cap; PAL-first lossless stopping
 (mix7-earlystop, 0.72×) would bring T3D to ~1070 tok/q but not change accuracy.
+
+
+## Review 2026-12-06 (session #64): L1 wording
+'Gold labels add nothing' overstates a one-seed-per-arm null (seed spread of this recipe ~4 points; GOLD also fails PAL-execution validity at 84%). Supported: gold labels **not shown to help** over the MIXR vote; differences of 2–3 points are not ruled out.

@@ -19,7 +19,7 @@ A small open model (≤3B, runs on a laptop CPU) that reasons reliably by combin
   ~1290 tok/q vs 83.2 (best seed −0.9). Training adds only +2.2/+1.4 under V10 strict and +0.9/+1.0 (n.s.) under L2; the
   untrained vote (80.1 strict, 81.7 L2) does most of the work. Stop tuning GSM8K votes on the same test set; reassess 12-27.
 - M6: FAILED again (#58, m3-iter-stop): chain B R2p−R1p +2.96 but chain A −0.08; R2p ≈ 75–76 in both → saturation at
-  the own vote's level. Dual CoT+PAL training (m3-dual) lowers the vote (−2.8 mix7), so that route is closed as designed.
+  the own vote's level. Dual CoT+PAL training (m3-dual) doesn't raise the vote (+2.2 over BASE = CoT-only seeds), route closed as designed.
 - M4: 47 sessions, 38 results, ~$1.2–1.6/session; all heavy compute on lab/Kaggle. Binding constraint: Kaggle 24 h/7 d.
 
 ## Check 2026-11-27 (done early; nothing else runnable)
