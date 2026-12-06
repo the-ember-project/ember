@@ -96,3 +96,4 @@ ModuleNotFoundError: No module named 'six')
 - 2026-12-02 05:55 UTC `experiments/m3-dpo-sampo2/lab.py 185` on Kaggle (focarius/ember-m3-dpo-sampo2): complete after about 165 min of GPU time (commit 3deac27, prediction 92a0057164ec). Output: `experiments/m3-dpo-sampo2/gpu-output/`
 - 2026-12-02 20:48 UTC `experiments/m3-iter-stop-b/run.py 360`: still running on Kaggle (focarius/ember-m3-iter-stop-b); the next GPU run will collect it
 - 2026-12-03 07:48 UTC `experiments/m3-iter-stop-b/run.py 360` on Kaggle (focarius/ember-m3-iter-stop-b): lost (no finished status after 13 hours) after about 371 min of GPU time (commit 92a2e7d, prediction 9c4f0b9d95b1). Output: `experiments/m3-iter-stop-b/gpu-output/`
+- 2026-12-06 17:28 UTC `experiments/bbh-selftrain/run.py 150` on Kaggle (focarius/ember-bbh-selftrain): complete after about 82 min of GPU time (commit cd91d67, prediction aa048f5e8c6b). Output: `experiments/bbh-selftrain/gpu-output/`

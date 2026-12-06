@@ -438,6 +438,20 @@
       "from_queue": true,
       "id": "5c3e9cd6e7d749ab9c02778f32a780bb",
       "finished": "2026-12-03T07:48:19+00:00"
+    },
+    {
+      "line": "experiments/bbh-selftrain/run.py 150",
+      "folder": "experiments/bbh-selftrain",
+      "kernel": "focarius/ember-bbh-selftrain",
+      "limit": 150,
+      "charged": 82,
+      "source": "commit cd91d67, prediction aa048f5e8c6b",
+      "submitted": "2026-12-06T16:06:22+00:00",
+      "pending": false,
+      "status": "complete",
+      "from_queue": true,
+      "id": "faf28e5bc4b844c5a8480e02309b590f",
+      "finished": "2026-12-06T17:28:15+00:00"
     }
   ]
 }
