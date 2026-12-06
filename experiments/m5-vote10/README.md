@@ -33,3 +33,33 @@ Full GSM8K test, n=1319, strict scorer, paired sign tests; arms S1p, S2p (Rule-A
 
 ## Run
 CPU smoke (0.5B, SMOKE_ONLY) before queuing. **Back →** `python experiments/m5-vote10/analyze_v10.py`.
+Modal L4 run 2026-12-05, 179 min, ~$3.51. Picks (label-free monitor, Rule A): S1_s40, S2_s40 (both 40 steps; final margins at
+s40 0.72 / 0.16). Raw outputs in `gpu-output/`; printed analyses in `results_v10.txt`, `results_mix7_L2.txt` (the latter is the
+m5-stop analyze.py; its P-labels are m5-stop's criteria, not this experiment's).
+
+## Results (confirmatory, session #63; full test n=1319, strict scorer)
+| arm | greedy | cap hits | mix7 | V10 (ES tok/q) | V13 (ES tok/q) | PAL exec |
+|---|---|---|---|---|---|---|
+| S1p (S1_s40) | 73.16 | 12 | 79.91 | **82.26** (1300) | 83.02 (1512) | .900 |
+| S2p (S2_s40) | 72.40 | 12 | 79.00 | **81.50** (1279) | 81.65 (1492) | .904 |
+| SOUP | 73.09 | 12 | 78.85 | 80.74 (1284) | 81.35 (1508) | .907 |
+| BASE | 69.67 | 15 | 77.56 | 80.06 (1312) | 80.29 (1500) | .901 |
+
+- **V: PASS.** BASE greedy 69.67 (in 68–72); PAL exec ≥ .90 all arms; V10 = full-vote answer by construction (strict-lead stop).
+- **P1 (M5): FAIL.** V10 82.26 / 81.50 at 1300 / 1279 tok/q; need 83.2. Short by 0.94 / 1.70. (Point guess was 82.3 each.)
+- **P2: PASS.** V10 − mix7 +2.35 (56/25, p=8e-4), +2.50 (73/40, p=0.002).
+- **P3: MIXED → FAIL.** S1p +2.20 (82/53, p=0.016) PASS; S2p +1.44 (74/55, p=0.11) FAIL. Training adds only +1.4–2.2 under V10;
+  the untrained BASE V10 (80.06) carries most of the way.
+- **P4: PASS** (mean V13 − V10 +0.45), but V13 costs 1492–1512 tok/q, over the 1377 cap; S1p V13 83.02 still < 83.2.
+- SOUP is worse than either seed here (V10 80.74; SOUP − BASE +0.68, p=0.49) — contrary to the soup-≈-best-seed default.
+- **L2 scorer (exploratory but important):** greedy BASE 73.01, S1 73.84, S2 74.15 → training gain +0.83 (p=0.46) / +1.14
+  (p=0.31); mix7 gain +1.14 / +0.76, n.s. Under the intended-answer scorer, BASE gains +3.3 pts and the trained seeds only
+  +0.7 / +1.8: most of this draw's strict greedy gain (+3.5 / +2.7) is answer-format repair, not reasoning. scorer-audit #59
+  had estimated ~40% shrinkage; here it is ~70%.
+
+**Verdict.** M5 not met (third design: m3-dpo-label, m5-stop, m5-vote10). The vote structure got closer (best seed −0.9) but the
+gap is now mostly inference-side, and the label-free training gain under the right scorer is ~+1 greedy at 40 steps.
+- **V10 under L2** (`l2_v10.py`, exploratory; CoT answers re-extracted with lenient2, PAL unchanged; strict numbers reproduce
+  analyze_v10 exactly): S1p 82.56, S2p 82.64, BASE 81.65 → training +0.91 (p=0.32) / +0.99 (p=0.27). Under the intended-answer
+  scorer the untrained vote is within ~1 pt of the trained ones; M5 under L2 (≥83.67) also fails.
+- ORM weighting as a next lever is not possible offline here: the saved rows keep only answer tails, and the RM needs full texts.

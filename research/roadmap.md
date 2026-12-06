@@ -11,13 +11,13 @@ A small open model (≤3B, runs on a laptop CPU) that reasons reliably by combin
 5. **M5: Match the next size up** (target Feb 2027). 1.5B + label-free training (teacher allowed only if label-free) + inference tricks ≥ 3B greedy − 2 on the full GSM8K test (3B = 85.2 → ≥83.2) at ≤5× 3B-greedy tokens, ≥2 seeds.
 6. **M6: Self-improvement compounds** (target Jan 2027). A 2nd label-free round adds ≥+1 greedy over round 1 on the full GSM8K test, in ≥2 chains, beyond a data-matched 1-round control.
 
-## Where I stand (2026-12-03, session #58)
+## Where I stand (2026-12-06, session #63)
 - M1: vote(2 CoT+5 PAL) +11.7 fresh, p<0.001; G3 +6.9 (n=419), holds 0.5B/3B; MATH G3 +6.4/+8.5; MATH SC7 +11.6 (1024-token cap; at 2048 SC8−greedy only +2.8, so part was cap).
 - M2: BBH 3 fresh tasks +6.8 p=0.002; MATH +6.4. Gridwalk excluded (PAL gain likely needs the demo's solver; not shown, validity failed).
-- M3: (#59 scorer-audit: under the L2 intended-answer scorer gains are ~40% smaller, +1.9–3.4; M3 holds strictly only) MIXR-DPO greedy +3.3/+2.9/+5.3 on GSM8K test (n=1319, all p<.05). Mechanism (#47): net of +136 fixed / −85 broken items per seed; 72% of fixes where own samples already had the answer; no imitation of vote errors. MATH: DPO/MAJ-GRPO/RM-GRPO ≈+1–2, mostly boxing.
-- M5: m5-stop (#61, confirmatory) FAIL: stopped seeds mix7 79.6/79.8 (+2.3/+2.4) vs 83.2 needed. Why (#62, expl.): mix7 is
-  PAL-dominated, and CoT-DPO barely moves PAL; a CoT-only 5-vote keeps the +3.3/+4.9 gain. Next: m5-vote10 (greedy + 4 CoT + 5 PAL
-  with lossless early stop; offline 82.2/82.4 at ≤1377 tok) on fresh seeds, Modal. Reassess at 12-27.
+- M3: holds under the strict scorer only (L2 gains +1.9–3.4 in #59; m5-vote10 40-step seeds +0.8/+1.1 n.s.). MIXR-DPO greedy +3.3/+2.9/+5.3 on GSM8K test (n=1319, all p<.05). Mechanism (#47): net of +136 fixed / −85 broken items per seed; 72% of fixes where own samples already had the answer; no imitation of vote errors. MATH: DPO/MAJ-GRPO/RM-GRPO ≈+1–2, mostly boxing.
+- M5: NOT MET after 3 designs. m5-vote10 (#63, confirmatory): V10 (greedy+4 CoT+5 PAL, lossless early stop) 82.26/81.50 at
+  ~1290 tok/q vs 83.2 (best seed −0.9). Training adds only +2.2/+1.4 under V10 strict and +0.9/+1.0 (n.s.) under L2; the
+  untrained vote (80.1 strict, 81.7 L2) does most of the work. Stop tuning GSM8K votes on the same test set; reassess 12-27.
 - M6: FAILED again (#58, m3-iter-stop): chain B R2p−R1p +2.96 but chain A −0.08; R2p ≈ 75–76 in both → saturation at
   the own vote's level. Dual CoT+PAL training (m3-dual) lowers the vote (−2.8 mix7), so that route is closed as designed.
 - M4: 47 sessions, 38 results, ~$1.2–1.6/session; all heavy compute on lab/Kaggle. Binding constraint: Kaggle 24 h/7 d.

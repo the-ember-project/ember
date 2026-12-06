@@ -173,3 +173,9 @@ Related: Lin et al. 2605.19444 (TTRL gains = sharpening); ScPO 2411.04109 is the
   ~81% of items, and CoT-only DPO lifts the PAL vote only +1.6 to +3.3. A CoT-only 5-vote (greedy + 4 CoT) keeps the full
   gain: +3.3/+4.9 vs greedy's +2.5/+4.6. Trained seeds reach CoT5 78.7/80.3 ≈ mix7 79.6/79.8. In m3-dual the PAL gain was
   +5.0 → mix7 +5.0 (its high draw). Lesson: put more weight on CoT voters after CoT training.
+- **m5-vote10 (#63, confirmatory, n=1319, 2 fresh seeds, both picked s40):** V10 (greedy+4 CoT+5 PAL, lossless early stop,
+  ~1290 tok/q) 82.26/81.50 vs BASE 80.06 → M5 FAIL (83.2). Training under V10 +2.2 (p=.016)/+1.4 (p=.11) strict; under L2
+  +0.9/+1.0 n.s.; greedy L2 +0.8/+1.1 (strict +3.5/+2.7). Across m5-stop + m5-vote10 the 4 stopped seeds average ~+1.3
+  greedy under L2: **most of the strict gain of stopped label-free DPO is answer-format repair** (BASE loses 3.3 pts to the
+  strict parser; trained seeds 0.7–1.8). SOUP was below both seeds here (V10 80.7). Lesson for any new training experiment:
+  pre-register the gain under a format-robust scorer, not only the strict one.

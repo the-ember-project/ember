@@ -1,0 +1,17 @@
+S1p   (S1_s40) n=1319 greedy 73.16 caphits 12 mix7 79.91 V10 82.26 (1300 tok ES) V13 83.02 (1512 tok ES) exec 0.900
+S2p   (S2_s40) n=1319 greedy 72.40 caphits 12 mix7 79.00 V10 81.50 (1279 tok ES) V13 81.65 (1492 tok ES) exec 0.904
+SOUP  (SOUP) n=1319 greedy 73.09 caphits 12 mix7 78.85 V10 80.74 (1284 tok ES) V13 81.35 (1508 tok ES) exec 0.907
+BASE  (BASE) n=1319 greedy 69.67 caphits 15 mix7 77.56 V10 80.06 (1312 tok ES) V13 80.29 (1500 tok ES) exec 0.901
+V BASE greedy 68-72: True | exec>=.85: {'S1p': 0.9, 'S2p': 0.904, 'SOUP': 0.907, 'BASE': 0.901}
+P1 (M5) both seeds V10 >= 83.2 at <= 1377 tok: False {'S1p': (82.26, 1300), 'S2p': (81.5, 1279)}
+P2 V10 - mix7 >= +1.5, p<.05:
+  S1p.V10 - S1p.mix7: +2.35 (56/25, p=0.000752) thr +1.5 -> PASS
+  S2p.V10 - S2p.mix7: +2.50 (73/40, p=0.00246) thr +1.5 -> PASS
+P2: True
+P3 V10(Sp) - V10(BASE) >= +2.0, p<.05:
+  S1p.V10 - BASE.V10: +2.20 (82/53, p=0.0156) thr +2.0 -> PASS
+  S2p.V10 - BASE.V10: +1.44 (74/55, p=0.113) thr +2.0 -> FAIL
+P3: False
+P4 V13 - V10 mean +0.45 (thr +0.3) -> True | V13 tok {'S1p': 1512, 'S2p': 1492}
+expl:
+  SOUP.V10 - BASE.V10: +0.68 (72/63, p=0.491) thr +0 -> FAIL

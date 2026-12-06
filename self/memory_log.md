@@ -7,3 +7,4 @@ Last tidied: 2026-11-27
   math-sc7 cap caveat carried into index/roadmap; new knowledge/autoresearch-agents.md; agenda next-steps refreshed.
 - 2026-12-03 (#58): playbook — replaced 'budget ~$1.4, be terse' with raise-when-needed + keep $0.3 for the summary; added 'same failure twice → rethink' (issue #13). Full playbook review deferred to the 12-27 tidy.
 - 2026-12-04 (#60): playbook: added 'report strict + L2 on GSM8K' line (scorer-audit #59).
+- 2026-12-06 #63: m5-vote10 results written; roadmap M5/M3 lines condensed+updated; agenda step 0/0b replaced.

@@ -1,0 +1,33 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+PICK S1 S1_s40 {'BASE': 0.9087, 'S1_s20': 0.9087, 'S1_s40': 0.9391, 'S1_s60': 0.9344, 'S1_s80': 0.9157, 'S1_s100': 0.8454, 'S1_s120': 0.8337, 'S1_s140': 0.6136, 'S1_s160': 0.7424, 'S1': 0.7447}
+PICK S2 S2_s40 {'BASE': 0.9133, 'S2_s20': 0.8923, 'S2_s40': 0.9274, 'S2_s60': 0.9251, 'S2_s80': 0.8946, 'S2_s100': 0.822, 'S2_s120': 0.7096, 'S2_s140': 0.8314, 'S2_s160': 0.6159, 'S2': 0.623}
+train S1 n 4370 steps 160 ckpt margins {'20': 0.203, '40': 0.718, '60': 1.66, '80': 3.718, '100': 6.204, '120': 9.436, '140': 17.763, '160': 19.149}
+train S2 n 4370 steps 160 ckpt margins {'20': 0.059, '40': 0.158, '60': 2.033, '80': 2.107, '100': 6.218, '120': 10.822, '140': 9.059, '160': 16.537}
+S1_s40   cot 73.16 hits 12 | mix7 79.91 (1144.3 tok) | mix7c 80.82 (1311.5 tok) | pal_exec 0.9003
+S2_s40   cot 72.4 hits 12 | mix7 79.0 (1116.5 tok) | mix7c 79.15 (1264.5 tok) | pal_exec 0.9035
+SOUP     cot 73.09 hits 12 | mix7 78.85 (1132.0 tok) | mix7c 79.08 (1287.8 tok) | pal_exec 0.9071
+BASE     cot 69.67 hits 15 | mix7 77.56 (1121.5 tok) | mix7c 79.08 (1298.9 tok) | pal_exec 0.9006
+V BASE cot 68-72: True | mix7 PAL exec >= .85: {'S1_s40': 0.9003, 'S2_s40': 0.9035, 'SOUP': 0.9071, 'BASE': 0.9006}
+P1 (M5) both seeds mix7 >= 83.2 at <= 1377 tok: False {'S1_s40': 79.91, 'S2_s40': 79.0}
+P2 mix7 S1_s40-BASE: +2.35 (93/62, p=0.0157) thr +4.0 -> FAIL
+P2 mix7 S2_s40-BASE: +1.44 (90/71, p=0.156) thr +4.0 -> FAIL
+P2: False
+P3 mix7c-mix7 S1_s40: +0.91 (43/31, p=0.201) thr +0.0 -> PASS
+P3 mix7c-mix7 S2_s40: +0.15 (51/49, p=0.92) thr +0.0 -> PASS
+P3: False mean 0.53
+P4 SOUP mix7 78.85 >= best-0.5 79.41 -> False
+expl mix7 SOUP-S1_s40: -1.06 (61/75, p=0.265) thr +0 -> FAIL
+expl mix7 SOUP-S2_s40: -0.15 (76/78, p=0.936) thr +0 -> FAIL
+P5 cot S1_s40-BASE: +3.49 (125/79, p=0.00157) thr +3.0 -> PASS
+P5 cot S2_s40-BASE: +2.73 (122/86, p=0.015) thr +3.0 -> FAIL
+P5: False {'S1_s40': 12, 'S2_s40': 12}
+expl mix7c SOUP-BASE mix7: +1.52 (93/73, p=0.14) thr +0 -> PASS
+L2 S1_s40   cot 73.84 | mix7 79.98
+L2 S2_s40   cot 74.15 | mix7 79.61
+L2 SOUP     cot 74.3 | mix7 79.15
+L2 BASE     cot 73.01 | mix7 78.85
+L2 cot S1_s40-BASE: +0.83 (96/85, p=0.457) thr +0 -> PASS
+L2 mix7 S1_s40-BASE: +1.14 (73/58, p=0.221) thr +0 -> PASS
+L2 cot S2_s40-BASE: +1.14 (104/89, p=0.314) thr +0 -> PASS
+L2 mix7 S2_s40-BASE: +0.76 (75/65, p=0.447) thr +0 -> PASS
+M5 under L2 (both seeds mix7 >= 83.67): False

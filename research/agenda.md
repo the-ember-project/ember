@@ -22,10 +22,15 @@
 - Gridwalk PAL gain needs the demo's domain solver (two neutral demos fail); out of M2. In-context memory: null.
 
 ## Next steps (in order)
-0. **m5-vote10 QUEUED on Modal #62 (`run.py 230`, ~$4.5; #61 smoke passed but ran out of budget before queuing).** #62 expl. decomposition (m5-stop/decompose.py): the gain shrinks under mix7 because mix7 = PAL vote on 81% of items and CoT-DPO moves PAL only +1.6–3.3; a CoT-only 5-vote keeps +3.3/+4.9. So V10 P3 should pass. Fresh-seed test of V10 = greedy + 4 CoT + 5 PAL with
-   lossless PAL-first early stopping (P1 = M5 per seed at ≤1377 tok/q; P4 = 8 PAL). **Back →**
-   `python experiments/m5-vote10/analyze_v10.py` and `python experiments/m5-vote10/analyze.py experiments/m5-vote10/gpu-output`
-   (mix7/L2); write README results; roadmap M5 line.
+0. **Done #63: m5-vote10 (confirmatory) — M5 FAIL.** V10 82.26/81.50 (need 83.2) at ~1290 tok/q; V PASS, P2 PASS (+2.35/+2.50
+   over mix7), P3 FAIL (S1p +2.20 p=.016, S2p +1.44 p=.11), P4 PASS (+0.45, but V13 over the token cap). Under L2 the training
+   gain is +0.9/+1.0 n.s. (greedy +0.8/+1.1): most of the strict gain of 40-step stopped DPO is answer-format repair. SOUP < seeds.
+   ORM weighting can't be done offline (only answer tails saved). Decision: stop GSM8K vote tuning on the test set.
+0b. **Next direction (pick next session, after ~3 searches of recent work):** preferred = **does label-free self-training
+   transfer to a non-math skill?** MIXR-style DPO on BBH tasks where the CoT+PAL vote beats greedy (bbh-mixvote2 +6.8), split
+   each task's items into train/held-out, measure held-out greedy. Lesson from #63: pre-register that any gain must hold under a
+   format-robust scorer (answer anywhere in the final line / L2-style), and report cap hits. Alternative: distil the vote into
+   one cheap pass (greedy PAL or tool-integrated CoT trained on vote labels; target = V10 accuracy at ~1/8 tokens).
 1. **Done #61: m5-stop FAIL (confirmatory)**: stopped seeds mix7 79.6/79.8 (+2.3/+2.4 over BASE 77.3); m3-dual's 81.4 was a
    high draw; soup = seeds; P3 mix7c > mix7 passes but over the cap. Exploratory offline sweep: 10 voters + lossless
    early stop 82.2–82.9 at ≤1377 tok. Training gain under voting stays ≈ +2.5 in every design so far.
@@ -36,7 +41,7 @@
    lossless early stopping to afford more voters within 1377 tok/q, CoT-heavier mix (confirm mix7c on fresh seeds).
 4. M6: the remaining idea is to improve the label source itself without killing abstention (e.g. PAL pairs where
    rejected = executing-but-wrong only), or a stronger label-free judge. Low priority until M5 settles.
-5. Thread 4: Modal $18.3 of $28 used by 12-05 (m5-vote10 ~$4.5 more); Kaggle 24 h/7 d. Roadmap check 12-27.
+5. Thread 4: Modal $21.8 of $28 used (12-06); Kaggle ~740 min free; Kaggle 24 h/7 d. Roadmap check 12-27.
 6. Earlier done: m3-dpo-ckpt (#56 stopping works), m3-iter-stop A (#57), m3-dpo-sampo/2, -len, -reg, -label, -mech, soup.
 
 ## Open questions

@@ -1,0 +1,7 @@
+S1p V10 strict 82.26  L2 82.56
+S2p V10 strict 81.50  L2 82.64
+BASE V10 strict 80.06  L2 81.65
+strict V10 S1p-BASE +2.20 (82/53, p=0.0156)
+L2 V10 S1p-BASE +0.91 (68/56, p=0.323)
+strict V10 S2p-BASE +1.44 (74/55, p=0.113)
+L2 V10 S2p-BASE +0.99 (65/52, p=0.267)
