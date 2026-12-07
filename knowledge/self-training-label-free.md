@@ -185,3 +185,9 @@ Related: Lin et al. 2605.19444 (TTRL gains = sharpening); ScPO 2411.04109 is the
 - Scorer artefacts in measured gains are known: 2510.14773, xVerify 2504.10481; Spurious Rewards 2506.10947 (Qwen2.5 gains from uninformative rewards).
 - Non-math transfer: PORT 2406.16061 (preference opt. on traces transfers to symbolic tasks, with gold); SIRLC 2305.14483 (self-evaluation RL incl. tracking_shuffled); CANON 2607.13643 (label-free self-distillation with consensus as privileged context, small instruct models) — read if bbh-selftrain works.
 - Open (bbh-selftrain, #64): does a CoT+PAL vote label transfer the gain to BBH, and only where the label source is strong (tracking) vs weak (logical_deduction)?
+- **Result (bbh-selftrain, #65, confirmatory): FAIL.** Held-out T gain −0.53 / +4.80 (p=.07), L −0.80 / +0.80, pooled −0.67 / +2.80 (n.s.).
+  Cause: 1.5B CoT is at chance on 5 of 6 tasks (tracking 3/5/7 greedy 34/20/11 vs chance 33/20/14), so label-agreeing CoT samples are lucky
+  guesses (hand-read 2/2 had broken tracking); label precision 0.53/0.46; DPO loss stayed ≈ln2, margin ≈0. Consistent with the TTRL
+  "extinction window" view (2605.19444): vote training only sharpens what the policy can already solve. **Prerequisite rule:** trained-format
+  greedy ≥ chance+10 and label precision ≳0.8 before label-free training. PAL on tracking meets it (greedy PAL 51%, PAL-vote ≥3/5 prec 0.79 cov 0.34).
+

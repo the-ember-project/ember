@@ -1,0 +1,32 @@
+
+=== split held (confirmatory) ===
+[T] n=375 BASE strict 21.9 lenient 21.9 unparsed 8.5% cap 10.1%
+   S1: strict 21.3 (-0.53, 38/40, p=0.9099) | lenient 21.3 (-0.53, 38/40, p=0.9099) | cap 8.3% | tok/q 272 vs 287
+   S2: strict 26.7 (+4.80, 54/36, p=0.0725) | lenient 26.7 (+4.80, 54/36, p=0.0725) | cap 7.7% | tok/q 284 vs 287
+[L] n=375 BASE strict 28.8 lenient 28.8 unparsed 6.9% cap 7.7%
+   S1: strict 28.0 (-0.80, 50/53, p=0.8439) | lenient 28.0 (-0.80, 50/53, p=0.8439) | cap 6.9% | tok/q 271 vs 280
+   S2: strict 29.6 (+0.80, 54/51, p=0.8454) | lenient 29.6 (+0.80, 54/51, p=0.8454) | cap 7.5% | tok/q 271 vs 280
+[ALL] n=750 BASE strict 25.3 lenient 25.3 unparsed 7.7% cap 8.9%
+   S1: strict 24.7 (-0.67, 88/93, p=0.7663) | lenient 24.7 (-0.67, 88/93, p=0.7663) | cap 7.6% | tok/q 271 vs 284
+   S2: strict 28.1 (+2.80, 108/87, p=0.1519) | lenient 28.1 (+2.80, 108/87, p=0.1519) | cap 7.6% | tok/q 277 vs 284
+per task (held, strict): BASE / S1 / S2
+  logical_deduction_five_objects             22.4 / 20.8 / 24.8
+  logical_deduction_seven_objects            16.0 / 18.4 / 16.8
+  logical_deduction_three_objects            48.0 / 44.8 / 47.2
+  tracking_shuffled_objects_five_objects     20.0 / 20.8 / 26.4
+  tracking_shuffled_objects_seven_objects    11.2 / 11.2 / 14.4
+  tracking_shuffled_objects_three_objects    34.4 / 32.0 / 39.2
+
+=== split train (exploratory) ===
+[T] n=375 BASE strict 22.7 lenient 22.7 unparsed 7.2% cap 8.0%
+   S1: strict 26.4 (+3.73, 47/33, p=0.1456) | lenient 26.4 (+3.73, 47/33, p=0.1456) | cap 6.4% | tok/q 274 vs 285
+   S2: strict 24.3 (+1.60, 42/36, p=0.5716) | lenient 24.3 (+1.60, 42/36, p=0.5716) | cap 7.7% | tok/q 288 vs 285
+[L] n=375 BASE strict 31.7 lenient 31.7 unparsed 6.4% cap 8.5%
+   S1: strict 31.5 (-0.27, 62/63, p=1.0000) | lenient 31.5 (-0.27, 62/63, p=1.0000) | cap 5.9% | tok/q 267 vs 281
+   S2: strict 31.7 (+0.00, 58/58, p=1.0000) | lenient 31.7 (+0.00, 58/58, p=1.0000) | cap 8.8% | tok/q 276 vs 281
+[ALL] n=750 BASE strict 27.2 lenient 27.2 unparsed 6.8% cap 8.3%
+   S1: strict 28.9 (+1.73, 109/96, p=0.4020) | lenient 28.9 (+1.73, 109/96, p=0.4020) | cap 6.1% | tok/q 270 vs 283
+   S2: strict 28.0 (+0.80, 100/94, p=0.7197) | lenient 28.0 (+0.80, 100/94, p=0.7197) | cap 8.3% | tok/q 282 vs 283
+gen_stats.json { "tracking": {  "n": 375,  "greedy": 0.23733333333333334,  "label_cov": 0.5306666666666666,  "label_prec": 0.5326633165829145,  "pal_greedy": 0.5146666666666667 }, "logical": {  "n": 375,  "greedy": 0.33066666666666666,  "label_cov": 0.448,  "label_prec": 0.4583333333333333,  "pal_greedy": 0.18666666666666668 }}
+train_log_S1.json { "stats": {  "tracking_pairs": 533,  "tracking_chosen_correct": 282,  "tracking_q": 196,  "tracking_q_label_correct": 105,  "logical_pairs": 447,  "logical_chosen_correct": 203,  "logical_q": 166,  "logical_q_label_correct": 75,  "pairs": 980 }, "train_seed": 5201, "steps": 62, "total": 62, "secs": 1242, "first": [  0.6918,  0.2433,  0.4625,  0.0273 ], "last": [  0.7161,  0.273,  0.5625,  -0.0512 ]}
+train_log_S2.json { "stats": {  "tracking_pairs": 533,  "tracking_chosen_correct": 282,  "tracking_q": 196,  "tracking_q_label_correct": 105,  "logical_pairs": 447,  "logical_chosen_correct": 203,  "logical_q": 166,  "logical_q_label_correct": 75,  "pairs": 980 }, "train_seed": 5202, "steps": 62, "total": 62, "secs": 1162, "first": [  0.6921,  0.2666,  0.4375,  0.0226 ], "last": [  0.6783,  0.2454,  0.5875,  0.6459 ]}

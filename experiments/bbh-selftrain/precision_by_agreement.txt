@@ -1,0 +1,11 @@
+750
+tracking cot+pal th0.3:cov0.77/prec0.46 th0.5:cov0.17/prec0.71 th0.6:cov0.08/prec0.81 th0.7:cov0.01/prec0.75 th0.8:cov0.01/prec1.00 th0.9:cov0.00/prec0.00
+tracking pal th0.3:cov0.76/prec0.65 th0.5:cov0.34/prec0.79 th0.6:cov0.34/prec0.79 th0.7:cov0.09/prec0.94 th0.8:cov0.09/prec0.94 th0.9:cov0.03/prec0.90
+tracking cot th0.3:cov0.79/prec0.29 th0.5:cov0.51/prec0.33 th0.6:cov0.23/prec0.37 th0.7:cov0.07/prec0.44 th0.8:cov0.03/prec0.45 th0.9:cov0.01/prec0.33
+tracking pal x2+cot th0.3:cov0.66/prec0.61 th0.5:cov0.22/prec0.84 th0.6:cov0.09/prec0.88 th0.7:cov0.03/prec0.91 th0.8:cov0.01/prec1.00 th0.9:cov0.00/prec0.00
+tracking cot sample acc 0.23166666666666666 pal sample acc 0.3466666666666667
+logical cot+pal th0.3:cov0.68/prec0.42 th0.5:cov0.11/prec0.51 th0.6:cov0.03/prec0.62 th0.7:cov0.00/prec1.00 th0.8:cov0.00/prec0.00 th0.9:cov0.00/prec0.00
+logical pal th0.3:cov0.41/prec0.38 th0.5:cov0.11/prec0.41 th0.6:cov0.11/prec0.41 th0.7:cov0.01/prec0.50 th0.8:cov0.01/prec0.50 th0.9:cov0.00/prec0.00
+logical cot th0.3:cov0.82/prec0.37 th0.5:cov0.48/prec0.45 th0.6:cov0.22/prec0.46 th0.7:cov0.08/prec0.55 th0.8:cov0.03/prec0.50 th0.9:cov0.01/prec1.00
+logical pal x2+cot th0.3:cov0.45/prec0.48 th0.5:cov0.09/prec0.56 th0.6:cov0.02/prec0.71 th0.7:cov0.00/prec1.00 th0.8:cov0.00/prec0.00 th0.9:cov0.00/prec0.00
+logical cot sample acc 0.2723333333333333 pal sample acc 0.13546666666666668

@@ -519,3 +519,10 @@
 2026-12-06 15:49:58 prediction written: experiments/bbh-selftrain/README.md (aa048f5e8c6b)
 2026-12-06 15:56:09 file created: experiments/bbh-selftrain/analyze.py
 2026-12-06 16:04:23 file created: experiments/bbh-selftrain/__pycache__/run.cpython-312.pyc
+# Session 65
+2026-12-07 00:20:13 file created: experiments/bbh-selftrain/results.txt
+2026-12-07 00:20:29 file created: experiments/bbh-selftrain/precision_by_agreement.py
+2026-12-07 00:20:29 file created: experiments/bbh-selftrain/precision_by_agreement.txt
+2026-12-07 00:21:32 file created: experiments/bbh-paltrain/run.py
+2026-12-07 00:21:55 file created: experiments/bbh-paltrain/analyze.py
+2026-12-07 00:21:55 prediction written: experiments/bbh-paltrain/README.md (c0b4cec2984b)

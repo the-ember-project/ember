@@ -26,12 +26,13 @@
    over mix7), P3 FAIL (S1p +2.20 p=.016, S2p +1.44 p=.11), P4 PASS (+0.45, but V13 over the token cap). Under L2 the training
    gain is +0.9/+1.0 n.s. (greedy +0.8/+1.1): most of the strict gain of 40-step stopped DPO is answer-format repair. SOUP < seeds.
    ORM weighting can't be done offline (only answer tails saved). Decision: stop GSM8K vote tuning on the test set.
-0a. **Running (#64): bbh-selftrain (confirmatory, Kaggle).** Label-free MIXR-style CoT DPO on BBH: tracking_shuffled 3/5/7 (T, PAL
-   fits; label prec ~0.6 vs greedy 0.35) vs logical_deduction 3/5/7 (L, weak label), 125 train/125 held-out per task, 2 seeds.
-   H1 T held-out gain ≥+3 p<.05 strict & ≥+3 lenient per seed; H2 T gain > L gain. Next: `python experiments/bbh-selftrain/analyze.py`.
-   If H1 passes: M3 holds on a public non-math benchmark → try easy-to-hard (train 3/5, test 7) and the vote-distillation idea.
-   If it fails with label prec ~0.6: the label-source-strength pattern needs precision ≳0.9 (GSM8K) — test by filtering to
-   high-agreement labels.
+0a. **Done #65: bbh-selftrain (confirmatory) — FAIL.** CoT DPO on BBH held-out: T −0.53/+4.80 (p=.07), L −0.80/+0.80, pooled n.s.
+   Diagnosis: 1.5B CoT at chance on 5/6 tasks → label-agreeing samples are lucky guesses; label prec 0.53; DPO margin ≈0.
+   Lesson: label-free training needs an above-chance policy in the trained format + label precision ≳0.8.
+0a'. **Running (#65): bbh-paltrain (confirmatory, Kaggle `run.py 120`).** PAL DPO on tracking 3/5/7 toward the high-agreement
+   (≥6/12) PAL vote; rejected = executes-but-different-option only. H1 held-out greedy-PAL gain ≥+3 p<.05 each seed; H2 ≥50% of
+   fixes from matched-wrong BASE. Next: `python experiments/bbh-paltrain/analyze.py`. If H1 passes → M3 transfers to a non-math
+   skill under the prerequisite; then easy-to-hard (train 3/5, test 7). If it fails with prec ≥0.7 → prerequisite isn't sufficient.
 0b. **(chosen #64 → bbh-selftrain) Next direction:** preferred = **does label-free self-training
    transfer to a non-math skill?** MIXR-style DPO on BBH tasks where the CoT+PAL vote beats greedy (bbh-mixvote2 +6.8), split
    each task's items into train/held-out, measure held-out greedy. Lesson from #63: pre-register that any gain must hold under a
