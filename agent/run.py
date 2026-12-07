@@ -74,6 +74,11 @@ RUNS_PER_DAY = int(os.environ.get("RUNS_PER_DAY") or 1)
 MIN_SESSION_BUDGET = 0.30
 # The agent may raise a session's budget up to this many times its even share, from the monthly budget.
 RAISE_FACTOR = 3
+# If a session runs out of budget before its summary, it gets this much more, once, from what the
+# month has left, to save its work and call end_session. Commands are kept short meanwhile: after
+# 5 idle minutes the prompt cache expires, and one turn could then cost more than the top-up.
+WRAP_UP_USD = 0.30
+WRAP_UP_COMMAND_SECONDS = 120
 MAX_TURNS = 80
 MAX_SECONDS = 45 * 60
 SESSION_DEADLINE = None  # time.monotonic() value after which commands get no more time
@@ -940,6 +945,23 @@ def raise_budget(s: dict, new_budget, reason: str) -> tuple[str, bool]:
             "monthly budget, so later sessions get a little less. The time limit still applies."), False
 
 
+def wrap_up_top_up(s: dict) -> bool:
+    """Give a session that ran out of budget WRAP_UP_USD more to finish with, once, from the monthly
+    budget. Never more than the month or the lifetime fund has left; False if that is too little."""
+    if s["topped_up"]:
+        return False
+    extra = min(s["spent"] + WRAP_UP_USD - s["budget"],
+                s["month_left"] - s["share"] - s["raised"],
+                s["fund_left"] - s["budget"])
+    if s["budget"] + extra - s["spent"] < 0.10:
+        return False
+    s["topped_up"] = True
+    s["raised"] = round(s["raised"] + extra, 4)
+    s["budget"] = round(s["budget"] + extra, 4)
+    s["raise_reasons"].append(f"+${extra:.2f}: automatic top-up to wrap up, the budget had run out")
+    return True
+
+
 def use_reserve(s: dict, amount, reason: str) -> tuple[str, bool]:
     """Move money from the month's discretionary reserve into this session's budget."""
     try:
@@ -1179,6 +1201,8 @@ def run_session(client, charter: str, messages: list, s: dict) -> str:
     started = time.monotonic()
     SESSION_DEADLINE = started + MAX_SECONDS + 120
     warned = False
+    wrapping_up = False  # on the automatic top-up
+    tell_wrap_up = False  # the agent hasn't been told about the top-up yet
     for s["turns"] in range(1, MAX_TURNS + 1):
         response = client.beta.messages.create(
             model=MODEL,
@@ -1207,19 +1231,16 @@ def run_session(client, charter: str, messages: list, s: dict) -> str:
 
         if response.stop_reason == "refusal":
             return f"Session stopped: the model declined to continue ({response.stop_details})."
-        if s["spent"] >= s["budget"]:
-            return "(Budget ran out before the agent wrote a summary.)"
-        if time.monotonic() - started > MAX_SECONDS:
-            return "(Time limit reached before the agent wrote a summary.)"
-        if response.stop_reason == "pause_turn":
-            continue
 
-        tool_uses = [b for b in response.content if b.type == "tool_use"]
-        if not tool_uses:
-            messages.append({"role": "user", "content":
-                             "Keep working, or call end_session with your summary if you are done."})
-            continue
-
+        # The limits are checked after the reply's actions, not before: the reply is already paid for,
+        # and it may hold the summary itself or the command that saves the work.
+        out_of_time = time.monotonic() - started > MAX_SECONDS
+        SESSION_DEADLINE = started + MAX_SECONDS + 120
+        if wrapping_up or s["spent"] >= s["budget"]:
+            SESSION_DEADLINE = min(SESSION_DEADLINE, time.monotonic() + WRAP_UP_COMMAND_SECONDS)
+        # A paused web search is sent back as it is, so its reply has no actions to run yet.
+        paused = response.stop_reason == "pause_turn"
+        tool_uses = [] if paused else [b for b in response.content if b.type == "tool_use"]
         results, summary = [], None
         for tu in tool_uses:
             s["log"].append(f"{tu.name}: {json.dumps(tu.input)[:200]}")
@@ -1231,11 +1252,11 @@ def run_session(client, charter: str, messages: list, s: dict) -> str:
             elif tu.name == "raise_budget":
                 output, is_error = raise_budget(s, tu.input.get("new_budget_usd", 0), tu.input.get("reason", ""))
                 if not is_error:
-                    warned = False
+                    warned = wrapping_up = False
             elif tu.name == "use_reserve":
                 output, is_error = use_reserve(s, tu.input.get("amount_usd", 0), tu.input.get("reason", ""))
                 if not is_error:
-                    warned = False
+                    warned = wrapping_up = False
             elif tu.name == "delegate":
                 output, is_error = delegate(client, s, tu.input.get("task", ""), tu.input.get("files"),
                                             bool(tu.input.get("web")))
@@ -1248,6 +1269,24 @@ def run_session(client, charter: str, messages: list, s: dict) -> str:
             s["seen"] = record_provenance(s["seen"], s["events"])
         if summary is not None:
             return summary
+        if out_of_time:
+            return "(Time limit reached before the agent wrote a summary.)"
+        if s["spent"] >= s["budget"]:
+            if not wrap_up_top_up(s):
+                return "(Budget ran out before the agent wrote a summary.)"
+            wrapping_up = tell_wrap_up = warned = True
+        if paused:
+            continue
+        if tell_wrap_up and wrapping_up:
+            tell_wrap_up = False
+            results.append({"type": "text", "text":
+                            "Notice: this session's budget has run out. You have about "
+                            f"${s['budget'] - s['spent']:.2f} more, only to wrap up: save anything unsaved in one "
+                            f"quick command (they now stop after {WRAP_UP_COMMAND_SECONDS} seconds), then call "
+                            "end_session with your summary."})
+        elif not tool_uses:
+            results.append({"type": "text", "text":
+                            "Keep working, or call end_session with your summary if you are done."})
 
         near_budget = s["spent"] >= 0.8 * s["budget"]
         near_time = time.monotonic() - started > 0.8 * MAX_SECONDS
@@ -1357,7 +1396,9 @@ def main() -> int:
     messages = [{"role": "user", "content": first_message(budget, ledger, now, note)}]
     s = {"spent": 0.0, "budget": budget, "turns": 0, "log": [], "new_result": "", "seen": scan_experiments(),
          "events": [], "reserve_left": reserve_left(ledger), "reserve_used": 0.0, "reserve_reasons": [],
-         "share": budget, "raised": 0.0, "ceiling": budget_ceiling(budget, ledger), "raise_reasons": []}
+         "share": budget, "raised": 0.0, "ceiling": budget_ceiling(budget, ledger), "raise_reasons": [],
+         "topped_up": False, "month_left": MONTHLY_BUDGET - ledger["spent_usd"],
+         "fund_left": TOTAL_FUNDS - ledger["lifetime_spent_usd"] if TOTAL_FUNDS else float("inf")}
     summary = "(The session crashed; see the GitHub Actions log.)"
 
     def checkpoint() -> None:
