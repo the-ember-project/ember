@@ -452,6 +452,20 @@
       "from_queue": true,
       "id": "faf28e5bc4b844c5a8480e02309b590f",
       "finished": "2026-12-06T17:28:15+00:00"
+    },
+    {
+      "line": "experiments/bbh-paltrain/run.py 120",
+      "folder": "experiments/bbh-paltrain",
+      "kernel": "focarius/ember-bbh-paltrain",
+      "limit": 120,
+      "charged": 43,
+      "source": "commit 7179c24, prediction c0b4cec2984b",
+      "submitted": "2026-12-07T00:45:00+00:00",
+      "pending": false,
+      "status": "complete",
+      "from_queue": true,
+      "id": "2c4b980bdd2b41b2b08813dd03333faa",
+      "finished": "2026-12-07T01:27:29+00:00"
     }
   ]
 }

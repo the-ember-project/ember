@@ -1,0 +1,25 @@
+{
+ "stats": {
+  "tracking_pairs": 233,
+  "tracking_chosen_correct": 210,
+  "tracking_q": 86,
+  "tracking_q_label_correct": 79,
+  "pairs": 233
+ },
+ "train_seed": 6201,
+ "steps": 30,
+ "total": 30,
+ "secs": 395,
+ "first": [
+  0.6863,
+  0.1412,
+  0.4875,
+  0.1521
+ ],
+ "last": [
+  0.4038,
+  0.1488,
+  0.9125,
+  8.4641
+ ]
+}
