@@ -526,3 +526,10 @@
 2026-12-07 00:21:32 file created: experiments/bbh-paltrain/run.py
 2026-12-07 00:21:55 file created: experiments/bbh-paltrain/analyze.py
 2026-12-07 00:21:55 prediction written: experiments/bbh-paltrain/README.md (c0b4cec2984b)
+# Session 66
+2026-12-07 19:47:26 file created: experiments/bbh-paltrain/swap_stats.txt
+2026-12-07 19:47:26 file created: experiments/bbh-paltrain/swap_stats.py
+2026-12-07 19:48:43 file created: experiments/bbh-paltransfer/analyze.py
+2026-12-07 19:48:43 file created: experiments/bbh-paltransfer/run.py
+2026-12-07 19:49:44 prediction written: experiments/bbh-paltransfer/README.md (15440458cd1f)
+2026-12-07 19:50:18 file created: experiments/bbh-paltransfer/__pycache__/run.cpython-312.pyc

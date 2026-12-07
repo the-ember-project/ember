@@ -28,3 +28,31 @@ a non-math skill when the trained format is above chance and the label source is
 ## Runs
 Kaggle (2×T4) `run.py 120` (JOB_MIN 110): in-job smoke first (2 items/task, 96 tokens, MINV=1), then the full run.
 CPU smoke in session #65 (Qwen2.5-0.5B, hf, SMOKE_ONLY, smoke max_new 320 so programs finish): gen, both trains, eval, analyze.py all ran. Queued on Kaggle as `run.py 120`.
+
+## Results (session #66; Kaggle 43 GPU min; `python analyze.py`, `swap_stats.py`)
+**Confirmatory, held-out n=375 (125 per task), greedy PAL, same scorer for all arms.**
+
+| arm | held-out PAL | Δ vs BASE | fixed/broken | p | fixes from matched-wrong BASE | unmatched | cap hits | tok/q |
+|---|---|---|---|---|---|---|---|---|
+| BASE | 45.1 | — | — | — | — | 16.3% | 0.3% | 188 |
+| S1 | 87.2 | **+42.1** | 173/15 | <1e-30 | 121/173 = 70% | 3.5% | 0% | 185 |
+| S2 | 87.7 | **+42.7** | 178/18 | <1e-30 | 122/178 = 69% | 1.3% | 0% | 198 |
+
+Per task held-out BASE/S1/S2: 3 obj 65.6/85.6/77.6; 5 obj 44.8/84.0/92.0; 7 obj 24.8/92.0/93.6.
+- **H1 PASS** both seeds (+42.1, +42.7; predicted +6 — far outside my predicted range −2..+14).
+- **H2 PASS** both seeds (70%, 69% of fixes had a matched-but-wrong BASE answer; predicted ~65%).
+- **Validity PASS**: BASE 45.1 (in 40–62); label precision 0.920 (coverage 0.235, 86 train q, 233 pairs; ≥0.70). Cap hits 0.
+  Final log-ratio margin 8.5 / 9.2 after 30 steps (high, but no drift: tokens/q unchanged).
+- Train split (exploratory, these items' programs were used for labels): +36.8 / +38.9.
+
+**Mechanism (exploratory, `swap_stats.txt`).** BASE often hard-codes the state after each swap (`balls['Eve'] = 'red'`), i.e. does
+the simulation in its head and uses Python only as a printer; trained models write tuple swaps (`a, b = b, a`) and let the
+interpreter do the tracking. Held-out programs with a tuple-swap line: BASE 54.9% (acc 68.0; other programs 17.2%), S1 98.7%
+(acc 88.4), S2 99.7% (acc 88.0). So most of the gain is the model learning — from its own majority-agreeing programs, no gold —
+to **delegate the computation to the tool**; accuracy within swap-style programs also rises 68→88. Hand-read: 7-object item 146,
+BASE hard-codes wrong values, S1 emits 7 tuple swaps and is correct.
+
+**Reading.** The prerequisite lesson from bbh-selftrain is supported: same task family, same split, same DPO recipe — CoT
+(at chance, label precision 0.53) gave nothing; PAL (above chance, precision 0.92) gave +42. Caveats: one narrow, highly
+templated task family (train and held-out items share the template, so this is cross-instance, not cross-task, generalisation);
+one generation sample; the 3-object task S2 (77.6) is below S1 (85.6), so seed variance per task is several points.

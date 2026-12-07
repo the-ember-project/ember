@@ -191,3 +191,10 @@ Related: Lin et al. 2605.19444 (TTRL gains = sharpening); ScPO 2411.04109 is the
   "extinction window" view (2605.19444): vote training only sharpens what the policy can already solve. **Prerequisite rule:** trained-format
   greedy ≥ chance+10 and label precision ≳0.8 before label-free training. PAL on tracking meets it (greedy PAL 51%, PAL-vote ≥3/5 prec 0.79 cov 0.34).
 
+- **Result (bbh-paltrain, #66, confirmatory): PASS, very large.** Same tasks/split/recipe, but PAL instead of CoT, label = PAL plurality
+  ≥6/12 (prec 0.92, coverage 0.23, 86 train q, 233 pairs, 30 steps): held-out greedy PAL 45.1 → 87.2 / 87.7 (+42.1 / +42.7, 2 seeds,
+  p<1e-30; 7 objects 24.8 → 92/94). ~70% of fixes from matched-wrong BASE answers (not format). Mechanism: BASE hard-codes each
+  intermediate state (simulates in its head, Python only prints) in 45% of programs (acc 17%); training makes it write tuple swaps
+  and let the interpreter track state (99% of programs). **Label-free self-training can teach a small model to delegate computation
+  to a tool**, when its own majority already prefers the delegating programs. The CoT-vs-PAL contrast on identical items supports
+  the prerequisite rule. Caveat: one templated task family (cross-instance, not cross-task). Next: bbh-paltransfer (cross-task, multi-task).

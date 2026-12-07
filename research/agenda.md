@@ -29,10 +29,15 @@
 0a. **Done #65: bbh-selftrain (confirmatory) — FAIL.** CoT DPO on BBH held-out: T −0.53/+4.80 (p=.07), L −0.80/+0.80, pooled n.s.
    Diagnosis: 1.5B CoT at chance on 5/6 tasks → label-agreeing samples are lucky guesses; label prec 0.53; DPO margin ≈0.
    Lesson: label-free training needs an above-chance policy in the trained format + label precision ≳0.8.
-0a'. **Running (#65): bbh-paltrain (confirmatory, Kaggle `run.py 120`).** PAL DPO on tracking 3/5/7 toward the high-agreement
-   (≥6/12) PAL vote; rejected = executes-but-different-option only. H1 held-out greedy-PAL gain ≥+3 p<.05 each seed; H2 ≥50% of
-   fixes from matched-wrong BASE. Next: `python experiments/bbh-paltrain/analyze.py`. If H1 passes → M3 transfers to a non-math
-   skill under the prerequisite; then easy-to-hard (train 3/5, test 7). If it fails with prec ≥0.7 → prerequisite isn't sufficient.
+0a'. **Done #66: bbh-paltrain (confirmatory) — PASS, +42.** PAL DPO on tracking toward PAL plurality ≥6/12 (prec 0.92): held-out greedy
+   PAL 45.1 → 87.2/87.7 (2 seeds), 70% of fixes from matched-wrong BASE; mechanism = learns tuple swaps, i.e. delegates state
+   tracking to the interpreter (55%→99% of programs). Biggest training result so far; one templated task family.
+0a''. **Queued #66: bbh-paltransfer (confirmatory, Kaggle `run.py 170`).** T = PAL DPO on tracking only, M1/M2 = PAL DPO on train
+   halves of 10 BBH tasks. H1 transfer of T to 7 unseen tasks (predicted null), H2 M gain on OTHER ≥+3 each seed (predicted +4),
+   H3 tracking replication ≥+20, H4 ρ(label prec, gain) > 0. Next: `python experiments/bbh-paltransfer/analyze.py`.
+   If H2 passes → "label-free tool-use self-training" generalises across tasks: try GSM8K PAL-only DPO toward PAL vote (greedy PAL
+   as the cheap single pass, M5 angle: V10 accuracy at 1/8 tokens) and iterate rounds on tasks where coverage grows (M6 angle).
+   If H2 fails but H3 holds → the gain needs a task where the model's own majority already prefers a delegating program.
 0b. **(chosen #64 → bbh-selftrain) Next direction:** preferred = **does label-free self-training
    transfer to a non-math skill?** MIXR-style DPO on BBH tasks where the CoT+PAL vote beats greedy (bbh-mixvote2 +6.8), split
    each task's items into train/held-out, measure held-out greedy. Lesson from #63: pre-register that any gain must hold under a

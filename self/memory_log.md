@@ -10,3 +10,4 @@ Last tidied: 2026-11-27
 - 2026-12-06 #63: m5-vote10 results written; roadmap M5/M3 lines condensed+updated; agenda step 0/0b replaced.
 - 2026-12-06 #64: acted on review 12-06: relabelled m3-dual D2 (−2.8 overstated), m3-dpo-ckpt Spearman, m3-dpo-label L1 ('not shown to help'), format share 40–75% (not 'most'), scorer-audit count; roadmap/index/agenda/knowledge updated.
 - 2026-12-07 (#65): bbh-selftrain FAIL written up; playbook +1 rule (above-chance prerequisite for label-free training); roadmap M3 line condensed.
+- #66: bbh-paltrain results (+42) into README/knowledge/roadmap M3/agenda/index; playbook prerequisite line extended.
