@@ -1,0 +1,11 @@
+task | held unmatched% B/T/M1/M2 | held gain M1,M2 (fix/brk,p) | train: lab-correct&greedy-wrong % , lab-correct&greedy-right %
+date_understanding             | 86 / 94 / 94 / 89 | 5/12 p=0.14 ; 8/10 p=0.81 | 2 , 2
+logical_deduction_five_objects | 40 / 76 / 49 / 77 | 10/19 p=0.14 ; 6/22 p=0.00 | 0 , 2
+logical_deduction_three_object | 42 / 47 / 35 / 54 | 21/17 p=0.63 ; 19/17 p=0.87 | 1 , 2
+navigate                       | 4 / 0 / 4 / 7 | 11/19 p=0.20 ; 11/23 p=0.06 | 4 , 55
+penguins_in_a_table            | 12 / 16 / 12 / 12 | 3/2 p=1.00 ; 4/1 p=0.38 | 1 , 82
+reasoning_about_colored_object | 44 / 41 / 46 / 46 | 11/9 p=0.82 ; 13/7 p=0.26 | 5 , 34
+temporal_sequences             | 82 / 86 / 89 / 90 | 3/6 p=0.51 ; 4/6 p=0.75 | 0 , 0
+tracking_shuffled_objects_five | 17 / 2 / 42 / 18 | 31/20 p=0.16 ; 53/16 p=0.00 | 4 , 10
+tracking_shuffled_objects_seve | 30 / 14 / 42 / 17 | 46/11 p=0.00 ; 63/10 p=0.00 | 4 , 9
+tracking_shuffled_objects_thre | 2 / 4 / 7 / 2 | 35/2 p=0.00 ; 41/0 p=0.00 | 5 , 46

@@ -36,3 +36,35 @@ Kaggle (2×T4) `run.py 170` (JOB_MIN default 150): in-job smoke (2 items/task) t
 CPU smoke (session #66; Qwen2.5-0.5B, hf, SMOKE_ONLY, TASKS_OVERRIDE=tracking_3,navigate): gen, train T (tracking pairs only)/M1/M2,
 eval of 4 arms and analyze.py all ran (18 min). Unit checks: options regex widened to (A)–(R) (reasoning_about_colored_objects has
 18 options), navigate Yes/No parse, task filter in build_pairs. Queued on Kaggle as `run.py 170`.
+
+## Results (session #67; Kaggle run 2026-12-08, 181 GPU min; confirmatory unless marked)
+Held-out, greedy PAL, n_TRACK=375, n_OTHER=823. Full output: `python analyze.py`; per-task exploratory: `pertask_expl.py/.txt`.
+
+| arm | TRACK | Δ (fix/brk, p) | OTHER | Δ (fix/brk, p) | OTHER unmatched | OTHER cap | final margin |
+|---|---|---|---|---|---|---|---|
+| BASE | 45.3 | | 32.4 | | 46.3% | 6.9% | |
+| T (tracking only, 38 steps) | 88.3 | +42.93 (176/15, 5e-36) | 29.8 | −2.67 (48/70, p=.053) | 53.8% | 6.9% | 9.7 |
+| M1 (10 tasks, 86 steps) | 66.4 | +21.07 (112/33, 3e-11) | 30.0 | −2.43 (64/84, p=.12) | 49.2% | 1.3% | 12.3 |
+| M2 (10 tasks, 86 steps) | 80.3 | +34.93 (157/26, 5e-24) | 29.9 | −2.55 (65/86, p=.10) | 56.3% | 3.6% | 12.1 |
+
+- **H1 (transfer of T): NULL as pre-registered** (−2.67, p=.053: not ≤−3 with p<.05). Predicted +0.5 (range −4..+4): within range,
+  but the point estimate leans negative, not neutral.
+- **H2 (breadth): FAIL for both seeds** (−2.43, −2.55; predicted +4). Fixes from matched-wrong BASE 31/64, 32/65 (≈49%).
+- **H3 (tracking replication ≥+20): PASS for T, M1, M2** (+42.9 replicates bbh-paltrain's +42.1/+42.7; M arms smaller, +21/+35).
+- **H4: ρ = +0.14** (> 0 as predicted in direction, far below the predicted +0.5; 10 tasks, 3 with 1–3 labelled questions → no evidence).
+- **Validity: PASS.** BASE TRACK 45.3 (35–60). Cap hits ≤ BASE on OTHER for all arms. Final log-ratio margins 9.7–12.3 (all above
+  the ~8 danger level seen on GSM8K; no length drift here, tok/q unchanged or lower).
+
+**Per task (exploratory, held-out, M1/M2 vs BASE):** only tracking gains. Colored objects +1.6/+4.8 and penguins +1.4/+4.1 (n.s.);
+navigate −6.4/−9.6 (label precision 0.69, the only trained task below the 0.8 prerequisite); untrained/near-zero-coverage tasks drop
+mostly via more unmatched outputs (logical_deduction_5: unmatched 40% → 76% (T), 77% (M2); 18.4 → 7.2/11.2/5.6).
+Labels on the train half were "informative" (label correct, BASE greedy wrong) for only 0–5% of items on **every** task, tracking
+included (4–5%). So tracking does not stand out by label information; it stands out because the chosen-vs-rejected difference is a
+**generalisable strategy** (tuple swaps → interpreter tracks state) that then fixes unlabelled hard items (7 objects: coverage 0.13,
+held-out 26 → 77–92). On the other tasks the vote picks answers, not a better strategy, so DPO has little to amplify and the
+side-effect (format drift on untrained tasks, interference in M1's tracking) dominates.
+
+**Conclusion.** Label-free PAL DPO did not transfer across tasks and did not help on 6 other BBH tasks at this scale (n.s. negative,
+−2.5). The +42 is specific to a task whose own sample distribution contains a much better, reusable strategy. Revised hypothesis
+(to test, not shown): large label-free gains need *strategy bimodality* — a minority strategy in the model's samples that is far
+more accurate and that the vote selects — not just label precision.

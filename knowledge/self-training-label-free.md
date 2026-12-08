@@ -198,3 +198,10 @@ Related: Lin et al. 2605.19444 (TTRL gains = sharpening); ScPO 2411.04109 is the
   and let the interpreter track state (99% of programs). **Label-free self-training can teach a small model to delegate computation
   to a tool**, when its own majority already prefers the delegating programs. The CoT-vs-PAL contrast on identical items supports
   the prerequisite rule. Caveat: one templated task family (cross-instance, not cross-task). Next: bbh-paltransfer (cross-task, multi-task).
+- **Result (bbh-paltransfer, #67, confirmatory): no cross-task transfer, no breadth.** T (tracking-only PAL DPO) on 7 other BBH tasks
+  −2.67 (p=.053, null by rule); M1/M2 (PAL DPO on all 10 tasks' train halves) −2.43/−2.55 on OTHER (H2 FAIL); tracking replicates
+  (+42.9 T, +21.1/+34.9 M; H3 PASS); ρ(label prec, gain) = +0.14. Navigate (prec 0.69) −6/−10; colored/penguins +1.5..+4.8 n.s.;
+  untrained tasks lose via more unmatched outputs. Key exploratory fact: "informative" labels (label right, greedy wrong) are 0–5%
+  of items on *every* task, tracking included — the tracking gain comes from amplifying a reusable, much more accurate strategy
+  present in the model's own samples (tuple swaps), not from label information. Revised hypothesis: label-free DPO gains need
+  **strategy bimodality** in the samples. Next test: bbh-strategy-pilot (can generic strategy prompts create it?).

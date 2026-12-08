@@ -32,12 +32,14 @@
 0a'. **Done #66: bbh-paltrain (confirmatory) — PASS, +42.** PAL DPO on tracking toward PAL plurality ≥6/12 (prec 0.92): held-out greedy
    PAL 45.1 → 87.2/87.7 (2 seeds), 70% of fixes from matched-wrong BASE; mechanism = learns tuple swaps, i.e. delegates state
    tracking to the interpreter (55%→99% of programs). Biggest training result so far; one templated task family.
-0a''. **Queued #66: bbh-paltransfer (confirmatory, Kaggle `run.py 170`).** T = PAL DPO on tracking only, M1/M2 = PAL DPO on train
-   halves of 10 BBH tasks. H1 transfer of T to 7 unseen tasks (predicted null), H2 M gain on OTHER ≥+3 each seed (predicted +4),
-   H3 tracking replication ≥+20, H4 ρ(label prec, gain) > 0. Next: `python experiments/bbh-paltransfer/analyze.py`.
-   If H2 passes → "label-free tool-use self-training" generalises across tasks: try GSM8K PAL-only DPO toward PAL vote (greedy PAL
-   as the cheap single pass, M5 angle: V10 accuracy at 1/8 tokens) and iterate rounds on tasks where coverage grows (M6 angle).
-   If H2 fails but H3 holds → the gain needs a task where the model's own majority already prefers a delegating program.
+0a''. **Done #67: bbh-paltransfer (confirmatory) — H1 null (T −2.67, p=.053), H2 FAIL (M −2.43/−2.55 on 7 other tasks), H3 PASS
+   (tracking +42.9/+21.1/+34.9), H4 ρ=+0.14.** Label-free PAL DPO doesn't transfer or broaden. Informative labels are 0–5% on every task
+   incl. tracking → the +42 came from amplifying a reusable better strategy in the model's own samples (strategy bimodality).
+0a'''. **Queued #67: bbh-strategy-pilot (exploratory, Kaggle `pilot.py 60`).** Do generic strategy prompts (SEARCH / DATA / PLAIN vs
+   tracking-flavoured P0) make better programs on logical_deduction/date/temporal/colored/penguins/navigate? Decision rule in README:
+   a prompt ≥+10 sample acc over P0 on ≥2 tasks with cross-prompt vote prec ≥0.8, cov ≥0.2 → build label-free strategy distillation
+   (chosen = vote-agreeing program from any prompt, trained under P0; eval held-out greedy P0). Else: generic prompts don't unlock
+   strategies at 1.5B → go to M5/M6 reassessment or GSM8K PAL greedy distillation (m3-dual D1 already +4.2 greedy PAL).
 0b. **(chosen #64 → bbh-selftrain) Next direction:** preferred = **does label-free self-training
    transfer to a non-math skill?** MIXR-style DPO on BBH tasks where the CoT+PAL vote beats greedy (bbh-mixvote2 +6.8), split
    each task's items into train/held-out, measure held-out greedy. Lesson from #63: pre-register that any gain must hold under a
