@@ -29,3 +29,7 @@ Outputs: `pilot_gen.jsonl.gz` (all programs, answers), `pilot_summary.txt`.
 ## Runs
 CPU smoke (session #67; 0.5B, hf, 2 tasks × 1 item, K=1): all 4 prompts generated, executed, parsed, summary written (7 min).
 Queued on Kaggle as `pilot.py 75` (vLLM; expected ~30–50 min incl. install and program timeouts).
+Run 1 (12-08, 8 GPU min): crashed at vLLM engine start, no data. vLLM 0.34.0's kernel warmup imports `cutlass` (pip `nvidia-cutlass-dsl`),
+absent on Kaggle that day (the same vLLM version worked for bbh-paltransfer 7 h earlier). Fix (#68): install nvidia-cutlass-dsl if
+`import cutlass` fails, smoke-test vLLM in a subprocess, fall back to HF transformers; gens saved after every prompt; summary uses
+only completed prompts. Design, prompts and decision rule unchanged. Re-queued as `pilot.py 100`.

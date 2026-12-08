@@ -32,8 +32,19 @@ def main():
     n_per = int(os.environ.get("N_PER", "125")); K = int(os.environ.get("K", "4"))
     a.backend = os.environ.get("BACKEND", "vllm")
     if a.backend == "vllm":
-        try: import vllm
-        except ImportError: subprocess.run([sys.executable, "-m", "pip", "install", "-q", "vllm"], timeout=1200, check=True)
+        # run 1 (12-08) died: vLLM 0.34 kernel warmup imports `cutlass` (nvidia-cutlass-dsl), missing on Kaggle.
+        # Install it, smoke-test vLLM in a subprocess, fall back to HF transformers if it still fails.
+        try:
+            try: import vllm
+            except ImportError: subprocess.run([sys.executable, "-m", "pip", "install", "-q", "vllm"], timeout=1200, check=True)
+            try: import cutlass
+            except Exception: subprocess.run([sys.executable, "-m", "pip", "install", "-q", "nvidia-cutlass-dsl"], timeout=600, check=False)
+            subprocess.run([sys.executable, "-c", "from vllm import LLM, SamplingParams; "
+                            f"l=LLM('{a.model}', dtype='half', max_model_len=1024, gpu_memory_utilization=0.5); "
+                            "print('VLLM_OK', l.generate(['2+2='], SamplingParams(max_tokens=8))[0].outputs[0].text)"], timeout=900, check=True)
+        except Exception as e:
+            print("vLLM unavailable, falling back to HF:", repr(e)[:300], flush=True); a.backend = "hf"
+        print("backend=", a.backend, flush=True)
     items = [x for x in load_items(n_per) if x[2] == "train"]
     g = Gen(a); t0 = time.time(); rows = {x[0]: dict(uid=x[0], task=x[1], gold=x[4], P={}) for x in items}
     for p in PROMPTS:
@@ -46,13 +57,13 @@ def main():
             po = outs[j * m:(j + 1) * m]
             rows[uid]["P"][p] = dict(ans=[parse_pal(q, o, t) for o in po], ntok=gn[j] + sn[j], texts=gt[j] + st[j], outs=[o[-80:] for o in po])
         print(f"prompt {p} done {time.time()-t0:.0f}s", flush=True)
-    R = list(rows.values())
-    with gzip.open(os.path.join(HERE, "pilot_gen.jsonl.gz"), "wt") as f:
-        for r in R: f.write(json.dumps(r) + "\n")
+        R = list(rows.values())  # save after every prompt so a timeout keeps finished prompts
+        with gzip.open(os.path.join(HERE, "pilot_gen.jsonl.gz"), "wt") as f:
+            for r in R: f.write(json.dumps(r) + "\n")
     summarize(R)
 
 def summarize(R):
-    lines = []; P = list(PROMPTS)
+    lines = []; P = [p for p in PROMPTS if all(p in r["P"] for r in R)]
     lines.append("task | n | per prompt: greedy / sample acc / unmatched% (samples) | cross-prompt vote (>=40% of all samples): cov, prec | best-prompt vote (own K+1, >=50%): cov, prec")
     for t in sorted({r["task"] for r in R}):
         rr = [r for r in R if r["task"] == t]; parts = []
