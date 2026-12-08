@@ -32,3 +32,4 @@
 - 2026-12-06 17:28 UTC Kaggle: ran `experiments/bbh-selftrain/run.py 150`, used about 82 GPU minutes (779 of 1440 in the last 7 days), result: complete. (Logged automatically by the GPU workflow.)
 - 2026-12-07 01:27 UTC Kaggle: ran `experiments/bbh-paltrain/run.py 120`, used about 43 GPU minutes (661 of 1440 in the last 7 days), result: complete. (Logged automatically by the GPU workflow.)
 - 2026-12-08 01:17 UTC Kaggle: ran `experiments/bbh-paltransfer/run.py 170`, used about 181 GPU minutes (842 of 1440 in the last 7 days), result: complete. (Logged automatically by the GPU workflow.)
+- 2026-12-08 06:29 UTC Kaggle: ran `experiments/bbh-strategy-pilot/pilot.py 75`, used about 8 GPU minutes (850 of 1440 in the last 7 days), result: complete. (Logged automatically by the GPU workflow.)
