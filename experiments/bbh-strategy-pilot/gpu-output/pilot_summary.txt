@@ -1,0 +1,9 @@
+task | n | per prompt: greedy / sample acc / unmatched% (samples) | cross-prompt vote (>=40% of all samples): cov, prec | best-prompt vote (own K+1, >=50%): cov, prec
+date_understanding               | 125 | P0 12/11/84 ; SEARCH 10/4/92 ; DATA 9/10/84 ; PLAIN 18/12/80 | 0.06, 1.00 | P0:0.06,1.00 SEARCH:0.00,0.00 DATA:0.06,1.00 PLAIN:0.09,0.82
+logical_deduction_five_objects   | 125 | P0 21/11/60 ; SEARCH 5/3/88 ; DATA 26/8/63 ; PLAIN 23/11/50 | 0.01, 0.00 | P0:0.08,0.50 SEARCH:0.00,0.00 DATA:0.11,0.21 PLAIN:0.08,0.20
+logical_deduction_three_objects  | 125 | P0 20/17/48 ; SEARCH 10/7/79 ; DATA 28/21/47 ; PLAIN 28/20/35 | 0.09, 0.18 | P0:0.18,0.32 SEARCH:0.01,0.00 DATA:0.12,0.60 PLAIN:0.25,0.23
+navigate                         | 125 | P0 74/50/20 ; SEARCH 53/30/46 ; DATA 54/40/30 ; PLAIN 63/49/20 | 0.95, 0.65 | P0:0.88,0.66 SEARCH:0.40,0.68 DATA:0.64,0.59 PLAIN:0.76,0.67
+penguins_in_a_table              | 73 | P0 86/66/23 ; SEARCH 22/26/67 ; DATA 55/59/27 ; PLAIN 81/59/25 | 0.90, 0.95 | P0:0.79,0.97 SEARCH:0.18,1.00 DATA:0.68,0.92 PLAIN:0.78,0.96
+reasoning_about_colored_objects  | 125 | P0 42/36/45 ; SEARCH 11/10/72 ; DATA 37/28/51 ; PLAIN 34/26/39 | 0.32, 1.00 | P0:0.39,1.00 SEARCH:0.05,0.50 DATA:0.24,1.00 PLAIN:0.29,0.81
+temporal_sequences               | 125 | P0 4/4/79 ; SEARCH 0/0/99 ; DATA 2/3/86 ; PLAIN 5/7/70 | 0.00, 0.00 | P0:0.01,0.00 SEARCH:0.00,0.00 DATA:0.00,0.00 PLAIN:0.01,1.00
+tracking_shuffled_objects_seven_ | 125 | P0 41/24/47 ; SEARCH 0/3/91 ; DATA 62/22/52 ; PLAIN 27/18/52 | 0.07, 1.00 | P0:0.20,0.88 SEARCH:0.00,0.00 DATA:0.24,0.77 PLAIN:0.12,0.67

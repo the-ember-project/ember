@@ -494,6 +494,20 @@
       "from_queue": true,
       "id": "3129ed1cd2e34326a6ceb2b1e1a5e069",
       "finished": "2026-12-08T06:29:34+00:00"
+    },
+    {
+      "line": "experiments/bbh-strategy-pilot/pilot.py 100",
+      "folder": "experiments/bbh-strategy-pilot",
+      "kernel": "focarius/ember-bbh-strategy-pilot",
+      "limit": 100,
+      "charged": 111,
+      "source": "commit be4b6da, exploratory run, no prediction",
+      "submitted": "2026-12-08T18:44:29+00:00",
+      "pending": false,
+      "status": "complete",
+      "from_queue": true,
+      "id": "d41552a8acb24f7498fcdd68ad4bd61b",
+      "finished": "2026-12-08T22:51:06+00:00"
     }
   ]
 }
