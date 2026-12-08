@@ -1,0 +1,50 @@
+{
+ "stats": {
+  "tracking_pairs": 302,
+  "tracking_chosen_correct": 275,
+  "tracking_q": 107,
+  "tracking_q_label_correct": 98,
+  "logical_deduction_three_objects_pairs": 17,
+  "logical_deduction_three_objects_chosen_correct": 7,
+  "logical_deduction_three_objects_q": 7,
+  "logical_deduction_three_objects_q_label_correct": 3,
+  "logical_deduction_five_objects_pairs": 3,
+  "logical_deduction_five_objects_chosen_correct": 3,
+  "logical_deduction_five_objects_q": 1,
+  "logical_deduction_five_objects_q_label_correct": 1,
+  "date_understanding_pairs": 2,
+  "date_understanding_chosen_correct": 2,
+  "date_understanding_q": 1,
+  "date_understanding_q_label_correct": 1,
+  "reasoning_about_colored_objects_pairs": 97,
+  "reasoning_about_colored_objects_chosen_correct": 90,
+  "reasoning_about_colored_objects_q": 43,
+  "reasoning_about_colored_objects_q_label_correct": 41,
+  "penguins_in_a_table_pairs": 49,
+  "penguins_in_a_table_chosen_correct": 43,
+  "penguins_in_a_table_q": 31,
+  "penguins_in_a_table_q_label_correct": 28,
+  "navigate_pairs": 217,
+  "navigate_chosen_correct": 136,
+  "navigate_q": 92,
+  "navigate_q_label_correct": 61,
+  "pairs": 687
+ },
+ "train_tasks": "all",
+ "train_seed": 6402,
+ "steps": 86,
+ "total": 86,
+ "secs": 1273,
+ "first": [
+  0.6914,
+  0.1919,
+  0.475,
+  0.0352
+ ],
+ "last": [
+  0.3397,
+  0.2321,
+  0.8875,
+  12.3253
+ ]
+}

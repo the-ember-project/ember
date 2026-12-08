@@ -1,0 +1,86 @@
+{
+ "tracking_shuffled_objects_three_objects": {
+  "n": 125,
+  "pal_sample": 0.42763636363636365,
+  "label_cov": 0.576,
+  "label_prec": 0.8888888888888888,
+  "pal_greedy": 0.72
+ },
+ "tracking_shuffled_objects_five_objects": {
+  "n": 125,
+  "pal_sample": 0.26981818181818185,
+  "label_cov": 0.152,
+  "label_prec": 0.9473684210526315,
+  "pal_greedy": 0.424
+ },
+ "tracking_shuffled_objects_seven_objects": {
+  "n": 125,
+  "pal_sample": 0.25527272727272726,
+  "label_cov": 0.128,
+  "label_prec": 1.0,
+  "pal_greedy": 0.408
+ },
+ "logical_deduction_three_objects": {
+  "n": 125,
+  "pal_sample": 0.18618181818181817,
+  "label_cov": 0.056,
+  "label_prec": 0.42857142857142855,
+  "pal_greedy": 0.216
+ },
+ "logical_deduction_five_objects": {
+  "n": 125,
+  "pal_sample": 0.0989090909090909,
+  "label_cov": 0.016,
+  "label_prec": 1.0,
+  "pal_greedy": 0.2
+ },
+ "date_understanding": {
+  "n": 125,
+  "pal_sample": 0.11345454545454546,
+  "label_cov": 0.048,
+  "label_prec": 1.0,
+  "pal_greedy": 0.12
+ },
+ "temporal_sequences": {
+  "n": 125,
+  "pal_sample": 0.04509090909090909,
+  "label_cov": 0.0,
+  "label_prec": 0.0,
+  "pal_greedy": 0.04
+ },
+ "reasoning_about_colored_objects": {
+  "n": 125,
+  "pal_sample": 0.3287272727272727,
+  "label_cov": 0.408,
+  "label_prec": 0.9607843137254902,
+  "pal_greedy": 0.408
+ },
+ "penguins_in_a_table": {
+  "n": 73,
+  "pal_sample": 0.6936488169364882,
+  "label_cov": 0.8767123287671232,
+  "label_prec": 0.953125,
+  "pal_greedy": 0.863013698630137
+ },
+ "navigate": {
+  "n": 125,
+  "pal_sample": 0.5149090909090909,
+  "label_cov": 0.864,
+  "label_prec": 0.6851851851851852,
+  "pal_greedy": 0.752
+ },
+ "tracking": {
+  "n": 375,
+  "pal_sample": 0.31757575757575757,
+  "label_cov": 0.2853333333333333,
+  "label_prec": 0.9158878504672897,
+  "pal_greedy": 0.5173333333333333
+ },
+ "other": {
+  "n": 823,
+  "pal_sample": 0.2570418645752789,
+  "label_cov": 0.2891859052247874,
+  "label_prec": 0.819327731092437,
+  "pal_greedy": 0.3402187120291616
+ }
+}
