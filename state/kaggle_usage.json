@@ -522,6 +522,20 @@
       "from_queue": true,
       "id": "edde286d78ab486eb9043e8b800a2b30",
       "finished": "2026-12-09T05:21:42+00:00"
+    },
+    {
+      "line": "experiments/bbh-palcount/run.py 105",
+      "folder": "experiments/bbh-palcount",
+      "kernel": "focarius/ember-bbh-palcount",
+      "limit": 105,
+      "charged": 31,
+      "source": "commit bb9e7be, prediction dc0033aad102",
+      "submitted": "2026-12-09T21:33:02+00:00",
+      "pending": false,
+      "status": "complete",
+      "from_queue": true,
+      "id": "4f042e7f8c914dcaa9a9437f0c78bae0",
+      "finished": "2026-12-09T22:03:21+00:00"
     }
   ]
 }
