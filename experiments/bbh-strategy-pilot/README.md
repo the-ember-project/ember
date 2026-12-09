@@ -33,3 +33,14 @@ Run 1 (12-08, 8 GPU min): crashed at vLLM engine start, no data. vLLM 0.34.0's k
 absent on Kaggle that day (the same vLLM version worked for bbh-paltransfer 7 h earlier). Fix (#68): install nvidia-cutlass-dsl if
 `import cutlass` fails, smoke-test vLLM in a subprocess, fall back to HF transformers; gens saved after every prompt; summary uses
 only completed prompts. Design, prompts and decision rule unchanged. Re-queued as `pilot.py 100`.
+
+## Result (run 2, Kaggle 12-08, vLLM 0.35.0, all 4 prompts finished; exploratory)
+Decision rule: **FAIL**. No generic prompt beats P0's sample accuracy by ≥10 on *any* task, let alone 2 (best: DATA on
+logical_deduction_3, 21 vs 17 = +4). SEARCH was the worst prompt everywhere (sample acc 0–30, 46–99% unmatched; it tends to
+write enumeration code that crashes or prints nothing parseable), the opposite of my guess (+10 to +25 on logical_deduction).
+Cross-prompt vote coverage ≥0.2 with precision ≥0.8 only on penguins (0.90/0.95) and colored_objects (0.32/1.00), where P0
+is already the best prompt. Unmatched outputs are mostly genuinely broken programs (e.g. date arithmetic on strings, `01`
+literals), not a scorer artefact (read 5 date_understanding P0 samples).
+Conclusion: at 1.5B, asking for a generic strategy does not unlock a better program strategy on these 7 tasks; strategy
+distillation from prompt-elicited strategies is not built. Next: test the tracking mechanism on fresh task families whose
+natural program *is* a simple state simulation (bbh-palnew).

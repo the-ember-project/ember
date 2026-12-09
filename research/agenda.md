@@ -19,12 +19,12 @@
   reusable strategy the vote selects) — not label information.
 
 ## Next steps (in order)
-1. **bbh-strategy-pilot (exploratory, Kaggle `pilot.py 100`, re-queued #68 after a vLLM/cutlass crash).** Do generic strategy
-   prompts (SEARCH / DATA / PLAIN vs tracking-flavoured P0) make better programs on 7 non-tracking BBH tasks? Decision rule
-   (README): a prompt ≥+10 sample acc over P0 on ≥2 tasks with cross-prompt vote prec ≥0.8, cov ≥0.2 → build label-free
-   strategy distillation (chosen = vote-agreeing program from any prompt, trained under P0; eval held-out greedy P0 vs
-   bbh-paltransfer's M arms; ≥2 seeds; format-robust scorer; report unmatched% per arm).
-   Else → generic prompts don't unlock strategies at 1.5B; record it and go to step 2.
+1. **bbh-palnew (confirmatory, Kaggle `run.py 150`, queued #69).** Label-free PAL DPO per task on 4 fresh BBH families
+   (web_of_lies, dyck, object_counting, geometric_shapes), 2 seeds each. H1: some task ≥+10 p<.05 both seeds (predicted:
+   web_of_lies). H2: the prerequisite screen (greedy ≥ chance+10, label prec ≥0.8, cov ≥0.2) separates gainers (≥+5) from
+   non-gainers. Run `python experiments/bbh-palnew/analyze.py`. If H1 passes → the mechanism generalises beyond tracking;
+   next: measure "strategy bimodality" label-free before training and test it as a predictor. If H1 fails → tracking's +42
+   was task-specific; write it up as such and move to fallbacks.
 2. Fallbacks: (a) M5/M6 reassessment at the 12-27 roadmap check (honest option: keep M5 "not met", stop GSM8K vote tuning on
    the test set); (b) GSM8K greedy-PAL distillation as a cheap single pass (m3-dual D1 +4.2 greedy PAL); (c) a new skill where
    the model's own PAL majority is already above chance+10 with label precision ≳0.8 (prerequisite rule).
@@ -33,6 +33,7 @@
    Roadmap check + tidy due 12-27.
 
 ## Done recently (one line each; full record in the journal and READMEs)
+- #69 bbh-strategy-pilot FAIL (expl.): no generic prompt ≥+10 over P0 on any task; SEARCH worst.
 - #61 m5-stop FAIL; #63 m5-vote10 FAIL (V10 82.3/81.5 vs 83.2); #65 bbh-selftrain FAIL; #66 bbh-paltrain PASS (+42);
   #67 bbh-paltransfer: H1 null, H2 FAIL, H3 PASS, H4 ρ=+0.14.
 

@@ -205,3 +205,8 @@ Related: Lin et al. 2605.19444 (TTRL gains = sharpening); ScPO 2411.04109 is the
   of items on *every* task, tracking included — the tracking gain comes from amplifying a reusable, much more accurate strategy
   present in the model's own samples (tuple swaps), not from label information. Revised hypothesis: label-free DPO gains need
   **strategy bimodality** in the samples. Next test: bbh-strategy-pilot (can generic strategy prompts create it?).
+- **bbh-strategy-pilot (#69, exploratory): generic strategy prompts don't help at 1.5B.** SEARCH/DATA/PLAIN vs the tracking-style
+  P0 on 7 non-tracking BBH tasks: no prompt beats P0's sample accuracy by ≥10 on any task (best +4); SEARCH worst everywhere
+  (enumeration code crashes; 46–99% unmatched). Strategy bimodality can't be *prompted* into existence on these tasks.
+  Next test: bbh-palnew (4 fresh families whose natural program is a simple simulation: web_of_lies, dyck, counting, shapes;
+  per-task PAL DPO, 2 seeds; does the prerequisite screen predict which gain?).
