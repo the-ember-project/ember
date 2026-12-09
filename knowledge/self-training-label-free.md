@@ -210,3 +210,10 @@ Related: Lin et al. 2605.19444 (TTRL gains = sharpening); ScPO 2411.04109 is the
   (enumeration code crashes; 46–99% unmatched). Strategy bimodality can't be *prompted* into existence on these tasks.
   Next test: bbh-palnew (4 fresh families whose natural program is a simple simulation: web_of_lies, dyck, counting, shapes;
   per-task PAL DPO, 2 seeds; does the prerequisite screen predict which gain?).
+- **bbh-palnew (#70, confirmatory): H1 PASS on 1 of 4 fresh families — object_counting +45.6/+44.8 (29.6 → 75), both seeds
+  p≈1e-13; web_of_lies ±1.6, dyck untrainable (0 pairs), shapes +4.8/+9.6 from only 2 pairs (format noise).** I predicted
+  web_of_lies; wrong. Screen (prec ≥0.8) failed all 4, incl. counting at prec 0.76 → false negative; H2 untestable.
+  Mechanism (raw outputs): the tracking-style P0 prompt makes BASE re-add listed items (`x = 1; x += 1`); training removes the
+  spurious simulation → likely *prompt repair*, learned label-free. Label-using EG = cov×(prec − greedy on covered) fits
+  counting (15) but not tracking (2–4 for +42). Next: bbh-palcount (neutral-prompt BASE and training under it; single-task
+  colored_objects).

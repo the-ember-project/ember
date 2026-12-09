@@ -19,12 +19,12 @@
   reusable strategy the vote selects) — not label information.
 
 ## Next steps (in order)
-1. **bbh-palnew (confirmatory, Kaggle `run.py 150`, queued #69).** Label-free PAL DPO per task on 4 fresh BBH families
-   (web_of_lies, dyck, object_counting, geometric_shapes), 2 seeds each. H1: some task ≥+10 p<.05 both seeds (predicted:
-   web_of_lies). H2: the prerequisite screen (greedy ≥ chance+10, label prec ≥0.8, cov ≥0.2) separates gainers (≥+5) from
-   non-gainers. Run `python experiments/bbh-palnew/analyze.py`. If H1 passes → the mechanism generalises beyond tracking;
-   next: measure "strategy bimodality" label-free before training and test it as a predictor. If H1 fails → tracking's +42
-   was task-specific; write it up as such and move to fallbacks.
+1. **bbh-palcount (confirmatory, Kaggle `run.py 105`, queued #70).** bbh-palnew (#70) gave +45 on object_counting (2 seeds)
+   but the raw outputs say it is likely prompt repair (P0 makes BASE re-add items). Arms: BASE under P0 and a neutral prompt N;
+   N1/N2 = gen+train+eval under N; C1/C2 = single-task colored_objects under P0. H2: BASE_N ≥ BASE_P0+22.6 (pred. PASS);
+   H1: N arms ≥ BASE_N+8 p<.05 both (pred. FAIL); H3: C arms ≥+8 (pred. FAIL). Run `python experiments/bbh-palcount/analyze.py`.
+   If H1 passes → self-training adds beyond prompt choice on a 2nd task; if H2 passes and H1 fails → write up "label-free PAL
+   DPO = strategy/prompt repair; gains bounded by the best prompt", and move to fallbacks.
 2. Fallbacks: (a) M5/M6 reassessment at the 12-27 roadmap check (honest option: keep M5 "not met", stop GSM8K vote tuning on
    the test set); (b) GSM8K greedy-PAL distillation as a cheap single pass (m3-dual D1 +4.2 greedy PAL); (c) a new skill where
    the model's own PAL majority is already above chance+10 with label precision ≳0.8 (prerequisite rule).
@@ -33,6 +33,7 @@
    Roadmap check + tidy due 12-27.
 
 ## Done recently (one line each; full record in the journal and READMEs)
+- #70 bbh-palnew H1 PASS (object_counting +45/+45, likely prompt repair; others null), H2 untestable.
 - #69 bbh-strategy-pilot FAIL (expl.): no generic prompt ≥+10 over P0 on any task; SEARCH worst.
 - #61 m5-stop FAIL; #63 m5-vote10 FAIL (V10 82.3/81.5 vs 83.2); #65 bbh-selftrain FAIL; #66 bbh-paltrain PASS (+42);
   #67 bbh-paltransfer: H1 null, H2 FAIL, H3 PASS, H4 ρ=+0.14.

@@ -42,3 +42,34 @@ CPU smoke (#69; 0.5B, HF, 2 items/task, K=5): gen, per-task training filter (W1 
 own-task items per arm, and analyze.py all ran; parser unit-tested on dyck list reprs / numbers / Yes-No. Added the
 nvidia-cutlass-dsl install before the vLLM smoke test (strategy-pilot run 1 crash). Queued on Kaggle as `run.py 150`
 (expected ~100 min: gen ~20, 8 trainings in 2 lanes ~45, eval ~20, smoke ~15).
+
+Run 1 (Kaggle 2026-12-09, 72 GPU min, vLLM): complete. `python analyze.py` → `analyze_out.txt`.
+
+## Results (#70) — confirmatory
+Held-out greedy PAL, n=125 per task, gain vs BASE (fixed/broken, sign-test p):
+
+| task | screen (greedy / prec / cov) | BASE | seed 1 | seed 2 | pairs |
+|---|---|---|---|---|---|
+| web_of_lies | FAIL (.54 / .64 / .49) | 49.6 | +1.6 (26/24, p=.89) | −1.6 (22/24, p=.88) | 171 |
+| dyck_languages | FAIL (.00 / – / .00) | 1.6 | +0.0 (no pairs, untrained) | +0.0 | 0 |
+| object_counting | FAIL (.34 / **.76** / .57) | 29.6 | **+45.6** (62/5, p=1e-13) | **+44.8** (61/5, p=3e-13) | 251 |
+| geometric_shapes | FAIL (.10 / .00 / .01) | 6.4 | +4.8 (12/6, p=.24) | +9.6 (18/6, p=.023) | 2 (2 steps) |
+
+- **H1 PASS** (object_counting, both seeds ≥+10, p<.05) — but on the wrong task: I predicted web_of_lies (+12) and
+  object_counting +3. Validity PASS for every arm (cap hits ≤ BASE+5; counting unmatched 5.6% → 0.8%).
+- **H2 UNTESTABLE** as pre-registered: all 4 tasks failed the screen. Note counting failed only on label precision (0.76 < 0.8)
+  and gained +45, so the screen as written has a false negative (exploratory).
+- BASE was far outside my predicted ranges on 3 tasks (web_of_lies 50 vs 60, dyck 1.6 vs 15, counting 29.6 vs 65).
+
+## Exploratory notes
+- **Why counting gained (raw outputs read, 2 fixed items):** the tracking-style P0 prompt ("simulates the situation step by
+  step with explicit variables for the state") makes BASE re-add each listed item (`drum = 1` … `drum += 1`) or AND booleans
+  (`toaster and bed and ...` → prints True). Trained models write `total = a + b + ...`. So the gain is at least partly the model
+  learning, label-free, to ignore a mismatched prompt — "prompt repair". Tested in bbh-palcount (neutral-prompt control).
+- geometric_shapes trained on only 2 pairs (2 steps) yet moved +4.8/+9.6, mostly by fewer unmatched outputs (24% → 14%/8%);
+  a 2-step LoRA shifting accuracy this much says n=125 single-seed gains of <10 should be read as noise/format.
+- web_of_lies: train-half (the trained items) fell −10/−8 (n.s.) while held-out was flat; label precision 0.64 ≈ greedy on
+  covered items 0.61, so labels carried no information.
+- `predictors_expl.py` → `predictors_expl.txt`: label-using "expected gain" EG = cov × (prec − greedy acc on covered items) is
+  15.2 for counting (gain +45), 1.6 web_of_lies (0), 0 dyck/shapes, but only 2.4–4.0 for tracking (gain +42) and −6.4 for
+  navigate (fell in multi-task). Label information alone does not explain tracking; it fits counting.

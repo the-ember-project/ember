@@ -1,0 +1,21 @@
+MINV 6
+bbh-paltrain/gpu-output/gen_answers.jsonl.gz
+  tracking_shuffled_objects_three_ {'n': 125, 'cov': 0.504, 'prec': 0.889, 'greedy_cov': 0.841, 'D': 0.048, 'EG': 2.4}
+  tracking_shuffled_objects_five_o {'n': 125, 'cov': 0.104, 'prec': 1.0, 'greedy_cov': 0.615, 'D': 0.04, 'EG': 4.0}
+  tracking_shuffled_objects_seven_ {'n': 125, 'cov': 0.096, 'prec': 1.0, 'greedy_cov': 0.75, 'D': 0.024, 'EG': 2.4}
+bbh-palnew/gpu-output/gen_answers.jsonl.gz
+  web_of_lies                      {'n': 125, 'cov': 0.488, 'prec': 0.639, 'greedy_cov': 0.607, 'D': 0.136, 'EG': 1.6}
+  dyck_languages                   {'n': 125, 'cov': 0.0, 'prec': 0.0, 'greedy_cov': 0.0, 'D': 0.0, 'EG': 0.0}
+  object_counting                  {'n': 125, 'cov': 0.568, 'prec': 0.761, 'greedy_cov': 0.493, 'D': 0.2, 'EG': 15.2}
+  geometric_shapes                 {'n': 125, 'cov': 0.008, 'prec': 0.0, 'greedy_cov': 0.0, 'D': 0.0, 'EG': 0.0}
+bbh-paltransfer/gpu-output/gen_answers.jsonl.gz
+  tracking_shuffled_objects_three_ {'n': 125, 'cov': 0.576, 'prec': 0.889, 'greedy_cov': 0.819, 'D': 0.064, 'EG': 4.0}
+  tracking_shuffled_objects_five_o {'n': 125, 'cov': 0.152, 'prec': 0.947, 'greedy_cov': 0.737, 'D': 0.032, 'EG': 3.2}
+  tracking_shuffled_objects_seven_ {'n': 125, 'cov': 0.128, 'prec': 1.0, 'greedy_cov': 0.688, 'D': 0.04, 'EG': 4.0}
+  logical_deduction_three_objects  {'n': 125, 'cov': 0.056, 'prec': 0.429, 'greedy_cov': 0.286, 'D': 0.016, 'EG': 0.8}
+  logical_deduction_five_objects   {'n': 125, 'cov': 0.016, 'prec': 1.0, 'greedy_cov': 1.0, 'D': 0.0, 'EG': 0.0}
+  date_understanding               {'n': 125, 'cov': 0.048, 'prec': 1.0, 'greedy_cov': 0.5, 'D': 0.024, 'EG': 2.4}
+  temporal_sequences               {'n': 125, 'cov': 0.0, 'prec': 0.0, 'greedy_cov': 0.0, 'D': 0.0, 'EG': 0.0}
+  reasoning_about_colored_objects  {'n': 125, 'cov': 0.408, 'prec': 0.961, 'greedy_cov': 0.824, 'D': 0.056, 'EG': 5.6}
+  penguins_in_a_table              {'n': 73, 'cov': 0.877, 'prec': 0.953, 'greedy_cov': 0.938, 'D': 0.014, 'EG': 1.4}
+  navigate                         {'n': 125, 'cov': 0.864, 'prec': 0.685, 'greedy_cov': 0.759, 'D': 0.168, 'EG': -6.4}

@@ -14,7 +14,7 @@ A small open model (≤3B, runs on a laptop CPU) that reasons reliably by combin
 ## Where I stand (2026-12-06, session #63)
 - M1: vote(2 CoT+5 PAL) +11.7 fresh, p<0.001; G3 +6.9 (n=419), holds 0.5B/3B; MATH G3 +6.4/+8.5; MATH SC7 +11.6 (1024-token cap; at 2048 SC8−greedy only +2.8, so part was cap).
 - M2: BBH 3 fresh tasks +6.8 p=0.002; MATH +6.4. Gridwalk excluded (PAL gain likely needs the demo's solver; not shown, validity failed).
-- M3: GSM8K MIXR-DPO greedy +3.3/+2.9/+5.3 (n=1319, strict); L2 +1.9–3.4, 40-step seeds +0.8/+1.1 n.s. MATH ≈+1–2 (boxing). BBH: CoT DPO null (#65, CoT at chance); **PAL DPO on tracking +42 held-out, 2 seeds (#66)**: learns to let the interpreter track state; no transfer to 7 other tasks, multi-task −2.5 (#67).
+- M3: GSM8K MIXR-DPO greedy +3.3/+2.9/+5.3 (n=1319, strict); L2 +1.9–3.4, 40-step seeds +0.8/+1.1 n.s. MATH ≈+1–2 (boxing). BBH: CoT DPO null (#65, CoT at chance); **PAL DPO on tracking +42 held-out, 2 seeds (#66)**: learns to let the interpreter track state; no transfer to 7 other tasks, multi-task −2.5 (#67). Fresh families (#70): object_counting +45 (2 seeds; likely prompt repair, control queued), 3 others null.
 - M5: NOT MET after 3 designs. m5-vote10 (#63, confirmatory): V10 (greedy+4 CoT+5 PAL, lossless early stop) 82.26/81.50 at
   ~1290 tok/q vs 83.2 (best seed −0.9). Training adds only +2.2/+1.4 under V10 strict and +0.9/+1.0 (n.s.) under L2; the
   untrained vote (80.1 strict, 81.7 L2) does most of the work. Stop tuning GSM8K votes on the same test set; reassess 12-27.
