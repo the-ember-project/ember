@@ -1,0 +1,26 @@
+{
+ "stats": {
+  "geometric_shapes_pairs": 2,
+  "geometric_shapes_chosen_correct": 0,
+  "geometric_shapes_q": 1,
+  "geometric_shapes_q_label_correct": 0,
+  "pairs": 2
+ },
+ "train_tasks": "G",
+ "train_seed": 6518,
+ "steps": 2,
+ "total": 1,
+ "secs": 9,
+ "first": [
+  0.4542,
+  0.208,
+  0.5,
+  7.1308
+ ],
+ "last": [
+  0.4542,
+  0.208,
+  0.5,
+  7.1308
+ ]
+}

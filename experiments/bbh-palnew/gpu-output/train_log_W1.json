@@ -1,0 +1,26 @@
+{
+ "stats": {
+  "web_of_lies_pairs": 171,
+  "web_of_lies_chosen_correct": 108,
+  "web_of_lies_q": 61,
+  "web_of_lies_q_label_correct": 39,
+  "pairs": 171
+ },
+ "train_tasks": "W",
+ "train_seed": 6511,
+ "steps": 22,
+ "total": 22,
+ "secs": 302,
+ "first": [
+  0.6944,
+  0.241,
+  0.4,
+  -0.0079
+ ],
+ "last": [
+  0.4741,
+  0.2283,
+  0.9125,
+  5.656
+ ]
+}

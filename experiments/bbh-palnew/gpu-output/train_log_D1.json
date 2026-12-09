@@ -1,0 +1,22 @@
+{
+ "stats": {
+  "pairs": 0
+ },
+ "train_tasks": "D",
+ "train_seed": 6513,
+ "steps": 0,
+ "total": 0,
+ "secs": 4,
+ "first": [
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "last": [
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ]
+}

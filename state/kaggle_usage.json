@@ -508,6 +508,20 @@
       "from_queue": true,
       "id": "d41552a8acb24f7498fcdd68ad4bd61b",
       "finished": "2026-12-08T22:51:06+00:00"
+    },
+    {
+      "line": "experiments/bbh-palnew/run.py 150",
+      "folder": "experiments/bbh-palnew",
+      "kernel": "focarius/ember-bbh-palnew",
+      "limit": 150,
+      "charged": 72,
+      "source": "commit bfdff0a, prediction b85c55560d57",
+      "submitted": "2026-12-09T04:10:06+00:00",
+      "pending": false,
+      "status": "complete",
+      "from_queue": true,
+      "id": "edde286d78ab486eb9043e8b800a2b30",
+      "finished": "2026-12-09T05:21:42+00:00"
     }
   ]
 }
