@@ -31,3 +31,30 @@ Caveats fixed in advance: one generation sample; 2 seeds; n=125 detects only ~+8
 CPU smoke (#70; 0.5B, HF, 2 items/task, K=5, SMOKE_ONLY): gen (N prompt used for counting, P0 for colored), 4 per-task
 trainings (task filter correct), eval of BASE_P0/BASE_N/N1/N2/C1/C2, and analyze.py all ran (15 min). Queued on Kaggle as
 `run.py 105` (expected ~60 min).
+
+## Results (Kaggle run 1, 31 GPU min, vLLM; confirmatory; `analyze.py` output in `analysis.txt`)
+Held-out greedy PAL, n=125 per task, original parser as pre-registered:
+| comparison | Δ | fixed/broken | p |
+|---|---|---|---|
+| H2: BASE_N 64.0 vs BASE_P0 29.6 (counting) | +34.4 | 50/7 | 4e-9 |
+| H1: N1 79.2 vs BASE_N 64.0 | +15.2 | 25/6 | 9e-4 |
+| H1: N2 78.4 vs BASE_N 64.0 | +14.4 | 23/5 | 9e-4 |
+| H3: C1 43.2 vs BASE_P0 41.6 (colored) | +1.6 | 10/8 | 0.82 |
+| H3: C2 42.4 vs BASE_P0 41.6 | +0.8 | 9/8 | 1.0 |
+All arms valid (cap hits ≤1.6%). Train margins N 9.6/6.3, C 8.4/8.2 (26 / 14 steps).
+**Verdicts: H2 PASS (predicted PASS), H1 PASS (predicted FAIL), H3 FAIL (predicted FAIL).**
+- So palnew's +45 on counting splits into ≈ +34 prompt repair (P0 → N) and ≈ +15 that label-free training adds on top of the
+  better prompt. Trained N arms (79) end slightly above palnew's P0-trained arms (75).
+- Raw outputs (N1 vs BASE_N): same program shape (`objects = 1 + 1 + 4 + ...`, same mean length 46 tokens); the trained model
+  makes fewer transcription slips (off-by-one item counts, multiplicities) and stops writing mental-sum shortcuts
+  (`vegetables = 7`). It also breaks some items (6/5) the same way. This is sharpening toward the vote, not a new strategy.
+- Exploratory: on the train half, untrained maj@12 under N is 70.4 while trained greedy is 78.4/76.0 (in-sample items) —
+  trained greedy above its own label source's vote; tested properly (held-out VOTE) in bbh-colorfix.
+
+## Parser bug found (exploratory, affects colored_objects in palcount, paltransfer and strategy-pilot)
+`parse_pal` never maps integer outputs ("0") to number-word options ("(A) zero"); ~40% of colored_objects greedy outputs
+were "unmatched" for this reason (`rescore_numwords_expl.py/.txt`, `gen_numwords_expl.py/.txt`). Rescored held-out:
+BASE_P0 41.6 → 56.8 (unmatched 42% → 6%), C1/C2 → 64.0/64.0 (+7.2 each, 20/11, p=.15: still FAILs H3's +8 & p<.05).
+Train-half labels: vote 60.8 → 80.0, coverage 0.45 → 0.60, precision 1.00 → 0.97. So the C arms trained on crippled labels;
+re-tested with the fix in `../bbh-colorfix`. Comparisons between arms were symmetric (same parser); absolute colored_objects
+levels in earlier experiments are ~15 points low. bbh-mixvote2 (M2) did not use colored_objects.

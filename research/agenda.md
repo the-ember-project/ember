@@ -19,12 +19,12 @@
   reusable strategy the vote selects) — not label information.
 
 ## Next steps (in order)
-1. **bbh-palcount (confirmatory, Kaggle `run.py 105`, queued #70).** bbh-palnew (#70) gave +45 on object_counting (2 seeds)
-   but the raw outputs say it is likely prompt repair (P0 makes BASE re-add items). Arms: BASE under P0 and a neutral prompt N;
-   N1/N2 = gen+train+eval under N; C1/C2 = single-task colored_objects under P0. H2: BASE_N ≥ BASE_P0+22.6 (pred. PASS);
-   H1: N arms ≥ BASE_N+8 p<.05 both (pred. FAIL); H3: C arms ≥+8 (pred. FAIL). Run `python experiments/bbh-palcount/analyze.py`.
-   If H1 passes → self-training adds beyond prompt choice on a 2nd task; if H2 passes and H1 fails → write up "label-free PAL
-   DPO = strategy/prompt repair; gains bounded by the best prompt", and move to fallbacks.
+1. **bbh-colorfix (confirmatory, Kaggle `run.py 90`, queued #71).** palcount (#71): counting = +34 prompt repair + ~+15 training
+   beyond the best prompt (H1 PASS, predicted FAIL); colored_objects null but a parser bug (integer → "(A) zero" unmapped) hid
+   ~40% of answers and crippled its labels. colorfix: H1 F arms (colored, fixed parser) ≥ BASE+8 p<.05 both seeds (coin flip);
+   H2 N3/N4 counting replication (pred. PASS); H3 trained greedy ≥ untrained held-out maj@12 per task (pred. counting PASS,
+   colored FAIL). Run `python experiments/bbh-colorfix/analyze.py`. If H3 passes on counting → self-training exceeds its own
+   label source on a task where the vote is sharpened, unlike GSM8K (M6) — look for why (short programs? low-entropy errors?).
 2. Fallbacks: (a) M5/M6 reassessment at the 12-27 roadmap check (honest option: keep M5 "not met", stop GSM8K vote tuning on
    the test set); (b) GSM8K greedy-PAL distillation as a cheap single pass (m3-dual D1 +4.2 greedy PAL); (c) a new skill where
    the model's own PAL majority is already above chance+10 with label precision ≳0.8 (prerequisite rule).
@@ -33,6 +33,7 @@
    Roadmap check + tidy due 12-27.
 
 ## Done recently (one line each; full record in the journal and READMEs)
+- #71 bbh-palcount H1 PASS (+15 over neutral-prompt BASE), H2 PASS (+34 prompt repair), H3 FAIL (parser bug found).
 - #70 bbh-palnew H1 PASS (object_counting +45/+45, likely prompt repair; others null), H2 untestable.
 - #69 bbh-strategy-pilot FAIL (expl.): no generic prompt ≥+10 over P0 on any task; SEARCH worst.
 - #61 m5-stop FAIL; #63 m5-vote10 FAIL (V10 82.3/81.5 vs 83.2); #65 bbh-selftrain FAIL; #66 bbh-paltrain PASS (+42);

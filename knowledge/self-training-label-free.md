@@ -215,5 +215,12 @@ Related: Lin et al. 2605.19444 (TTRL gains = sharpening); ScPO 2411.04109 is the
   web_of_lies; wrong. Screen (prec ≥0.8) failed all 4, incl. counting at prec 0.76 → false negative; H2 untestable.
   Mechanism (raw outputs): the tracking-style P0 prompt makes BASE re-add listed items (`x = 1; x += 1`); training removes the
   spurious simulation → likely *prompt repair*, learned label-free. Label-using EG = cov×(prec − greedy on covered) fits
-  counting (15) but not tracking (2–4 for +42). Next: bbh-palcount (neutral-prompt BASE and training under it; single-task
-  colored_objects).
+  counting (15) but not tracking (2–4 for +42). 
+- **bbh-palcount (#71, confirmatory): counting's +45 = +34 prompt repair (BASE_N 64.0 vs BASE_P0 29.6) + ~+15 label-free
+  training on top (N1/N2 79.2/78.4 vs BASE_N, p<.001 both; I predicted FAIL).** Trained outputs keep the same program shape
+  (`1 + 1 + 4 + ...`) with fewer transcription slips = sharpening toward the vote. Exploratory: trained greedy (in-sample train
+  half) 78/76 > untrained maj@12 70.4. colored_objects single-task: +1.6/+0.8 (FAIL), BUT a parser bug (integer outputs never
+  mapped to "(A) zero"-style options) left ~40% of colored outputs unmatched and crippled its labels; rescored BASE 41.6 → 56.8,
+  C arms +7.2 (p=.15), train vote 60.8 → 80.0 (cov .60, prec .97). Lesson: a high "unmatched" rate is a scorer red flag — read
+  unmatched outputs before training on a task. Next: bbh-colorfix (colored with fixed parser; counting replication; held-out
+  VOTE to test trained greedy vs own vote).

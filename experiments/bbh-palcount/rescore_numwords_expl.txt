@@ -1,0 +1,8 @@
+held BASE_P0: old 41.6 -> numword 56.8 unmatched 6.4%
+held BASE_N: old 26.4 -> numword 36.8 unmatched 13.6% | vs BASE_P0 14/39 p=0.000802
+held C1: old 43.2 -> numword 64.0 unmatched 6.4% | vs BASE_P0 20/11 p=0.15
+held C2: old 42.4 -> numword 64.0 unmatched 4.8% | vs BASE_P0 20/11 p=0.15
+train BASE_P0: old 40.0 -> numword 64.0 unmatched 6.4%
+train BASE_N: old 29.6 -> numword 40.0 unmatched 13.6% | vs BASE_P0 13/43 p=7.33e-05
+train C1: old 48.0 -> numword 71.2 unmatched 4.0% | vs BASE_P0 20/11 p=0.15
+train C2: old 45.6 -> numword 70.4 unmatched 6.4% | vs BASE_P0 23/15 p=0.256

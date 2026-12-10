@@ -1,0 +1,31 @@
+gen stats (train half, label-free labels): {"object_counting": {"n": 125, "pal_sample": 0.5461818181818182, "label_cov": 0.808, "label_prec": 0.8118811881188119, "pal_greedy": 0.616}, "reasoning_about_colored_objects": {"n": 125, "pal_sample": 0.3563636363636364, "label_cov": 0.448, "label_prec": 1.0, "pal_greedy": 0.416}}
+
+##### split=held
+object_counting n=125  (palnew reference, held: BASE(P0) 29.6, O1 75.2, O2 74.4)
+  BASE_N 64.0 vs BASE_P0 29.6: +34.4 (50/7, p=4.24e-09) | BASE_N unmatched 3.2% cap 0.0% (valid) | BASE_P0 unmatched 5.6% cap 1.6%
+  N1 79.2 vs BASE_N 64.0: +15.2 (25/6, p=0.000878) | N1 unmatched 1.6% cap 0.0% (valid) | BASE_N unmatched 3.2% cap 0.0%
+  N1 79.2 vs BASE_P0 29.6: +49.6 (65/3, p=3.56e-16) | N1 unmatched 1.6% cap 0.0% (valid) | BASE_P0 unmatched 5.6% cap 1.6%
+  N2 78.4 vs BASE_N 64.0: +14.4 (23/5, p=0.000912) | N2 unmatched 0.0% cap 0.0% (valid) | BASE_N unmatched 3.2% cap 0.0%
+  N2 78.4 vs BASE_P0 29.6: +48.8 (64/3, p=6.8e-16) | N2 unmatched 0.0% cap 0.0% (valid) | BASE_P0 unmatched 5.6% cap 1.6%
+colored_objects n=125
+  C1 43.2 vs BASE_P0 41.6: +1.6 (10/8, p=0.815) | C1 unmatched 44.8% cap 0.8% (valid) | BASE_P0 unmatched 42.4% cap 0.0%
+  C2 42.4 vs BASE_P0 41.6: +0.8 (9/8, p=1) | C2 unmatched 44.0% cap 0.0% (valid) | BASE_P0 unmatched 42.4% cap 0.0%
+  BASE_N 26.4 vs BASE_P0 41.6: -15.2 (9/28, p=0.00256) | BASE_N unmatched 41.6% cap 0.8% (valid) | BASE_P0 unmatched 42.4% cap 0.0%
+
+##### split=train
+object_counting n=125  (palnew reference, held: BASE(P0) 29.6, O1 75.2, O2 74.4)
+  BASE_N 62.4 vs BASE_P0 32.8: +29.6 (46/9, p=4.34e-07) | BASE_N unmatched 4.0% cap 0.0% (valid) | BASE_P0 unmatched 5.6% cap 0.8%
+  N1 78.4 vs BASE_N 62.4: +16.0 (22/2, p=3.59e-05) | N1 unmatched 0.0% cap 0.0% (valid) | BASE_N unmatched 4.0% cap 0.0%
+  N1 78.4 vs BASE_P0 32.8: +45.6 (59/2, p=1.64e-15) | N1 unmatched 0.0% cap 0.0% (valid) | BASE_P0 unmatched 5.6% cap 0.8%
+  N2 76.0 vs BASE_N 62.4: +13.6 (21/4, p=0.000911) | N2 unmatched 0.0% cap 0.0% (valid) | BASE_N unmatched 4.0% cap 0.0%
+  N2 76.0 vs BASE_P0 32.8: +43.2 (57/3, p=6.25e-14) | N2 unmatched 0.0% cap 0.0% (valid) | BASE_P0 unmatched 5.6% cap 0.8%
+colored_objects n=125
+  C1 48.0 vs BASE_P0 40.0: +8.0 (15/5, p=0.0414) | C1 unmatched 44.0% cap 0.0% (valid) | BASE_P0 unmatched 43.2% cap 0.0%
+  C2 45.6 vs BASE_P0 40.0: +5.6 (16/9, p=0.23) | C2 unmatched 46.4% cap 0.0% (valid) | BASE_P0 unmatched 43.2% cap 0.0%
+  BASE_N 29.6 vs BASE_P0 40.0: -10.4 (11/24, p=0.041) | BASE_N unmatched 41.6% cap 1.6% (valid) | BASE_P0 unmatched 43.2% cap 0.0%
+N1 pairs 201 steps 26 final margin 9.6273
+N2 pairs 201 steps 26 final margin 6.3153
+C1 pairs 99 steps 14 final margin 8.3795
+C2 pairs 99 steps 14 final margin 8.1761
+
+VERDICTS (held-out): {'H1': 'PASS', 'H2': 'PASS', 'H3': 'FAIL'}
