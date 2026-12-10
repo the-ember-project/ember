@@ -1,0 +1,31 @@
+gen stats (train half): { "object_counting": {  "n": 125,  "pal_sample": 0.5672727272727273,  "label_cov": 0.792,  "label_prec": 0.8181818181818182,  "pal_greedy": 0.616 }, "reasoning_about_colored_objects": {  "n": 125,  "pal_sample": 0.49236363636363634,  "label_cov": 0.584,  "label_prec": 0.9452054794520548,  "pal_greedy": 0.656 }}
+
+##### split=held
+reasoning_about_colored_objects n=125
+  F1 60.8 vs BASE_P0 55.2: +5.6 (22/15, p=0.324) | F1 unmatched 8.8% cap 0.0% (valid) | BASE_P0 unmatched 7.2% cap 0.0%
+  F1 60.8 vs VOTE 70.4: -9.6 (7/19, p=0.029) | F1 unmatched 8.8% cap 0.0% (valid) | VOTE unmatched 0.0% cap 2.4%
+  F2 61.6 vs BASE_P0 55.2: +6.4 (19/11, p=0.2) | F2 unmatched 6.4% cap 0.0% (valid) | BASE_P0 unmatched 7.2% cap 0.0%
+  F2 61.6 vs VOTE 70.4: -8.8 (6/17, p=0.0347) | F2 unmatched 6.4% cap 0.0% (valid) | VOTE unmatched 0.0% cap 2.4%
+  VOTE 70.4 vs BASE_P0 55.2: +15.2 (27/8, p=0.00188) | VOTE unmatched 0.0% cap 2.4% (valid) | BASE_P0 unmatched 7.2% cap 0.0%
+object_counting n=125
+  N3 76.8 vs BASE_N 64.0: +12.8 (22/6, p=0.00372) | N3 unmatched 1.6% cap 0.0% (valid) | BASE_N unmatched 3.2% cap 0.0%
+  N3 76.8 vs VOTE 72.8: +4.0 (13/8, p=0.383) | N3 unmatched 1.6% cap 0.0% (valid) | VOTE unmatched 0.0% cap 0.8%
+  N4 72.8 vs BASE_N 64.0: +8.8 (21/10, p=0.0708) | N4 unmatched 7.2% cap 0.0% (valid) | BASE_N unmatched 3.2% cap 0.0%
+  N4 72.8 vs VOTE 72.8: +0.0 (11/11, p=1) | N4 unmatched 7.2% cap 0.0% (valid) | VOTE unmatched 0.0% cap 0.8%
+  VOTE 72.8 vs BASE_N 64.0: +8.8 (15/4, p=0.0192) | VOTE unmatched 0.0% cap 0.8% (valid) | BASE_N unmatched 3.2% cap 0.0%
+  (BASE_N vs BASE_P0 on counting, reference)
+  BASE_N 64.0 vs BASE_P0 28.8: +35.2 (51/7, p=2.4e-09) | BASE_N unmatched 3.2% cap 0.0% (valid) | BASE_P0 unmatched 5.6% cap 1.6%
+
+##### split=train
+reasoning_about_colored_objects n=125
+  F1 78.4 vs BASE_P0 63.2: +15.2 (25/6, p=0.000878) | F1 unmatched 2.4% cap 0.0% (valid) | BASE_P0 unmatched 8.0% cap 0.8%
+  F2 72.8 vs BASE_P0 63.2: +9.6 (24/12, p=0.0652) | F2 unmatched 4.0% cap 0.0% (valid) | BASE_P0 unmatched 8.0% cap 0.8%
+object_counting n=125
+  N3 75.2 vs BASE_N 61.6: +13.6 (20/3, p=0.000488) | N3 unmatched 0.0% cap 0.0% (valid) | BASE_N unmatched 4.0% cap 0.0%
+  N4 75.2 vs BASE_N 61.6: +13.6 (21/4, p=0.000911) | N4 unmatched 2.4% cap 0.0% (valid) | BASE_N unmatched 4.0% cap 0.0%
+F1 pairs 135 steps 18 final margin 7.3425
+F2 pairs 135 steps 18 final margin 6.4324
+N3 pairs 162 steps 22 final margin 7.0165
+N4 pairs 162 steps 22 final margin 5.8376
+
+VERDICTS (held-out): {'H1': 'FAIL', 'H3_reasonin': 'FAIL', 'H2': 'FAIL', 'H3_object_c': 'PASS'}

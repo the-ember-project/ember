@@ -1,0 +1,152 @@
+[
+ {
+  "task": "tracking_shuffled_objects_thre P0",
+  "greedy_train": 72.0,
+  "vote_train": 68.8,
+  "gap": -3.200000000000003,
+  "base_held": 65.6,
+  "pred": 62.39999999999999,
+  "trained_held": 81.6,
+  "seeds": [
+   85.6,
+   77.6
+  ],
+  "gain": 16.0,
+  "resid": 19.200000000000003
+ },
+ {
+  "task": "tracking_shuffled_objects_five P0",
+  "greedy_train": 41.6,
+  "vote_train": 65.6,
+  "gap": 23.999999999999993,
+  "base_held": 44.8,
+  "pred": 68.79999999999998,
+  "trained_held": 88.0,
+  "seeds": [
+   84.0,
+   92.0
+  ],
+  "gain": 43.2,
+  "resid": 19.200000000000017
+ },
+ {
+  "task": "tracking_shuffled_objects_seve P0",
+  "greedy_train": 40.8,
+  "vote_train": 65.6,
+  "gap": 24.799999999999997,
+  "base_held": 24.8,
+  "pred": 49.599999999999994,
+  "trained_held": 92.8,
+  "seeds": [
+   92.0,
+   93.6
+  ],
+  "gain": 68.0,
+  "resid": 43.2
+ },
+ {
+  "task": "web_of_lies P0",
+  "greedy_train": 53.6,
+  "vote_train": 52.8,
+  "gap": -0.8000000000000043,
+  "base_held": 49.6,
+  "pred": 48.8,
+  "trained_held": 49.6,
+  "seeds": [
+   51.2,
+   48.0
+  ],
+  "gain": 0.0,
+  "resid": 0.8000000000000043
+ },
+ {
+  "task": "object_counting P0",
+  "greedy_train": 34.4,
+  "vote_train": 72.0,
+  "gap": 37.6,
+  "base_held": 29.6,
+  "pred": 67.2,
+  "trained_held": 74.80000000000001,
+  "seeds": [
+   75.2,
+   74.4
+  ],
+  "gain": 45.20000000000001,
+  "resid": 7.6000000000000085
+ },
+ {
+  "task": "geometric_shapes P0",
+  "greedy_train": 10.4,
+  "vote_train": 15.2,
+  "gap": 4.799999999999999,
+  "base_held": 6.4,
+  "pred": 11.2,
+  "trained_held": 13.6,
+  "seeds": [
+   11.2,
+   16.0
+  ],
+  "gain": 7.199999999999999,
+  "resid": 2.4000000000000004
+ },
+ {
+  "task": "dyck_languages P0",
+  "greedy_train": 0.0,
+  "vote_train": 1.6,
+  "gap": 1.6,
+  "base_held": 1.6,
+  "pred": 3.2,
+  "trained_held": 1.6,
+  "seeds": [
+   1.6,
+   1.6
+  ],
+  "gain": 0.0,
+  "resid": -1.6
+ },
+ {
+  "task": "object_counting N (palcount)",
+  "greedy_train": 61.6,
+  "vote_train": 70.4,
+  "gap": 8.800000000000004,
+  "base_held": 64.0,
+  "pred": 72.80000000000001,
+  "trained_held": 78.80000000000001,
+  "seeds": [
+   79.2,
+   78.4
+  ],
+  "gain": 14.800000000000011,
+  "resid": 6.0
+ },
+ {
+  "task": "object_counting N (colorfix)",
+  "greedy_train": 61.6,
+  "vote_train": 73.6,
+  "gap": 11.999999999999993,
+  "base_held": 64.0,
+  "pred": 76.0,
+  "trained_held": 74.8,
+  "seeds": [
+   76.8,
+   72.8
+  ],
+  "gain": 10.799999999999997,
+  "resid": -1.2000000000000028
+ },
+ {
+  "task": "colored_objects P0 (colorfix)",
+  "greedy_train": 65.6,
+  "vote_train": 74.4,
+  "gap": 8.800000000000011,
+  "base_held": 55.2,
+  "pred": 64.00000000000001,
+  "trained_held": 61.2,
+  "seeds": [
+   60.8,
+   61.6
+  ],
+  "gain": 6.0,
+  "resid": -2.8000000000000114
+ }
+]

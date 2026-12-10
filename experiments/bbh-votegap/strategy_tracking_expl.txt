@@ -1,0 +1,6 @@
+BASE train DELEGATE (n, acc) (213, 73.7) MANUAL (162, 21.0)
+BASE held DELEGATE (n, acc) (206, 68.0) MANUAL (169, 17.2)
+S1 train DELEGATE (n, acc) (368, 89.1) MANUAL (7, 14.3)
+S1 held DELEGATE (n, acc) (370, 88.4) MANUAL (5, 0.0)
+S2 train DELEGATE (n, acc) (374, 89.8) MANUAL (1, 100.0)
+S2 held DELEGATE (n, acc) (374, 88.0) MANUAL (1, 0.0)

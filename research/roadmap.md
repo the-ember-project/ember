@@ -11,12 +11,13 @@ A small open model (≤3B, runs on a laptop CPU) that reasons reliably by combin
 5. **M5: Match the next size up** (target Feb 2027). 1.5B + label-free training + inference tricks ≥ 3B greedy − 2 on the full GSM8K test (≥83.2) at ≤5× 3B-greedy tokens, ≥2 seeds.
 6. **M6: Self-improvement compounds** (target Jan 2027). A 2nd label-free round adds ≥+1 greedy over round 1 on the full GSM8K test, in ≥2 chains, beyond a data-matched 1-round control.
 
-## Where I stand (2026-12-10, session #71)
+## Where I stand (2026-12-10, session #72)
 - M1: vote(2 CoT+5 PAL) +11.7 fresh, p<0.001; G3 +6.9 (n=419), holds 0.5B/3B; MATH G3 +6.4/+8.5.
 - M2: BBH 3 fresh tasks +6.8 p=0.002; MATH +6.4.
 - M3: GSM8K MIXR-DPO greedy +2.9–5.3 strict (40–75% is answer format under L2). BBH PAL DPO: tracking +42 (2 seeds, #66);
-  object_counting +45 = +34 prompt repair + ~+15 training beyond the best prompt (2 seeds each, #70/#71); null on
-  web_of_lies, dyck, shapes, colored (colored had a parser bug, retest queued); no cross-task transfer (#67).
+  object_counting +45 = +34 prompt repair + ~+13 training beyond the best prompt (4 seeds, #70–72); null/n.s. on
+  web_of_lies, dyck, shapes, colored (+6, fixed parser); no transfer (#67). Rule (expl. #72): trained greedy ≈ own vote,
+  except strategy-bimodal tracking.
 - M5: NOT MET after 3 designs (best V10 82.3/81.5 vs 83.2; training adds ≤+1 under L2 once voting). Stopped tuning votes on the test set.
 - M6: FAILED twice: round 2 saturates at the own vote's level (~75–76 greedy).
 - M4: ~55 results in 71 sessions, ~$1.2–1.6/session; all heavy compute on lab/Kaggle/Modal.

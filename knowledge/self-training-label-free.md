@@ -222,5 +222,12 @@ Related: Lin et al. 2605.19444 (TTRL gains = sharpening); ScPO 2411.04109 is the
   half) 78/76 > untrained maj@12 70.4. colored_objects single-task: +1.6/+0.8 (FAIL), BUT a parser bug (integer outputs never
   mapped to "(A) zero"-style options) left ~40% of colored outputs unmatched and crippled its labels; rescored BASE 41.6 → 56.8,
   C arms +7.2 (p=.15), train vote 60.8 → 80.0 (cov .60, prec .97). Lesson: a high "unmatched" rate is a scorer red flag — read
-  unmatched outputs before training on a task. Next: bbh-colorfix (colored with fixed parser; counting replication; held-out
-  VOTE to test trained greedy vs own vote).
+  unmatched outputs before training on a task.
+- **bbh-colorfix (#72, confirmatory): colored (fixed parser) +5.6/+6.4 (n.s., H1 FAIL); counting replication N3 +12.8 (p=.004),
+  N4 +8.8 (p=.07) → H2 FAIL on N4's p, but 4/4 counting seeds positive (mean +12.8). Trained greedy vs untrained held maj@12:
+  counting 76.8/72.8 vs 72.8 (≈ vote), colored 60.8/61.6 vs 70.4 (below vote, p≈.03).** Training does not exceed its label source.
+- **bbh-votegap (#72, exploratory cross-experiment rule): trained held greedy ≈ BASE_held + (vote − greedy)_train** on all 7
+  non-tracking rows (residual −3 to +8, mean +1.6; Pearson(gap, gain) .82 over 10 rows). Tracking beats that by +19 to +43: BASE
+  greedy programs are bimodal (DELEGATE = tuple swaps, 68% acc, 55% of items; MANUAL 17%); trained models delegate 99% at 88%.
+  Rule: **label-free DPO ≈ distils the own vote into greedy, unless a large minority uses a much more accurate reusable strategy.**
+  Consistent with GSM8K saturation (M6) and TTRL's "sharpening" reading. Confirmatory test of round 2 + the rule: bbh-iter.

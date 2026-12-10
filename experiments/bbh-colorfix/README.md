@@ -32,6 +32,27 @@ Metric: held-out greedy PAL accuracy, n=125 per task, fixed parser; exact two-si
   against a 12-sample vote, so it is about levels, not compute-matched efficiency.
 
 ## Runs
-(none yet)
+Run 1 (Kaggle, 73 GPU min, commit 50c3e95). `python analyze.py` → `analysis.txt`.
+
+## Results (confirmatory; held-out greedy PAL, n=125/task)
+| arm | acc | vs base | p | vs VOTE | p |
+|---|---|---|---|---|---|
+| colored BASE_P0 | 55.2 | | | | |
+| colored VOTE (untrained maj@12) | 70.4 | +15.2 | .002 | | |
+| colored F1 / F2 | 60.8 / 61.6 | +5.6 / +6.4 | .32 / .20 | −9.6 / −8.8 | .03 / .03 |
+| counting BASE_N | 64.0 | | | | |
+| counting VOTE | 72.8 | +8.8 | .02 | | |
+| counting N3 / N4 | 76.8 / 72.8 | +12.8 / +8.8 | .004 / .07 | +4.0 / 0.0 | .38 / 1 |
+
+- **H1 FAIL** (coin flip predicted, gain ≈+8): colored +5.6/+6.4, inside the predicted range but under +8 and not significant.
+- **H2 FAIL** (predicted PASS): N3 passes (+12.8, p=.004); N4 +8.8 misses p (.07). Across 4 counting seeds (palcount N1/N2,
+  colorfix N3/N4) the gain over BASE_N is +15.2/+14.4/+12.8/+8.8: consistently positive, mean +12.8.
+- **H3** counting PASS on the point estimate (76.8 and 72.8 ≥ 72.8; the second is a tie, neither significant); colored FAIL as
+  predicted (trained 9–10 below its own untrained vote, p≈.03). So trained greedy reaches *about* the untrained vote level on
+  counting and stays below it on colored. "Self-training exceeds its own label source" is NOT supported on either task.
+- Validity: all arms valid (0 cap hits, unmatched ≤ 8.8%). Train-half (in-sample) gains are larger for colored (+15.2/+9.6) than
+  held-out (+5.6/+6.4): some item-specific fitting; counting train ≈ held.
+- Cross-experiment follow-up: `../bbh-votegap/` (exploratory) — trained greedy ≈ BASE + (vote − greedy gap) on every task except
+  tracking, where training goes 19–43 points beyond the vote.
 CPU smoke (#71; 0.5B, HF, 2 items/task, SMOKE_ONLY): gen, 4 per-task trainings, eval of 6 arms + VOTE, analyze.py all ran
 (21 min). Parser fix unit-tested ("0"→(A) zero, "2.0"→(C), "7" with no such option → None). Queued on Kaggle as `run.py 90`.

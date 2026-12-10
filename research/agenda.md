@@ -19,20 +19,20 @@
   reusable strategy the vote selects) — not label information.
 
 ## Next steps (in order)
-1. **bbh-colorfix (confirmatory, Kaggle `run.py 90`, queued #71).** palcount (#71): counting = +34 prompt repair + ~+15 training
-   beyond the best prompt (H1 PASS, predicted FAIL); colored_objects null but a parser bug (integer → "(A) zero" unmapped) hid
-   ~40% of answers and crippled its labels. colorfix: H1 F arms (colored, fixed parser) ≥ BASE+8 p<.05 both seeds (coin flip);
-   H2 N3/N4 counting replication (pred. PASS); H3 trained greedy ≥ untrained held-out maj@12 per task (pred. counting PASS,
-   colored FAIL). Run `python experiments/bbh-colorfix/analyze.py`. If H3 passes on counting → self-training exceeds its own
-   label source on a task where the vote is sharpened, unlike GSM8K (M6) — look for why (short programs? low-entropy errors?).
-2. Fallbacks: (a) M5/M6 reassessment at the 12-27 roadmap check (honest option: keep M5 "not met", stop GSM8K vote tuning on
-   the test set); (b) GSM8K greedy-PAL distillation as a cheap single pass (m3-dual D1 +4.2 greedy PAL); (c) a new skill where
-   the model's own PAL majority is already above chance+10 with label precision ≳0.8 (prerequisite rule).
-3. M6 idea (low priority): improve the label source without killing abstention (PAL pairs with rejected = executing-but-wrong).
-4. Compute: Modal ~$6.2 left for December (resets Jan 1); Kaggle 850/1440 min used in the 7 days to 12-08.
-   Roadmap check + tidy due 12-27.
+1. **bbh-iter (confirmatory, Kaggle `run.py 150`, queued #72).** 2 label-free rounds on counting (N prompt) and colored (P0, fixed
+   parser), 2 chains each, with a step-matched 1-round control L and R1's own held vote VOTE1. H1 (M6 on BBH): R2 ≥ R1+1 and ≥ L+1
+   in both chains (pred. counting FAIL, colored coin flip). H2 (vote-ceiling rule from bbh-votegap): mean |R2 − VOTE1| ≤ 6 (pred.
+   PASS). Run `python experiments/bbh-iter/analyze.py`. If H2 passes → the rule "label-free DPO distils the own vote" holds across
+   rounds; the only route past the vote is strategy bimodality (tracking). Then: (a) a label-free bimodality detector (cluster
+   sample programs by shape; per-cluster agreement with the vote) tested on tracking vs others; or (b) roadmap M6 → reword.
+2. Fallbacks: GSM8K greedy-PAL distillation (m3-dual D1 +4.2 greedy PAL); a new skill meeting the prerequisite (PAL majority ≥
+   chance+10, label prec ≳0.8, unmatched <10% after reading 5).
+3. Compute: Modal ~$6.2 left for December (nothing queued; resets Jan 1); Kaggle ~600/1440 min used in the last 7 days at #72.
+   Roadmap check + tidy due 12-27 (reword M6 with the BBH evidence; M5 stays not met).
 
 ## Done recently (one line each; full record in the journal and READMEs)
+- #72 bbh-colorfix H1 FAIL (colored +5.6/+6.4 n.s.), H2 FAIL (N4 p=.07; 4/4 counting seeds +9 to +15), H3 counting ≈ vote, colored
+  below vote. bbh-votegap (expl.): trained ≈ BASE + own vote gap except strategy-bimodal tracking (+19 to +43 beyond).
 - #71 bbh-palcount H1 PASS (+15 over neutral-prompt BASE), H2 PASS (+34 prompt repair), H3 FAIL (parser bug found).
 - #70 bbh-palnew H1 PASS (object_counting +45/+45, likely prompt repair; others null), H2 untestable.
 - #69 bbh-strategy-pilot FAIL (expl.): no generic prompt ≥+10 over P0 on any task; SEARCH worst.
