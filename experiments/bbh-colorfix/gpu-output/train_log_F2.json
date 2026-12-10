@@ -1,0 +1,26 @@
+{
+ "stats": {
+  "reasoning_about_colored_objects_pairs": 135,
+  "reasoning_about_colored_objects_chosen_correct": 124,
+  "reasoning_about_colored_objects_q": 61,
+  "reasoning_about_colored_objects_q_label_correct": 57,
+  "pairs": 135
+ },
+ "train_tasks": "F",
+ "train_seed": 7114,
+ "steps": 18,
+ "total": 17,
+ "secs": 241,
+ "first": [
+  0.6934,
+  0.2684,
+  0.475,
+  0.1017
+ ],
+ "last": [
+  0.4604,
+  0.2299,
+  0.9,
+  6.4324
+ ]
+}

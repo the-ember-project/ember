@@ -1,0 +1,16 @@
+{
+ "object_counting": {
+  "n": 125,
+  "pal_sample": 0.5672727272727273,
+  "label_cov": 0.792,
+  "label_prec": 0.8181818181818182,
+  "pal_greedy": 0.616
+ },
+ "reasoning_about_colored_objects": {
+  "n": 125,
+  "pal_sample": 0.49236363636363634,
+  "label_cov": 0.584,
+  "label_prec": 0.9452054794520548,
+  "pal_greedy": 0.656
+ }
+}

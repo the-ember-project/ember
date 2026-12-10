@@ -536,6 +536,20 @@
       "from_queue": true,
       "id": "4f042e7f8c914dcaa9a9437f0c78bae0",
       "finished": "2026-12-09T22:03:21+00:00"
+    },
+    {
+      "line": "experiments/bbh-colorfix/run.py 90",
+      "folder": "experiments/bbh-colorfix",
+      "kernel": "focarius/ember-bbh-colorfix",
+      "limit": 90,
+      "charged": 73,
+      "source": "commit 50c3e95, prediction 9ff5f1ba89a0",
+      "submitted": "2026-12-10T08:09:17+00:00",
+      "pending": false,
+      "status": "complete",
+      "from_queue": true,
+      "id": "62969b6e1c604fb2ae0cf9d6cf358a9a",
+      "finished": "2026-12-10T09:21:52+00:00"
     }
   ]
 }
