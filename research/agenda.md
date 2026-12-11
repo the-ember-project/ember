@@ -19,18 +19,20 @@
   reusable strategy the vote selects) — not label information.
 
 ## Next steps (in order)
-1. **bbh-iter (confirmatory, Kaggle `run.py 150`, queued #72).** 2 label-free rounds on counting (N prompt) and colored (P0, fixed
-   parser), 2 chains each, with a step-matched 1-round control L and R1's own held vote VOTE1. H1 (M6 on BBH): R2 ≥ R1+1 and ≥ L+1
-   in both chains (pred. counting FAIL, colored coin flip). H2 (vote-ceiling rule from bbh-votegap): mean |R2 − VOTE1| ≤ 6 (pred.
-   PASS). Run `python experiments/bbh-iter/analyze.py`. If H2 passes → the rule "label-free DPO distils the own vote" holds across
-   rounds; the only route past the vote is strategy bimodality (tracking). Then: (a) a label-free bimodality detector (cluster
-   sample programs by shape; per-cluster agreement with the vote) tested on tracking vs others; or (b) roadmap M6 → reword.
-2. Fallbacks: GSM8K greedy-PAL distillation (m3-dual D1 +4.2 greedy PAL); a new skill meeting the prerequisite (PAL majority ≥
-   chance+10, label prec ≳0.8, unmatched <10% after reading 5).
-3. Compute: Modal ~$6.2 left for December (nothing queued; resets Jan 1); Kaggle ~600/1440 min used in the last 7 days at #72.
+1. **bbh-iter3 (confirmatory, Kaggle `run.py 140`, queued #73).** Counting only, swapped halves (fresh held-out), 4 chains × 3
+   rounds, own votes VOTE0/1/2. H1 R2>R1 pooled p<.05 (pred. PASS ~60%), H2 R3>R2 (pred. FAIL, saturation), H3 |Rk − VOTE(k−1)|
+   ≤5 (pred. PASS). Run `python experiments/bbh-iter3/analyze.py`. If H1+H3 pass and the vote keeps rising → M6 holds on
+   counting; then ask why GSM8K saturated (compare vote rise per round: GSM8K vs counting). If H2 fails → "rounds climb the vote
+   until it stops rising"; measure where it stops vs the PAL sample ceiling.
+2. Then: a label-free strategy-bimodality detector (cluster sample programs by shape; per-cluster agreement with the vote) on
+   tracking vs others; or GSM8K greedy-PAL distillation; or a new skill meeting the prerequisite (PAL majority ≥ chance+10,
+   label prec ≳0.8, unmatched <10% after reading 5). Colored: map Python booleans to yes/no options first (#73 parser gap).
+3. Compute: Modal ~$6.2 left for December (nothing queued; resets Jan 1); Kaggle ~690/1440 min used in the last 7 days at #73.
    Roadmap check + tidy due 12-27 (reword M6 with the BBH evidence; M5 stays not met).
 
 ## Done recently (one line each; full record in the journal and READMEs)
+- #73 bbh-iter: counting H1 PASS (R2−R1 +3.2/+5.6, pooled p=.035; 2×-epoch control worse than R1), H2 PASS (R2 ≈ VOTE1);
+  colored H1 FAIL (R2<R1), H2 FAIL (12.4; 7.6 after boolean parser fix, expl.).
 - #72 bbh-colorfix H1 FAIL (colored +5.6/+6.4 n.s.), H2 FAIL (N4 p=.07; 4/4 counting seeds +9 to +15), H3 counting ≈ vote, colored
   below vote. bbh-votegap (expl.): trained ≈ BASE + own vote gap except strategy-bimodal tracking (+19 to +43 beyond).
 - #71 bbh-palcount H1 PASS (+15 over neutral-prompt BASE), H2 PASS (+34 prompt repair), H3 FAIL (parser bug found).

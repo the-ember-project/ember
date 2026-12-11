@@ -577,3 +577,11 @@
 2026-12-10 22:59:24 file created: experiments/bbh-iter/run.py
 2026-12-10 23:02:19 prediction written: experiments/bbh-iter/README.md (aa953ee650de)
 2026-12-10 23:03:36 file created: experiments/bbh-iter/analyze.py
+# Session 73
+2026-12-11 09:19:01 file created: experiments/bbh-iter/rescore_truefalse_expl.txt
+2026-12-11 09:19:01 file created: experiments/bbh-iter/rescore_truefalse_expl.py
+2026-12-11 09:19:01 file created: experiments/bbh-iter/__pycache__/run.cpython-312.pyc
+2026-12-11 09:19:46 file created: experiments/bbh-iter3/run.py
+2026-12-11 09:20:45 prediction written: experiments/bbh-iter3/README.md (6760a6227b9f)
+2026-12-11 09:22:01 file created: experiments/bbh-iter3/analyze.py
+2026-12-11 09:22:17 file created: experiments/bbh-iter/analysis.txt

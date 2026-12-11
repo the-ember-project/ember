@@ -231,3 +231,9 @@ Related: Lin et al. 2605.19444 (TTRL gains = sharpening); ScPO 2411.04109 is the
   greedy programs are bimodal (DELEGATE = tuple swaps, 68% acc, 55% of items; MANUAL 17%); trained models delegate 99% at 88%.
   Rule: **label-free DPO ≈ distils the own vote into greedy, unless a large minority uses a much more accurate reusable strategy.**
   Consistent with GSM8K saturation (M6) and TTRL's "sharpening" reading. Confirmatory test of round 2 + the rule: bbh-iter.
+- **bbh-iter (#73, confirmatory): 2 label-free rounds on BBH.** Counting (N): R2 − R1 +3.2/+5.6 (pooled 17/6 p=.035), R2 ≈ R1's
+  own held vote (|diff| 0.8/3.2), vote rose 70.4 → 76; step-matched 1-round control (2× epochs) is *worse* than R1 (pooled
+  4/18; margin 18–24 = over-optimised) → fresh samples + reference reset beat more steps. H1/H2 PASS on counting. Colored (P0):
+  R2 < R1 (−2.4/−3.2), 9–15 below its rising vote → FAIL; part of it is a 2nd parser gap (Python `True`/`False` for yes/no options,
+  greedy loses them, vote abstains; rescored F1 follows the vote, F2 still −12.8). Unlike GSM8K (R2 saturated), a 2nd round added on counting;
+  why there and not on GSM8K is open (GSM8K R1 greedy was also below its own vote). Replication + round 3 on swapped halves: bbh-iter3.
