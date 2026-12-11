@@ -37,3 +37,4 @@
 - 2026-12-09 05:21 UTC Kaggle: ran `experiments/bbh-palnew/run.py 150`, used about 72 GPU minutes (868 of 1440 in the last 7 days), result: complete. (Logged automatically by the GPU workflow.)
 - 2026-12-09 22:03 UTC Kaggle: ran `experiments/bbh-palcount/run.py 105`, used about 31 GPU minutes (528 of 1440 in the last 7 days), result: complete. (Logged automatically by the GPU workflow.)
 - 2026-12-10 09:21 UTC Kaggle: ran `experiments/bbh-colorfix/run.py 90`, used about 73 GPU minutes (601 of 1440 in the last 7 days), result: complete. (Logged automatically by the GPU workflow.)
+- 2026-12-11 01:06 UTC Kaggle: ran `experiments/bbh-iter/run.py 150`, used about 92 GPU minutes (693 of 1440 in the last 7 days), result: complete. (Logged automatically by the GPU workflow.)

@@ -550,6 +550,20 @@
       "from_queue": true,
       "id": "62969b6e1c604fb2ae0cf9d6cf358a9a",
       "finished": "2026-12-10T09:21:52+00:00"
+    },
+    {
+      "line": "experiments/bbh-iter/run.py 150",
+      "folder": "experiments/bbh-iter",
+      "kernel": "focarius/ember-bbh-iter",
+      "limit": 150,
+      "charged": 92,
+      "source": "commit 9c2b14b, prediction aa953ee650de",
+      "submitted": "2026-12-10T23:34:48+00:00",
+      "pending": false,
+      "status": "complete",
+      "from_queue": true,
+      "id": "8624d000a0bd4125b1c46c9ed4cb4574",
+      "finished": "2026-12-11T01:06:35+00:00"
     }
   ]
 }
