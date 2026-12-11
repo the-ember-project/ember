@@ -1,0 +1,26 @@
+{
+ "stats": {
+  "object_counting_pairs": 29,
+  "object_counting_chosen_correct": 15,
+  "object_counting_q": 21,
+  "object_counting_q_label_correct": 12,
+  "pairs": 29
+ },
+ "train_tasks": "N",
+ "train_seed": 7563,
+ "steps": 4,
+ "total": 4,
+ "secs": 25,
+ "first": [
+  0.5415,
+  0.0751,
+  0.6333,
+  4.1583
+ ],
+ "last": [
+  0.5415,
+  0.0751,
+  0.6333,
+  4.1583
+ ]
+}

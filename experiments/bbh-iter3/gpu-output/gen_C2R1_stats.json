@@ -1,0 +1,10 @@
+{
+ "object_counting": {
+  "n": 125,
+  "pal_sample": 0.7505454545454545,
+  "label_cov": 0.992,
+  "label_prec": 0.7903225806451613,
+  "pal_greedy": 0.752,
+  "pal_vote": 0.784
+ }
+}

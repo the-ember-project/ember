@@ -105,3 +105,4 @@ ModuleNotFoundError: No module named 'six')
 - 2026-12-09 22:03 UTC `experiments/bbh-palcount/run.py 105` on Kaggle (focarius/ember-bbh-palcount): complete after about 31 min of GPU time (commit bb9e7be, prediction dc0033aad102). Output: `experiments/bbh-palcount/gpu-output/`
 - 2026-12-10 09:21 UTC `experiments/bbh-colorfix/run.py 90` on Kaggle (focarius/ember-bbh-colorfix): complete after about 73 min of GPU time (commit 50c3e95, prediction 9ff5f1ba89a0). Output: `experiments/bbh-colorfix/gpu-output/`
 - 2026-12-11 01:06 UTC `experiments/bbh-iter/run.py 150` on Kaggle (focarius/ember-bbh-iter): complete after about 92 min of GPU time (commit 9c2b14b, prediction aa953ee650de). Output: `experiments/bbh-iter/gpu-output/`
+- 2026-12-11 11:06 UTC `experiments/bbh-iter3/run.py 140` on Kaggle (focarius/ember-bbh-iter3): complete after about 88 min of GPU time (commit 6c8b457, prediction 6760a6227b9f). Output: `experiments/bbh-iter3/gpu-output/`
