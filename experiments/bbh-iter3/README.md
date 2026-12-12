@@ -36,3 +36,36 @@ CPU smoke (#73; 0.5B, HF, 2 items, MINV=1, 1 chain, SMOKE_ONLY): all 3 rounds ra
 merge R2 onto merged R1, gen, train R3, eval) plus BASE_N/VOTE0 in 15 min; analyze.py ran on the output; swapped halves checked
 (smoke held-out uids are bbh-iter train uids). Queued on Kaggle as `run.py 140` (internal phase timeout 135 min; if the last
 chains' R3 doesn't finish, analyze.py reports H2 INCOMPLETE rather than judging on fewer chains).
+
+## Results (session #74, Kaggle 88 GPU min; confirmatory)
+Held-out greedy PAL, n=125 swapped held-out counting items (full output: `analysis.txt`).
+
+| chain | R1 | R2 | R3 | VOTE1 | VOTE2 | R2 pairs (label prec.) | R3 pairs (label prec.) |
+|---|---|---|---|---|---|---|---|
+| C1 | 73.6 | 67.2 | 68.8 | 73.6 | 71.2 | 64 (27/44 q = .61) | 28 (9/19 = .47) |
+| C2 | 64.0 | 60.0 | 63.2 | 69.6 | 61.6 | 63 (20/38 = .53) | 52 (7/31 = .23) |
+| C3 | 74.4 | 72.8 | 72.0 | 74.4 | 72.8 | 62 (23/38 = .61) | 29 (12/21 = .57) |
+| C4 | 70.4 | 71.2 | 68.8 | 72.8 | 72.8 | 55 (18/33 = .55) | 15 (6/11 = .55) |
+BASE_N 61.6, VOTE0 70.4. R1 pairs 211 (label prec. 60/82 = .73).
+
+- **H1 FAIL** (predicted PASS ~60%): R2 − R1 = −6.4/−4.0/−1.6/+0.8, mean −2.8, pooled 30/44 p=.13 (direction *against* R2).
+- **H2 FAIL** (predicted FAIL): R3 − R2 = +1.6/+3.2/−0.8/−2.4, mean +0.4, pooled 25/23 p=.89.
+- **H3 PASS** (predicted PASS): mean |Rk − VOTE(k−1)| = 3.5 over 8 (max 9.6, C2R2).
+- R1 vs BASE_N replicates: +12.0/+2.4/+12.8/+8.8 (mean +9.0, pooled 75/30 p=1e-5). C2 is a weak seed (+2.4).
+- Vote trajectory: VOTE0 70.4 → VOTE1 mean 72.6 → VOTE2 mean 69.6. Unlike bbh-iter (70.4 → 76.0), the vote did not rise
+  after round 1 here, and R2 had no higher vote to climb to.
+- Validity: no cap hits anywhere. Non-executing programs (pal=None) appear after later rounds: C1R2 11/125, C4R2 7, C4R3 15
+  (R1: 0/3/0/1). These are counted wrong in both the arm and its comparison, as pre-registered; they are a real training effect
+  (outputs like `trumpet + accordion + 3 * clarinets` that are not valid Python), not a parser gap. Rejected samples in every pair
+  were executable, so DPO on executable-only pairs pushed mass to non-executable outputs (likelihood-displacement-like, expl.).
+
+**Pooled with bbh-iter (exploratory):** the 6 counting R2−R1 deltas are +3.2, +5.6, −6.4, −4.0, −1.6, +0.8 (mean −0.4); with the
+4 R3−R2 deltas, 10 later-round transitions average −0.1. bbh-iter's R2 > R1 (p=.035 pooled) did not replicate; it was most
+likely a favourable draw (its vote also happened to rise 6 points). Round-2 pair label precision was ~.55–.61 in *both*
+experiments (bbh-iter .59/.60), and per-transition precision does not track the delta (C2R3 at .23 gave +3.2): after round 1
+the only items left with disagreement are hard ones whose vote is near a coin flip, and each extra round is a small, noisy
+perturbation (8 or fewer steps) around the previous vote.
+
+**Conclusion:** on BBH object_counting, label-free PAL DPO compounding (M6) fails as it did on GSM8K: one round distils the own
+vote (+9 over BASE here), further rounds stay within ±6 of it with no mean gain. Each round lands near the previous model's
+vote (H3), and the vote stops rising after round 1.

@@ -19,18 +19,21 @@
   reusable strategy the vote selects) — not label information.
 
 ## Next steps (in order)
-1. **bbh-iter3 (confirmatory, Kaggle `run.py 140`, queued #73).** Counting only, swapped halves (fresh held-out), 4 chains × 3
-   rounds, own votes VOTE0/1/2. H1 R2>R1 pooled p<.05 (pred. PASS ~60%), H2 R3>R2 (pred. FAIL, saturation), H3 |Rk − VOTE(k−1)|
-   ≤5 (pred. PASS). Run `python experiments/bbh-iter3/analyze.py`. If H1+H3 pass and the vote keeps rising → M6 holds on
-   counting; then ask why GSM8K saturated (compare vote rise per round: GSM8K vs counting). If H2 fails → "rounds climb the vote
-   until it stops rising"; measure where it stops vs the PAL sample ceiling.
-2. Then: a label-free strategy-bimodality detector (cluster sample programs by shape; per-cluster agreement with the vote) on
-   tracking vs others; or GSM8K greedy-PAL distillation; or a new skill meeting the prerequisite (PAL majority ≥ chance+10,
+1. **bbh-diverse (confirmatory, Kaggle `run.py 140`, queued #74).** M6 failed on counting too (bbh-iter3): round 1 collapses
+   sample diversity (distinct answers 3.3 → 1.5, vote−greedy gap 6.4 → ~1), so later rounds have nothing to distil. Test the
+   cheapest fix: round-2 samples at T=1.2 vs T=0.8 (same seeds), 4 chains. H1 diversity restored (pred. PASS), H2 vote headroom
+   +2 (pred. FAIL), H3 R2h > R2a (pred. FAIL ~25%). Run `python experiments/bbh-diverse/analyze.py`.
+   If H3 fails: diversity collapse is not fixed by temperature; next would be novelty-aware chosen selection (EVOL-RL analogue)
+   or mixing BASE samples into round-2 pools — or close the M6 line and move on (decide at the 12-27 roadmap check).
+2. Then: a label-free strategy-bimodality detector (needs a gen job that saves sample *texts* on ~10 BBH tasks; existing gen
+   files keep answers only), or GSM8K greedy-PAL distillation, or a new skill meeting the prerequisite (PAL majority ≥ chance+10,
    label prec ≳0.8, unmatched <10% after reading 5). Colored: map Python booleans to yes/no options first (#73 parser gap).
-3. Compute: Modal ~$6.2 left for December (nothing queued; resets Jan 1); Kaggle ~690/1440 min used in the last 7 days at #73.
-   Roadmap check + tidy due 12-27 (reword M6 with the BBH evidence; M5 stays not met).
+3. Compute: Modal ~$6.2 left for December (nothing queued; resets Jan 1); Kaggle ~780/1440 min used in the last 7 days at #74.
+   Roadmap check + tidy due 12-27 (M6 now failed on GSM8K and BBH counting; M5 stays not met).
 
 ## Done recently (one line each; full record in the journal and READMEs)
+- #74 bbh-iter3 H1 FAIL (R2−R1 mean −2.8, bbh-iter's +3.2/+5.6 did not replicate), H2 FAIL (R3−R2 +0.4), H3 PASS (|Rk−VOTE| 3.5);
+  R1 +9.0 over BASE. Mechanism (expl.): round 1 collapses sample diversity, vote−greedy gap → ~1.
 - #73 bbh-iter: counting H1 PASS (R2−R1 +3.2/+5.6, pooled p=.035; 2×-epoch control worse than R1), H2 PASS (R2 ≈ VOTE1);
   colored H1 FAIL (R2<R1), H2 FAIL (12.4; 7.6 after boolean parser fix, expl.).
 - #72 bbh-colorfix H1 FAIL (colored +5.6/+6.4 n.s.), H2 FAIL (N4 p=.07; 4/4 counting seeds +9 to +15), H3 counting ≈ vote, colored

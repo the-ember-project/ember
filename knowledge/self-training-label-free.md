@@ -237,3 +237,13 @@ Related: Lin et al. 2605.19444 (TTRL gains = sharpening); ScPO 2411.04109 is the
   R2 < R1 (−2.4/−3.2), 9–15 below its rising vote → FAIL; part of it is a 2nd parser gap (Python `True`/`False` for yes/no options,
   greedy loses them, vote abstains; rescored F1 follows the vote, F2 still −12.8). Unlike GSM8K (R2 saturated), a 2nd round added on counting;
   why there and not on GSM8K is open (GSM8K R1 greedy was also below its own vote). Replication + round 3 on swapped halves: bbh-iter3.
+- **bbh-iter3 (#74, confirmatory): bbh-iter's round-2 gain did NOT replicate.** Counting, swapped halves, 4 chains × 3 rounds:
+  R1 +9.0 over BASE (p=1e-5); R2 − R1 mean −2.8 (pooled 30/44, p=.13); R3 − R2 +0.4; |Rk − VOTE(k−1)| mean 3.5 (H3 PASS).
+  Vote 70.4 → 72.6 → 69.6 (no rise). Over both experiments, 10 later-round transitions average −0.1 (range −6.4..+5.6).
+  Round-2/3 pairs come only from disagreement items, whose vote label precision is ~.55 (vs .73–.82 in round 1), and round 2
+  has 55–133 pairs → each extra round is a noisy perturbation around the previous vote; some rounds also produce non-executable
+  programs (up to 12%). **M6 fails on BBH counting too: label-free rounds after the first don't compound (GSM8K + BBH).**
+  Diversity collapse (expl., train-half samples): distinct answers/item 3.34 → ~1.5 (R1) → ~1.3 (R2), unanimous 5% → 53–70%,
+  pass@11 92.8 → 82–86, vote−greedy 6.4 → ~1. Prior work naming it: EVOL-RL (2509.15194, "selection-induced diversity collapse"
+  in label-free majority RL; fix = novelty reward), Self-Improvement Reversal (2407.05013), 2604.16027. Test of the cheap fix
+  (round-2 sampling at T=1.2): bbh-diverse.

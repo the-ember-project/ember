@@ -1,0 +1,52 @@
+gen0_stats.json {'object_counting': {'n': 125, 'pal_sample': 0.5556363636363636, 'label_cov': 0.864, 'label_prec': 0.7870370370370371, 'pal_greedy': 0.64, 'pal_vote': 0.704}}
+gen_C1R1_stats.json {'object_counting': {'n': 125, 'pal_sample': 0.730909090909091, 'label_cov': 0.992, 'label_prec': 0.7741935483870968, 'pal_greedy': 0.768, 'pal_vote': 0.768}}
+gen_C1R2_stats.json {'object_counting': {'n': 125, 'pal_sample': 0.6930909090909091, 'label_cov': 0.96, 'label_prec': 0.775, 'pal_greedy': 0.76, 'pal_vote': 0.76}}
+gen_C2R1_stats.json {'object_counting': {'n': 125, 'pal_sample': 0.7505454545454545, 'label_cov': 0.992, 'label_prec': 0.7903225806451613, 'pal_greedy': 0.752, 'pal_vote': 0.784}}
+gen_C2R2_stats.json {'object_counting': {'n': 125, 'pal_sample': 0.6589090909090909, 'label_cov': 0.992, 'label_prec': 0.6532258064516129, 'pal_greedy': 0.648, 'pal_vote': 0.648}}
+gen_C3R1_stats.json {'object_counting': {'n': 125, 'pal_sample': 0.7643636363636364, 'label_cov': 0.976, 'label_prec': 0.8032786885245902, 'pal_greedy': 0.776, 'pal_vote': 0.792}}
+gen_C3R2_stats.json {'object_counting': {'n': 125, 'pal_sample': 0.7789090909090909, 'label_cov': 1.0, 'label_prec': 0.792, 'pal_greedy': 0.784, 'pal_vote': 0.792}}
+gen_C4R1_stats.json {'object_counting': {'n': 125, 'pal_sample': 0.7381818181818182, 'label_cov': 0.992, 'label_prec': 0.7661290322580645, 'pal_greedy': 0.752, 'pal_vote': 0.768}}
+gen_C4R2_stats.json {'object_counting': {'n': 125, 'pal_sample': 0.7396363636363636, 'label_cov': 0.976, 'label_prec': 0.7868852459016393, 'pal_greedy': 0.768, 'pal_vote': 0.768}}
+BASE_N 61.6 n=125 unm 4.0% cap 0.0%
+VOTE0 70.4 n=125 unm 0.0% cap 0.8%
+
+C1: train (pairs, steps, final margin) {'R1': (211, 28, 7.0982), 'R2': (64, 8, 6.5191), 'R3': (28, 4, 3.7819)}
+  R1 73.6 (unm 0.0% cap 0.0%)  R2 67.2 (unm 5.6% cap 0.0%)  R3 68.8 (unm 0.0% cap 0.0%)  VOTE1 73.6 (unm 0.0% cap 0.0%)  VOTE2 71.2 (unm 0.0% cap 0.0%)
+  R2 vs R1: -6.4 (4/12, p=0.0768)
+  R3 vs R2: +1.6 (11/9, p=0.824)
+  R1 vs BASE_N: +12.0 (19/4, p=0.0026)
+  |R2 - VOTE1| = 6.4
+  |R3 - VOTE2| = 2.4
+
+C2: train (pairs, steps, final margin) {'R1': (211, 28, 8.7618), 'R2': (63, 8, 4.75), 'R3': (52, 8, 5.7829)}
+  R1 64.0 (unm 0.8% cap 0.0%)  R2 60.0 (unm 0.0% cap 0.0%)  R3 63.2 (unm 0.8% cap 0.0%)  VOTE1 69.6 (unm 0.0% cap 0.0%)  VOTE2 61.6 (unm 0.0% cap 0.0%)
+  R2 vs R1: -4.0 (7/12, p=0.359)
+  R3 vs R2: +3.2 (8/4, p=0.388)
+  R1 vs BASE_N: +2.4 (15/12, p=0.701)
+  |R2 - VOTE1| = 9.6
+  |R3 - VOTE2| = 1.6
+
+C3: train (pairs, steps, final margin) {'R1': (211, 28, 7.6929), 'R2': (62, 8, 7.9476), 'R3': (29, 4, 4.1583)}
+  R1 74.4 (unm 0.0% cap 0.0%)  R2 72.8 (unm 0.0% cap 0.0%)  R3 72.0 (unm 0.0% cap 0.0%)  VOTE1 74.4 (unm 0.0% cap 0.0%)  VOTE2 72.8 (unm 0.0% cap 0.0%)
+  R2 vs R1: -1.6 (10/12, p=0.832)
+  R3 vs R2: -0.8 (3/4, p=1)
+  R1 vs BASE_N: +12.8 (22/6, p=0.00372)
+  |R2 - VOTE1| = 1.6
+  |R3 - VOTE2| = 0.8
+
+C4: train (pairs, steps, final margin) {'R1': (211, 28, 8.7017), 'R2': (55, 8, 7.9941), 'R3': (15, 2, 2.0572)}
+  R1 70.4 (unm 0.0% cap 0.0%)  R2 71.2 (unm 4.0% cap 0.0%)  R3 68.8 (unm 4.8% cap 0.0%)  VOTE1 72.8 (unm 0.0% cap 0.0%)  VOTE2 72.8 (unm 0.0% cap 0.0%)
+  R2 vs R1: +0.8 (9/8, p=1)
+  R3 vs R2: -2.4 (3/6, p=0.508)
+  R1 vs BASE_N: +8.8 (19/8, p=0.0522)
+  |R2 - VOTE1| = 1.6
+  |R3 - VOTE2| = 4.0
+
+R1-BASE_N: per-chain [12.0, 2.4, 12.8, 8.8] mean +9.00 pooled 75/30 p=1.32e-05
+R2-R1: per-chain [-6.4, -4.0, -1.6, 0.8] mean -2.80 pooled 30/44 p=0.13
+R3-R2: per-chain [1.6, 3.2, -0.8, -2.4] mean +0.40 pooled 25/23 p=0.885
+VERDICTS: {
+ "H1 R2>R1": "FAIL (mean -2.80, pooled 30/44 p=0.13)",
+ "H2 R3>R2": "FAIL (mean +0.40, pooled 25/23 p=0.885)",
+ "H3 |Rk-VOTE(k-1)|<=5": "PASS (mean 3.50 over 8)"
+}
