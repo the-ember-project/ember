@@ -1,0 +1,56 @@
+{
+ "tracking_shuffled_objects_five_objects": {
+  "n": 250,
+  "greedy": 0.436,
+  "vote": 0.54,
+  "sample": 0.279,
+  "unmatched": 0.368,
+  "noexec": 0.20177777777777778,
+  "cap": 0.006222222222222222
+ },
+ "reasoning_about_colored_objects": {
+  "n": 250,
+  "greedy": 0.6,
+  "vote": 0.728,
+  "sample": 0.4695,
+  "unmatched": 0.16533333333333333,
+  "noexec": 0.09911111111111111,
+  "cap": 0.0013333333333333333
+ },
+ "logical_deduction_five_objects": {
+  "n": 250,
+  "greedy": 0.204,
+  "vote": 0.236,
+  "sample": 0.101,
+  "unmatched": 0.5617777777777778,
+  "noexec": 0.27111111111111114,
+  "cap": 0.030666666666666665
+ },
+ "temporal_sequences": {
+  "n": 250,
+  "greedy": 0.044,
+  "vote": 0.184,
+  "sample": 0.0465,
+  "unmatched": 0.8004444444444444,
+  "noexec": 0.4688888888888889,
+  "cap": 0.09422222222222222
+ },
+ "navigate": {
+  "n": 250,
+  "greedy": 0.744,
+  "vote": 0.68,
+  "sample": 0.5205,
+  "unmatched": 0.17155555555555554,
+  "noexec": 0.12177777777777778,
+  "cap": 0.008
+ },
+ "boolean_expressions": {
+  "n": 250,
+  "greedy": 0.672,
+  "vote": 0.8,
+  "sample": 0.613,
+  "unmatched": 0.12755555555555556,
+  "noexec": 0.08977777777777778,
+  "cap": 0.0035555555555555557
+ }
+}

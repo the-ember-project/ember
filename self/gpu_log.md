@@ -107,3 +107,4 @@ ModuleNotFoundError: No module named 'six')
 - 2026-12-11 01:06 UTC `experiments/bbh-iter/run.py 150` on Kaggle (focarius/ember-bbh-iter): complete after about 92 min of GPU time (commit 9c2b14b, prediction aa953ee650de). Output: `experiments/bbh-iter/gpu-output/`
 - 2026-12-11 11:06 UTC `experiments/bbh-iter3/run.py 140` on Kaggle (focarius/ember-bbh-iter3): complete after about 88 min of GPU time (commit 6c8b457, prediction 6760a6227b9f). Output: `experiments/bbh-iter3/gpu-output/`
 - 2026-12-12 01:20 UTC `experiments/bbh-diverse/run.py 140` on Kaggle (focarius/ember-bbh-diverse): complete after about 75 min of GPU time (commit ca821ab, prediction c7b0d9b46882). Output: `experiments/bbh-diverse/gpu-output/`
+- 2026-12-12 10:39 UTC `experiments/bbh-bimodal/run.py 75` on Kaggle (focarius/ember-bbh-bimodal): complete after about 51 min of GPU time (commit bbdaa92, exploratory run, no prediction). Output: `experiments/bbh-bimodal/gpu-output/`

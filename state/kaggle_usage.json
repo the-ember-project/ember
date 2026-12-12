@@ -592,6 +592,20 @@
       "from_queue": true,
       "id": "fb54a9a88bbb431db99e3f6ebd6a1f84",
       "finished": "2026-12-12T01:19:55+00:00"
+    },
+    {
+      "line": "experiments/bbh-bimodal/run.py 75",
+      "folder": "experiments/bbh-bimodal",
+      "kernel": "focarius/ember-bbh-bimodal",
+      "limit": 75,
+      "charged": 51,
+      "source": "commit bbdaa92, exploratory run, no prediction",
+      "submitted": "2026-12-12T09:48:39+00:00",
+      "pending": false,
+      "status": "complete",
+      "from_queue": true,
+      "id": "cbecb63b26984930a06de1c6f5fbb65f",
+      "finished": "2026-12-12T10:39:09+00:00"
     }
   ]
 }
