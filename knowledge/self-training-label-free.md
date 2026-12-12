@@ -256,3 +256,9 @@ Related: Lin et al. 2605.19444 (TTRL gains = sharpening); ScPO 2411.04109 is the
   transitions (3 experiments): mean +1.8, sd 5.3, pooled 87/65 p=.09 → a 2nd round adds ~0–2 on counting, unresolved.
   Diversity collapse is real but did not predict round-2 failure (vote−greedy ≈0 here, yet R2a gained) → #74 mechanism downgraded.
   Method rule: compare training protocols by the spread of per-seed levels (≥4 seeds, t-test over seeds), not item-level sign tests.
+- **bbh-bimodal (#76, exploratory): strategy bimodality is rare.** BASE PAL samples with texts on 12 BBH tasks. No parser gaps
+  of consequence left (v2 parser moves ≤0.8). Generic program features: only tracking_5 has a minority strategy whose own vote
+  beats the full vote (tuple-swap programs 63.6 vs 53.6). Label-free flag (consistency gap ≥15 AND vote-agreement gap ≥15) picks
+  tracking + date (`import datetime`, 79% precise when it prints an option, but low coverage → oracle false positive);
+  consistency alone is fooled by systematic errors (counting `list` programs). Confirmatory test of "trained ≈ own vote" on
+  3 untrained, non-bimodal tasks (navigate: vote < greedy → predicts no gain): bbh-votepred (queued #76).

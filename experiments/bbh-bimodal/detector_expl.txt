@@ -1,0 +1,91 @@
+
+== boolean_expressions n=250 chance~50 | strict greedy 67.2 vote 80.0 unm 12.8 | v2 greedy 67.2 vote 80.0 unm 12.8
+   sample acc 61.3; feature: share | acc f=1 / f=0 | cons f=1 / f=0 | vote-agree f=1 / f=0
+
+== date_understanding n=250 chance~17 | strict greedy 11.2 vote 42.8 unm 83.2 | v2 greedy 11.6 vote 43.6 unm 82.5
+   sample acc 12.1; feature: share | acc f=1 / f=0 | cons f=1 / f=0 | vote-agree f=1 / f=0
+   cond      0.19 |   9.0 /  12.8 |   1.5 /   4.4 |  11.2 /  16.4
+   import    0.27 |  24.8 /   7.4 |  18.8 /   1.5 |  30.6 /   9.8
+   label-free pick (minority side, max consistency gap): import=1 share 0.27 cons_gap +17.3 | oracle: its sample acc 24.8 vs vote 43.6 (-18.8)
+
+== logical_deduction_five_objects n=250 chance~20 | strict greedy 20.4 vote 23.6 unm 56.2 | v2 greedy 20.4 vote 24.0 unm 55.6
+   sample acc 10.4; feature: share | acc f=1 / f=0 | cons f=1 / f=0 | vote-agree f=1 / f=0
+   dict      0.32 |  10.1 /  10.6 |   3.0 /   4.9 |  20.8 /  24.4
+   list      0.60 |  10.2 /  10.9 |   3.7 /   6.3 |  21.6 /  25.6
+   loop      0.21 |   7.8 /  11.2 |   2.0 /   5.7 |  15.8 /  25.2
+   cond      0.42 |  10.1 /  10.7 |   3.8 /   4.8 |  23.3 /  23.1
+   printlit  0.32 |  12.2 /   9.6 |   7.1 /   3.3 |  29.1 /  20.5
+   manyprint 0.12 |  12.8 /  10.1 |   7.1 /   4.5 |  30.8 /  22.2
+   label-free pick (minority side, max consistency gap): printlit=1 share 0.32 cons_gap +3.8 | oracle: its sample acc 12.2 vs vote 24.0 (-11.8)
+
+== logical_deduction_three_objects n=250 chance~33 | strict greedy 20.8 vote 32.4 unm 46.7 | v2 greedy 20.8 vote 32.4 unm 46.0
+   sample acc 17.9; feature: share | acc f=1 / f=0 | cons f=1 / f=0 | vote-agree f=1 / f=0
+   dict      0.16 |  16.4 /  18.2 |   6.2 /  10.3 |  30.3 /  31.7
+   list      0.38 |  15.2 /  19.6 |   6.6 /  11.1 |  27.3 /  34.1
+   cond      0.54 |  20.8 /  14.6 |  13.9 /   7.1 |  36.6 /  25.5
+   printlit  0.41 |  19.2 /  17.1 |  15.0 /   8.1 |  37.6 /  27.3
+   manyprint 0.21 |  22.0 /  16.9 |  17.5 /   8.9 |  41.6 /  28.8
+   label-free pick (minority side, max consistency gap): manyprint=1 share 0.21 cons_gap +8.6 | oracle: its sample acc 22.0 vs vote 32.4 (-10.4)
+
+== multistep_arithmetic_two n=250 chance~50 | strict greedy 91.2 vote 98.0 unm 3.2 | v2 greedy 91.2 vote 98.0 unm 3.2
+   sample acc 71.2; feature: share | acc f=1 / f=0 | cons f=1 / f=0 | vote-agree f=1 / f=0
+
+== navigate n=250 chance~50 | strict greedy 74.4 vote 68.0 unm 17.2 | v2 greedy 74.4 vote 68.0 unm 17.2
+   sample acc 52.0; feature: share | acc f=1 / f=0 | cons f=1 / f=0 | vote-agree f=1 / f=0
+   list      0.19 |  49.3 /  52.7 |  41.0 /  47.2 |  60.5 /  65.8
+   loop      0.39 |  41.8 /  58.6 |  34.0 /  52.7 |  55.3 /  70.9
+   cond      0.50 |  46.2 /  58.0 |  39.1 /  51.0 |  58.7 /  71.1
+   printlit  0.78 |  55.4 /  40.4 |  50.8 /  25.6 |  69.3 /  49.2
+   label-free pick (minority side, max consistency gap): cond=0 share 0.50 cons_gap +11.9 | oracle: its sample acc 58.0 vs vote 68.0 (-10.0)
+
+== object_counting n=250 chance~50 | strict greedy 62.8 vote 73.6 unm 8.2 | v2 greedy 62.8 vote 73.6 unm 8.2
+   sample acc 56.2; feature: share | acc f=1 / f=0 | cons f=1 / f=0 | vote-agree f=1 / f=0
+   list      0.17 |  29.7 /  61.6 |  74.1 /  54.9 |  53.8 /  70.5
+   label-free pick (minority side, max consistency gap): list=1 share 0.17 cons_gap +19.2 | oracle: its sample acc 29.7 vs vote 73.6 (-43.9)
+
+== penguins_in_a_table n=146 chance~20 | strict greedy 82.2 vote 89.7 unm 21.4 | v2 greedy 82.2 vote 89.7 unm 19.2
+   sample acc 66.3; feature: share | acc f=1 / f=0 | cons f=1 / f=0 | vote-agree f=1 / f=0
+   dict      0.19 |  65.0 /  66.6 |  57.4 /  50.9 |  67.7 /  69.5
+   list      0.83 |  67.9 /  58.2 |  52.5 /  39.5 |  71.1 /  59.7
+   loop      0.27 |  57.6 /  69.4 |  40.3 /  54.6 |  60.2 /  72.5
+   cond      0.26 |  52.8 /  71.1 |  32.7 /  58.0 |  54.7 /  74.3
+   func      0.12 |  60.6 /  67.1 |  40.3 /  52.4 |  62.7 /  70.1
+   printlit  0.20 |  55.1 /  69.1 |  38.3 /  53.1 |  60.2 /  71.5
+   label-free pick (minority side, max consistency gap): dict=1 share 0.19 cons_gap +6.5 | oracle: its sample acc 65.0 vs vote 89.7 (-24.7)
+
+== reasoning_about_colored_objects n=250 chance~6 | strict greedy 60.0 vote 72.8 unm 16.5 | v2 greedy 60.0 vote 72.8 unm 16.5
+   sample acc 47.0; feature: share | acc f=1 / f=0 | cons f=1 / f=0 | vote-agree f=1 / f=0
+   dict      0.16 |  39.2 /  48.5 |  26.7 /  32.6 |  43.0 /  53.7
+   list      0.51 |  53.0 /  40.7 |  32.9 /  24.4 |  55.5 /  48.3
+   loop      0.14 |  33.5 /  49.2 |  14.5 /  31.8 |  38.1 /  54.2
+   cond      0.25 |  43.7 /  48.1 |  26.5 /  32.4 |  46.3 /  53.9
+   printlit  0.16 |  40.1 /  48.4 |  24.0 /  32.5 |  43.8 /  53.6
+   label-free pick (minority side, max consistency gap): list=1 share 0.51 cons_gap +8.5 | oracle: its sample acc 53.0 vs vote 72.8 (-19.8)
+
+== temporal_sequences n=250 chance~25 | strict greedy 4.4 vote 18.4 unm 80.0 | v2 greedy 4.4 vote 18.4 unm 80.0
+   sample acc 4.7; feature: share | acc f=1 / f=0 | cons f=1 / f=0 | vote-agree f=1 / f=0
+   dict      0.39 |   3.3 /   5.5 |   0.4 /   1.4 |   8.9 /  16.7
+   list      0.44 |   3.0 /   5.9 |   0.4 /   1.8 |  10.8 /  15.9
+   loop      0.52 |   3.3 /   6.2 |   0.8 /   2.5 |   9.2 /  18.5
+   cond      0.82 |   4.8 /   4.1 |   1.3 /   2.5 |  13.6 /  13.8
+   func      0.17 |   2.1 /   5.2 |   0.2 /   1.3 |  11.1 /  14.2
+   printlit  0.58 |   5.6 /   3.4 |   1.4 /   0.8 |  15.2 /  11.4
+   manyprint 0.19 |   8.8 /   3.7 |   2.8 /   0.8 |  21.9 /  11.8
+   label-free pick (minority side, max consistency gap): manyprint=1 share 0.19 cons_gap +2.0 | oracle: its sample acc 8.8 vs vote 18.4 (-9.6)
+
+== tracking_shuffled_objects_five_objects n=250 chance~20 | strict greedy 43.6 vote 54.0 unm 36.8 | v2 greedy 43.6 vote 53.6 unm 35.9
+   sample acc 28.3; feature: share | acc f=1 / f=0 | cons f=1 / f=0 | vote-agree f=1 / f=0
+   swap      0.45 |  47.2 /  12.8 |  28.3 /   8.8 |  48.3 /  25.2
+   dict      0.60 |  30.9 /  24.4 |  16.6 /  12.9 |  37.1 /  33.3
+   list      0.25 |  29.9 /  27.8 |  14.4 /  15.0 |  33.5 /  36.3
+   loop      0.18 |  40.2 /  25.7 |  18.8 /  12.7 |  40.7 /  34.5
+   func      0.13 |  31.0 /  27.9 |  14.3 /  14.0 |  32.9 /  36.0
+   printlit  0.13 |  17.9 /  29.9 |   6.5 /  14.2 |  29.0 /  36.6
+   label-free pick (minority side, max consistency gap): swap=1 share 0.45 cons_gap +19.5 | oracle: its sample acc 47.2 vs vote 53.6 (-6.4)
+
+== web_of_lies n=250 chance~50 | strict greedy 50.4 vote 56.8 unm 25.8 | v2 greedy 50.4 vote 56.0 unm 24.6
+   sample acc 39.2; feature: share | acc f=1 / f=0 | cons f=1 / f=0 | vote-agree f=1 / f=0
+   cond      0.50 |  35.7 /  42.8 |  22.4 /  30.2 |  46.0 /  51.7
+   func      0.11 |  30.7 /  40.3 |  18.5 /  28.1 |  42.8 /  49.6
+   printlit  0.76 |  42.3 /  29.9 |  30.6 /  16.4 |  51.8 /  40.1
+   label-free pick (minority side, max consistency gap): cond=0 share 0.50 cons_gap +7.7 | oracle: its sample acc 42.8 vs vote 56.0 (-13.2)

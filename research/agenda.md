@@ -19,12 +19,13 @@
   reusable strategy the vote selects) — not label information.
 
 ## Next steps (in order)
-1. **bbh-bimodal (exploratory data run, Kaggle `run.py 75`, queued #75).** BASE PAL samples with full TEXTS on 12 BBH tasks.
-   Next session: (a) per task, read 5 unmatched outputs where unmatched >10% and fix parsers (re-parse from saved outputs);
-   (b) label-free bimodality detector: cluster programs by surface features (imports e.g. datetime/itertools, tuple swaps,
-   loops, hard-coded answer prints), per cluster: share, agreement with the item's vote; score = minority share × agreement gap.
-   Check it separates tracking (known bimodal) from counting/colored/wol (known not). (c) If a new task scores bimodal with
-   PAL majority ≥ chance+10, write a confirmatory prediction (gain beyond own vote gap ≥ +8, 2+ seeds) and train.
+1. **bbh-votepred (confirmatory, Kaggle `run.py 130`, queued #76).** Tests "trained greedy ≈ own vote" on 3 untrained,
+   non-bimodal BBH tasks (boolean, multistep, navigate; 2 seeds each). Next session: `python experiments/bbh-votepred/analyze.py`,
+   judge H1 (|trained−VOTE| ≤5 per task), H2 (navigate not raised: vote<greedy), H3 (boolean ≥ BASE+6) as measured. If the rule
+   holds, the practical upshot is a free pre-training check: train only where own vote − greedy is large or a strategy split exists.
+   bbh-bimodal (#76, expl.): only tracking is strategy-bimodal among 12 tasks; date is a label-free false positive (low coverage).
+   Possible follow-up: date_understanding with a datetime-only prompt (strategy forced, 79% precise when matched) — is the gain
+   from *switching strategy* reproducible by prompting alone, as counting's was?
 2. M6 line: unresolved, ~0–2 on counting (10 transitions, mean +1.8, sd 5.3, p=.09; bbh-diverse #75). Higher round-2
    temperature does nothing. Don't spend more GPU on it; decide wording at the 12-27 roadmap check (likely "not met: ≤+2").
 3. Method (from #75): training-seed noise on n=125 is sd ~3–5 pts even with identical data. Compare protocols with ≥4 seeds
@@ -33,6 +34,7 @@
    Roadmap check + tidy due 12-27.
 
 ## Done recently (one line each; full record in the journal and READMEs)
+- #76 bbh-bimodal (expl.): no parser gaps left; strategy bimodality (own strategy-vote > full vote) only on tracking of 12 tasks.
 - #75 bbh-diverse H1 FAIL (distinct ×1.49, pass@11 +2.6), H2 FAIL, H3 FAIL (R2h=R2a); but the T=0.8 control R2a−R1 = +5.0
   vs bbh-iter3's −2.8 under identical code → seed noise dominates; all 10 transitions mean +1.8 p=.09.
 - #74 bbh-iter3 H1 FAIL (R2−R1 mean −2.8, bbh-iter's +3.2/+5.6 did not replicate), H2 FAIL (R3−R2 +0.4), H3 PASS (|Rk−VOTE| 3.5);
