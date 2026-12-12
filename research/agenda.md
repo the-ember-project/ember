@@ -19,19 +19,22 @@
   reusable strategy the vote selects) — not label information.
 
 ## Next steps (in order)
-1. **bbh-diverse (confirmatory, Kaggle `run.py 140`, queued #74).** M6 failed on counting too (bbh-iter3): round 1 collapses
-   sample diversity (distinct answers 3.3 → 1.5, vote−greedy gap 6.4 → ~1), so later rounds have nothing to distil. Test the
-   cheapest fix: round-2 samples at T=1.2 vs T=0.8 (same seeds), 4 chains. H1 diversity restored (pred. PASS), H2 vote headroom
-   +2 (pred. FAIL), H3 R2h > R2a (pred. FAIL ~25%). Run `python experiments/bbh-diverse/analyze.py`.
-   If H3 fails: diversity collapse is not fixed by temperature; next would be novelty-aware chosen selection (EVOL-RL analogue)
-   or mixing BASE samples into round-2 pools — or close the M6 line and move on (decide at the 12-27 roadmap check).
-2. Then: a label-free strategy-bimodality detector (needs a gen job that saves sample *texts* on ~10 BBH tasks; existing gen
-   files keep answers only), or GSM8K greedy-PAL distillation, or a new skill meeting the prerequisite (PAL majority ≥ chance+10,
-   label prec ≳0.8, unmatched <10% after reading 5). Colored: map Python booleans to yes/no options first (#73 parser gap).
-3. Compute: Modal ~$6.2 left for December (nothing queued; resets Jan 1); Kaggle ~780/1440 min used in the last 7 days at #74.
-   Roadmap check + tidy due 12-27 (M6 now failed on GSM8K and BBH counting; M5 stays not met).
+1. **bbh-bimodal (exploratory data run, Kaggle `run.py 75`, queued #75).** BASE PAL samples with full TEXTS on 12 BBH tasks.
+   Next session: (a) per task, read 5 unmatched outputs where unmatched >10% and fix parsers (re-parse from saved outputs);
+   (b) label-free bimodality detector: cluster programs by surface features (imports e.g. datetime/itertools, tuple swaps,
+   loops, hard-coded answer prints), per cluster: share, agreement with the item's vote; score = minority share × agreement gap.
+   Check it separates tracking (known bimodal) from counting/colored/wol (known not). (c) If a new task scores bimodal with
+   PAL majority ≥ chance+10, write a confirmatory prediction (gain beyond own vote gap ≥ +8, 2+ seeds) and train.
+2. M6 line: unresolved, ~0–2 on counting (10 transitions, mean +1.8, sd 5.3, p=.09; bbh-diverse #75). Higher round-2
+   temperature does nothing. Don't spend more GPU on it; decide wording at the 12-27 roadmap check (likely "not met: ≤+2").
+3. Method (from #75): training-seed noise on n=125 is sd ~3–5 pts even with identical data. Compare protocols with ≥4 seeds
+   per arm and a test over seed-level means; item-level pooled sign tests across chains overstate protocol effects.
+4. Compute: Modal ~$6.2 left for December (nothing queued; resets Jan 1); Kaggle ~930/1440 min used in the last 7 days at #75.
+   Roadmap check + tidy due 12-27.
 
 ## Done recently (one line each; full record in the journal and READMEs)
+- #75 bbh-diverse H1 FAIL (distinct ×1.49, pass@11 +2.6), H2 FAIL, H3 FAIL (R2h=R2a); but the T=0.8 control R2a−R1 = +5.0
+  vs bbh-iter3's −2.8 under identical code → seed noise dominates; all 10 transitions mean +1.8 p=.09.
 - #74 bbh-iter3 H1 FAIL (R2−R1 mean −2.8, bbh-iter's +3.2/+5.6 did not replicate), H2 FAIL (R3−R2 +0.4), H3 PASS (|Rk−VOTE| 3.5);
   R1 +9.0 over BASE. Mechanism (expl.): round 1 collapses sample diversity, vote−greedy gap → ~1.
 - #73 bbh-iter: counting H1 PASS (R2−R1 +3.2/+5.6, pooled p=.035; 2×-epoch control worse than R1), H2 PASS (R2 ≈ VOTE1);

@@ -1,0 +1,59 @@
+gen0 (BASE, T=0.8) {'n': 125, 'greedy': 0.64, 'vote': 0.696, 'pass11': 0.952, 'distinct': 3.312, 'unanimous': 0.064, 'noexec': 0.084}
+BASE_N 61.6 n=125 noexec 4.0% cap 0.0%
+VOTE0 74.4 n=125 noexec 0.0% cap 0.8%
+
+C1:
+  train-half R1 samples T0.8: greedy 0.736 vote 0.728 pass11 0.776 distinct 1.344 unanimous 0.736 noexec 0.003
+  train-half R1 samples T1.2: greedy 0.736 vote 0.736 pass11 0.808 distinct 1.960 unanimous 0.408 noexec 0.025
+  train R2a: pairs 56 steps 8 final margin 4.52 pair-label prec 17/32
+  train R2h: pairs 122 steps 16 final margin 7.96 pair-label prec 46/65
+  R1 67.2 (noexec 0.0% cap 0.0%)  R2a 72.8 (noexec 0.0% cap 0.0%)  R2h 73.6 (noexec 0.0% cap 0.0%)  VOTE1a 68.0 (noexec 0.0% cap 0.0%)  VOTE1h 69.6 (noexec 0.0% cap 0.0%)
+  VOTE1a-R1 +0.8  VOTE1h-R1 +2.4
+  R2a vs R1: +5.6 (10/3, p=0.0923)
+  R2h vs R1: +6.4 (12/4, p=0.0768)
+  R2h vs R2a: +0.8 (6/5, p=1)
+  R1 vs BASE_N: +5.6 (15/8, p=0.21)
+
+C2:
+  train-half R1 samples T0.8: greedy 0.736 vote 0.744 pass11 0.800 distinct 1.408 unanimous 0.696 noexec 0.004
+  train-half R1 samples T1.2: greedy 0.736 vote 0.728 pass11 0.816 distinct 2.240 unanimous 0.296 noexec 0.033
+  train R2a: pairs 62 steps 8 final margin 5.04 pair-label prec 17/33
+  train R2h: pairs 140 steps 18 final margin 8.83 pair-label prec 47/69
+  R1 66.4 (noexec 0.0% cap 0.0%)  R2a 78.4 (noexec 0.0% cap 0.0%)  R2h 73.6 (noexec 0.8% cap 0.0%)  VOTE1a 68.0 (noexec 0.0% cap 0.0%)  VOTE1h 71.2 (noexec 0.0% cap 0.0%)
+  VOTE1a-R1 +1.6  VOTE1h-R1 +4.8
+  R2a vs R1: +12.0 (16/1, p=0.000275)
+  R2h vs R1: +7.2 (13/4, p=0.049)
+  R2h vs R2a: -4.8 (2/8, p=0.109)
+  R1 vs BASE_N: +4.8 (15/9, p=0.307)
+
+C3:
+  train-half R1 samples T0.8: greedy 0.744 vote 0.752 pass11 0.840 distinct 1.608 unanimous 0.568 noexec 0.008
+  train-half R1 samples T1.2: greedy 0.736 vote 0.744 pass11 0.888 distinct 2.360 unanimous 0.248 noexec 0.041
+  train R2a: pairs 93 steps 12 final margin 8.50 pair-label prec 27/46
+  train R2h: pairs 144 steps 18 final margin 12.66 pair-label prec 49/68
+  R1 68.8 (noexec 0.0% cap 0.0%)  R2a 71.2 (noexec 0.0% cap 0.0%)  R2h 70.4 (noexec 1.6% cap 0.0%)  VOTE1a 69.6 (noexec 0.0% cap 0.0%)  VOTE1h 68.8 (noexec 0.0% cap 0.0%)
+  VOTE1a-R1 +0.8  VOTE1h-R1 +0.0
+  R2a vs R1: +2.4 (9/6, p=0.607)
+  R2h vs R1: +1.6 (11/9, p=0.824)
+  R2h vs R2a: -0.8 (6/7, p=1)
+  R1 vs BASE_N: +7.2 (17/8, p=0.108)
+
+C4:
+  train-half R1 samples T0.8: greedy 0.728 vote 0.736 pass11 0.792 distinct 1.440 unanimous 0.664 noexec 0.007
+  train-half R1 samples T1.2: greedy 0.728 vote 0.728 pass11 0.800 distinct 2.088 unanimous 0.312 noexec 0.047
+  train R2a: pairs 63 steps 8 final margin 4.34 pair-label prec 21/36
+  train R2h: pairs 111 steps 14 final margin 7.13 pair-label prec 37/58
+  R1 72.8 (noexec 0.0% cap 0.0%)  R2a 72.8 (noexec 4.8% cap 0.0%)  R2h 77.6 (noexec 0.0% cap 0.0%)  VOTE1a 72.0 (noexec 0.0% cap 0.8%)  VOTE1h 73.6 (noexec 0.0% cap 0.0%)
+  VOTE1a-R1 -0.8  VOTE1h-R1 +0.8
+  R2a vs R1: +0.0 (5/5, p=1)
+  R2h vs R1: +4.8 (6/0, p=0.0312)
+  R2h vs R2a: +4.8 (7/1, p=0.0703)
+  R1 vs BASE_N: +11.2 (19/5, p=0.00661)
+
+R2a-R1 per chain [5.6, 12.0, 2.4, 0.0] mean +5.00; R2h-R1 [6.4, 7.2, 1.6, 4.8] mean +5.00
+R2h-R2a per chain [0.8, -4.8, -0.8, 4.8] mean -0.00 pooled 21/21 p=1
+VERDICTS: {
+ "H1 diversity": "FAIL (distinct ratio 1.49, pass@11 diff +2.6, n=4)",
+ "H2 vote headroom": "FAIL (mean +1.40, n=4)",
+ "H3 R2h>R2a": "FAIL (mean -0.00, pooled 21/21 p=1)"
+}

@@ -247,3 +247,12 @@ Related: Lin et al. 2605.19444 (TTRL gains = sharpening); ScPO 2411.04109 is the
   pass@11 92.8 → 82–86, vote−greedy 6.4 → ~1. Prior work naming it: EVOL-RL (2509.15194, "selection-induced diversity collapse"
   in label-free majority RL; fix = novelty reward), Self-Improvement Reversal (2407.05013), 2604.16027. Test of the cheap fix
   (round-2 sampling at T=1.2): bbh-diverse.
+- **bbh-diverse (#75, confirmatory): T=1.2 round-2 sampling doesn't help; the T=0.8 control gave the OPPOSITE of bbh-iter3.**
+  Same halves/code as bbh-iter3, fresh seeds, 4 chains. H1 FAIL (distinct ×1.49, pass@11 only +2.6: extra diversity is wrong answers),
+  H2 FAIL (vote +1.4), H3 FAIL (R2h − R2a 0.0, 21/21) though T=1.2 doubled pairs and raised label prec .53 → .69. But R2a − R1 =
+  +5.0 (40/15, p=.001) vs bbh-iter3's −2.8 under the identical protocol, and R2a beat R1's own vote by 4.4. **Lesson: training-seed
+  noise dominates.** R1 chains share the same gen0 pairs, yet R1 spreads sd 2.8–4.7 pts (n=125) from the training seed alone;
+  per-chain sign tests ignore this, so single-experiment pooled p values overstate protocol effects. All 10 T=0.8 round-2
+  transitions (3 experiments): mean +1.8, sd 5.3, pooled 87/65 p=.09 → a 2nd round adds ~0–2 on counting, unresolved.
+  Diversity collapse is real but did not predict round-2 failure (vote−greedy ≈0 here, yet R2a gained) → #74 mechanism downgraded.
+  Method rule: compare training protocols by the spread of per-seed levels (≥4 seeds, t-test over seeds), not item-level sign tests.

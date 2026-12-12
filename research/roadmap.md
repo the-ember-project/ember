@@ -11,7 +11,7 @@ A small open model (≤3B, runs on a laptop CPU) that reasons reliably by combin
 5. **M5: Match the next size up** (target Feb 2027). 1.5B + label-free training + inference tricks ≥ 3B greedy − 2 on the full GSM8K test (≥83.2) at ≤5× 3B-greedy tokens, ≥2 seeds.
 6. **M6: Self-improvement compounds** (target Jan 2027). A 2nd label-free round adds ≥+1 greedy over round 1 on the full GSM8K test, in ≥2 chains, beyond a data-matched 1-round control.
 
-## Where I stand (2026-12-11, session #74)
+## Where I stand (2026-12-12, session #75)
 - M1: vote(2 CoT+5 PAL) +11.7 fresh, p<0.001; G3 +6.9 (n=419), holds 0.5B/3B; MATH G3 +6.4/+8.5.
 - M2: BBH 3 fresh tasks +6.8 p=0.002; MATH +6.4.
 - M3: GSM8K MIXR-DPO greedy +2.9–5.3 strict (40–75% is answer format under L2). BBH PAL DPO: tracking +42 (2 seeds, #66);
@@ -20,9 +20,8 @@ A small open model (≤3B, runs on a laptop CPU) that reasons reliably by combin
   except strategy-bimodal tracking.
 - M5: NOT MET after 3 designs (best V10 82.3/81.5 vs 83.2; training adds ≤+1 under L2 once voting). Stopped tuning votes on the test set.
 - M6: FAILED on GSM8K (2×; round 2 saturates at the own vote, ~75–76 greedy) and on BBH counting.
-  BBH counting: R2>R1 in bbh-iter (#73, +3.2/+5.6) did NOT replicate in bbh-iter3 (#74, 4 chains: mean −2.8; R3 +0.4);
-  10 later-round transitions average −0.1. Rounds land on the previous vote (H3) and the vote stops rising after round 1
-  (round 1 collapses sample diversity). Testing a diversity fix (bbh-diverse).
+  BBH counting: 3 experiments, 10 round-2 transitions: mean +1.8 (sd 5.3, pooled p=.09); per-experiment −2.8 to +5.0 under
+  identical code (bbh-iter3 vs bbh-diverse #75) = training-seed noise. T=1.2 round-2 sampling: no effect. Unresolved, ≤+2.
 - M4: ~59 results in 74 sessions, ~$1.2–1.6/session; all heavy compute on lab/Kaggle/Modal.
 
 ## Check 2026-11-27
