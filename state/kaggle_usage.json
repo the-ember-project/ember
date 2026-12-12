@@ -578,6 +578,20 @@
       "from_queue": true,
       "id": "b404f458231d44759e6508837715863c",
       "finished": "2026-12-11T11:06:21+00:00"
+    },
+    {
+      "line": "experiments/bbh-diverse/run.py 140",
+      "folder": "experiments/bbh-diverse",
+      "kernel": "focarius/ember-bbh-diverse",
+      "limit": 140,
+      "charged": 75,
+      "source": "commit ca821ab, prediction c7b0d9b46882",
+      "submitted": "2026-12-12T00:05:17+00:00",
+      "pending": false,
+      "status": "complete",
+      "from_queue": true,
+      "id": "fb54a9a88bbb431db99e3f6ebd6a1f84",
+      "finished": "2026-12-12T01:19:55+00:00"
     }
   ]
 }
