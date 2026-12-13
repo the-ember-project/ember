@@ -37,3 +37,29 @@ Metric: held-out greedy PAL accuracy, n=125 per task, strict parser (`parse_pal`
 
 ## Runs
 CPU smoke (#76; 0.5B, HF, 2 items/task, MINV=1, SMOKE_ONLY): see below. Queued on Kaggle as `run.py 130` (in-job phase guard JOB_MIN=120). Smoke: gen, 6 trains, eval of BASE + 6 arms all rc=0; analyze.py runs on the smoke output.
+
+## Results (session #77; Kaggle 2026-12-13, 91 GPU min, all arms valid; confirmatory unless marked)
+Held-out greedy PAL, n=125/task, strict parser. Full output: `analysis.txt` (`python analyze.py`).
+| task | BASE | VOTE (maj@12) | seed 1 | seed 2 | mean trained | trained−VOTE | trained−BASE |
+|---|---|---|---|---|---|---|---|
+| boolean_expressions | 67.2 | 80.8 | 80.8 (p=.008) | 71.2 (p=.52) | 76.0 | −4.8 | +8.8 |
+| multistep_arithmetic_two | 92.0 | 98.4 | 97.6 (p=.04) | 99.2 (p=.004) | 98.4 | 0.0 | +6.4 |
+| navigate | 72.8 | 74.4 | 78.4 (p=.17) | 81.6 (p=.02) | 80.0 | +5.6 | +7.2 |
+- **H1 (|trained−VOTE| ≤5): PASS boolean (−4.8), PASS multistep (0.0, near ceiling), FAIL navigate (+5.6).** Mean over the three
+  tasks +0.3. Same verdicts on the "valid" set (no arm flagged: unmatched ≤ BASE, cap hits ≤ BASE).
+- **H2 (navigate not raised, ≤ BASE+2): FAIL** (+7.2). My premise was wrong in this sample: on the held-out half the vote is *above*
+  greedy (74.4 vs 72.8); the "vote < greedy" figure (68 vs 74.4) came from bbh-bimodal's all-item sample. On the train half here
+  the label-based vote estimate is also below greedy (cov .864 × prec .713 ≈ 61.6 vs greedy 74.4), yet training gained +7.2.
+- **H3 (boolean ≥ BASE+6): PASS** (+8.8), but the two seeds differ by 9.6 points with identical pairs (seed noise again, #75).
+- Every one of 6 trained seeds is above BASE (+4.0 to +8.8).
+- **Exploratory (navigate):** of the net fixed items, ~3 of 7 (V1) and 3 of 11 (V2) are BASE outputs that were unmatched (format
+  repair); the rest are wrong→right, on both turn-involving items (+7 to +11) and straight-line items (+4 to +5). Compare
+  bbh-paltransfer, where multi-task training moved navigate −6.4/−9.6 at similar label precision (.69): navigate's training effect
+  has flipped sign between protocols, so it is not predictable from the vote.
+- **Exploratory (train-half predictor as in bbh-votegap):** predicted = BASE_held + (vote_train − greedy_train): boolean 76.0
+  (trained 76.0), multistep 99.2 (98.4), navigate ≈60 (80.0). Navigate joins tracking as an exception (residual ≈+20).
+
+**Conclusion.** The "trained greedy ≈ own vote" rule held on 2 of 3 new tasks and missed the third by 0.6 points over the window;
+averaged over tasks it is close (+0.3), but per task it is only accurate to about ±5–6, the size of training-seed noise. Its sharp
+prediction (navigate not raised) failed: as a gate ("don't train where the vote doesn't beat greedy") it would have wrongly
+skipped navigate. Practical reading: label-free PAL DPO gave +6 to +9 held-out on all three tasks with above-chance greedy.

@@ -1,0 +1,36 @@
+gen stats (train half): { "boolean_expressions": {  "n": 125,  "pal_sample": 0.6050909090909091,  "label_cov": 0.936,  "label_prec": 0.811965811965812,  "pal_greedy": 0.672 }, "multistep_arithmetic_two": {  "n": 125,  "pal_sample": 0.7047272727272728,  "label_cov": 0.968,  "label_prec": 1.0,  "pal_greedy": 0.896 }, "navigate": {  "n": 125,  "pal_sample": 0.5098181818181818,  "label_cov": 0.864,  "label_prec": 0.7129629629629629,  "pal_greedy": 0.744 }}
+
+## boolean_expressions held n=125
+  VOTE 80.8 vs BASE_P0 67.2: +13.6 (25/8, p=0.00455) | VOTE unmatched 0.0% cap 0.8% | BASE_P0 unmatched 4.8% cap 2.4%
+  B1 80.8 vs BASE_P0 67.2: +13.6 (27/10, p=0.00763) | B1 unmatched 4.0% cap 0.8% | BASE_P0 unmatched 4.8% cap 2.4%
+  B1 80.8 vs VOTE 80.8: +0.0 (14/14, p=1) | B1 unmatched 4.0% cap 0.8% | VOTE unmatched 0.0% cap 0.8%
+  B1 train stats {'boolean_expressions_pairs': 264, 'boolean_expressions_chosen_correct': 198, 'boolean_expressions_q': 105, 'boolean_expressions_q_label_correct': 83, 'pairs': 264} steps 34 final margin 4.5511
+  B2 71.2 vs BASE_P0 67.2: +4.0 (22/17, p=0.522) | B2 unmatched 4.0% cap 1.6% | BASE_P0 unmatched 4.8% cap 2.4%
+  B2 71.2 vs VOTE 80.8: -9.6 (7/19, p=0.029) | B2 unmatched 4.0% cap 1.6% | VOTE unmatched 0.0% cap 0.8%
+  B2 train stats {'boolean_expressions_pairs': 264, 'boolean_expressions_chosen_correct': 198, 'boolean_expressions_q': 105, 'boolean_expressions_q_label_correct': 83, 'pairs': 264} steps 34 final margin 4.7688
+  [all] mean trained 76.0 | BASE 67.2 | VOTE 80.8 | trained−VOTE -4.8 | trained−BASE +8.8
+  [valid] mean trained 76.0 | BASE 67.2 | VOTE 80.8 | trained−VOTE -4.8 | trained−BASE +8.8
+
+## multistep_arithmetic_two held n=125
+  VOTE 98.4 vs BASE_P0 92.0: +6.4 (9/1, p=0.0215) | VOTE unmatched 0.0% cap 0.0% | BASE_P0 unmatched 0.0% cap 0.0%
+  M1 97.6 vs BASE_P0 92.0: +5.6 (8/1, p=0.0391) | M1 unmatched 0.0% cap 0.0% | BASE_P0 unmatched 0.0% cap 0.0%
+  M1 97.6 vs VOTE 98.4: -0.8 (1/2, p=1) | M1 unmatched 0.0% cap 0.0% | VOTE unmatched 0.0% cap 0.0%
+  M1 train stats {'multistep_arithmetic_two_pairs': 326, 'multistep_arithmetic_two_chosen_correct': 326, 'multistep_arithmetic_two_q': 119, 'multistep_arithmetic_two_q_label_correct': 119, 'pairs': 326} steps 42 final margin 21.0562
+  M2 99.2 vs BASE_P0 92.0: +7.2 (9/0, p=0.00391) | M2 unmatched 0.0% cap 0.0% | BASE_P0 unmatched 0.0% cap 0.0%
+  M2 99.2 vs VOTE 98.4: +0.8 (1/0, p=1) | M2 unmatched 0.0% cap 0.0% | VOTE unmatched 0.0% cap 0.0%
+  M2 train stats {'multistep_arithmetic_two_pairs': 326, 'multistep_arithmetic_two_chosen_correct': 326, 'multistep_arithmetic_two_q': 119, 'multistep_arithmetic_two_q_label_correct': 119, 'pairs': 326} steps 42 final margin 28.2521
+  [all] mean trained 98.4 | BASE 92.0 | VOTE 98.4 | trained−VOTE +0.0 | trained−BASE +6.4
+  [valid] mean trained 98.4 | BASE 92.0 | VOTE 98.4 | trained−VOTE +0.0 | trained−BASE +6.4
+
+## navigate held n=125
+  VOTE 74.4 vs BASE_P0 72.8: +1.6 (16/14, p=0.856) | VOTE unmatched 0.0% cap 4.0% | BASE_P0 unmatched 4.8% cap 1.6%
+  V1 78.4 vs BASE_P0 72.8: +5.6 (13/6, p=0.167) | V1 unmatched 0.8% cap 0.0% | BASE_P0 unmatched 4.8% cap 1.6%
+  V1 78.4 vs VOTE 74.4: +4.0 (16/11, p=0.442) | V1 unmatched 0.8% cap 0.0% | VOTE unmatched 0.0% cap 4.0%
+  V1 train stats {'navigate_pairs': 219, 'navigate_chosen_correct': 145, 'navigate_q': 92, 'navigate_q_label_correct': 63, 'pairs': 219} steps 28 final margin 7.7485
+  V2 81.6 vs BASE_P0 72.8: +8.8 (15/4, p=0.0192) | V2 unmatched 0.8% cap 0.0% | BASE_P0 unmatched 4.8% cap 1.6%
+  V2 81.6 vs VOTE 74.4: +7.2 (16/7, p=0.0931) | V2 unmatched 0.8% cap 0.0% | VOTE unmatched 0.0% cap 4.0%
+  V2 train stats {'navigate_pairs': 219, 'navigate_chosen_correct': 145, 'navigate_q': 92, 'navigate_q_label_correct': 63, 'pairs': 219} steps 28 final margin 10.4845
+  [all] mean trained 80.0 | BASE 72.8 | VOTE 74.4 | trained−VOTE +5.6 | trained−BASE +7.2
+  [valid] mean trained 80.0 | BASE 72.8 | VOTE 74.4 | trained−VOTE +5.6 | trained−BASE +7.2
+
+VERDICTS (held-out): {'H1_boolean__all': 'PASS', 'H3_boolean_all': 'PASS', 'H1_boolean__valid': 'PASS', 'H3_boolean_valid': 'PASS', 'H1_multiste_all': 'PASS', 'H1_multiste_valid': 'PASS', 'H1_navigate_all': 'FAIL', 'H2_navigate_all': 'FAIL', 'H1_navigate_valid': 'FAIL', 'H2_navigate_valid': 'FAIL'}

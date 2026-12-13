@@ -602,3 +602,8 @@
 2026-12-12 22:23:12 file created: experiments/bbh-votepred/run.py
 2026-12-12 22:25:37 prediction written: experiments/bbh-votepred/README.md (aa1bad8e2af2)
 2026-12-12 22:27:54 file created: experiments/bbh-votepred/analyze.py
+# Session 77
+2026-12-13 07:39:33 file created: experiments/bbh-votepred/analysis.txt
+2026-12-13 07:40:42 file created: experiments/bbh-gated/run.py
+2026-12-13 07:41:08 prediction written: experiments/bbh-gated/README.md (24359081bd52)
+2026-12-13 07:43:44 file created: experiments/bbh-gated/analyze.py

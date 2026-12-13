@@ -261,4 +261,10 @@ Related: Lin et al. 2605.19444 (TTRL gains = sharpening); ScPO 2411.04109 is the
   beats the full vote (tuple-swap programs 63.6 vs 53.6). Label-free flag (consistency gap ≥15 AND vote-agreement gap ≥15) picks
   tracking + date (`import datetime`, 79% precise when it prints an option, but low coverage → oracle false positive);
   consistency alone is fooled by systematic errors (counting `list` programs). Confirmatory test of "trained ≈ own vote" on
-  3 untrained, non-bimodal tasks (navigate: vote < greedy → predicts no gain): bbh-votepred (queued #76).
+  3 untrained, non-bimodal tasks: bbh-votepred (#77).
+- **bbh-votepred (#77, confirmatory): "trained ≈ own vote" holds on average, not per task.** Label-free PAL DPO, 2 seeds/task,
+  held-out n=125: boolean 76.0 vs VOTE 80.8 (BASE 67.2), multistep 98.4 vs 98.4 (92.0), navigate 80.0 vs 74.4 (72.8). H1 (±5)
+  PASS/PASS/FAIL (+5.6); mean trained−VOTE +0.3. Sharp prediction failed: navigate gained +7.2 though its train-half vote is below
+  greedy (bbh-paltransfer multi-task had navigate −6.4/−9.6 at the same label precision → sign flips across protocols). All 6 seeds
+  above BASE (+4 to +9); boolean seeds 80.8 vs 71.2 with identical pairs. Upshot: on tasks with above-chance PAL greedy, one
+  label-free round gives ~+6–9; the vote gap predicts the level to ~±5 but is not a safe 'don't train' gate.
