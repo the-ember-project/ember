@@ -1,0 +1,26 @@
+{
+ "stats": {
+  "multistep_arithmetic_two_pairs": 326,
+  "multistep_arithmetic_two_chosen_correct": 326,
+  "multistep_arithmetic_two_q": 119,
+  "multistep_arithmetic_two_q_label_correct": 119,
+  "pairs": 326
+ },
+ "train_tasks": "M",
+ "train_seed": 7614,
+ "steps": 42,
+ "total": 41,
+ "secs": 376,
+ "first": [
+  0.6653,
+  0.2598,
+  0.5375,
+  0.5977
+ ],
+ "last": [
+  0.13,
+  0.3057,
+  0.9875,
+  28.2521
+ ]
+}

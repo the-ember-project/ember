@@ -1,0 +1,26 @@
+{
+ "stats": {
+  "navigate_pairs": 219,
+  "navigate_chosen_correct": 145,
+  "navigate_q": 92,
+  "navigate_q_label_correct": 63,
+  "pairs": 219
+ },
+ "train_tasks": "V",
+ "train_seed": 7615,
+ "steps": 28,
+ "total": 28,
+ "secs": 343,
+ "first": [
+  0.6917,
+  0.2568,
+  0.4625,
+  0.0792
+ ],
+ "last": [
+  0.4209,
+  0.2438,
+  0.9,
+  7.7485
+ ]
+}
