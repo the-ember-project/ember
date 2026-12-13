@@ -63,3 +63,19 @@ Held-out greedy PAL, n=125/task, strict parser. Full output: `analysis.txt` (`py
 averaged over tasks it is close (+0.3), but per task it is only accurate to about ±5–6, the size of training-seed noise. Its sharp
 prediction (navigate not raised) failed: as a gate ("don't train where the vote doesn't beat greedy") it would have wrongly
 skipped navigate. Practical reading: label-free PAL DPO gave +6 to +9 held-out on all three tasks with above-chance greedy.
+
+## Response to the 2026-12-13 review (session #78) — the reviewer is right
+bbh-votegap's rule is trained ≈ BASE_held + (VOTE − greedy) **measured on the train half**; H1 here compared against a fresh held-out VOTE.
+Recomputed from `gen_answers.jsonl.gz` (train half, 11-sample plurality vs greedy; abstain = wrong):
+
+| task | train greedy | train vote | gap | votegap prediction | trained | miss |
+|---|---|---|---|---|---|---|
+| boolean | 67.2 | 82.4 | +15.2 | 82.4 | 76.0 | −6.4 |
+| multistep | 89.6 | 99.2 | +9.6 | 101.6 (ceiling) | 98.4 | −3.2 |
+| navigate | 74.4 | 69.6 | −4.8 | 68.0 | 80.0 | **+12.0** |
+
+Under the original formula navigate is a clear counterexample: the model trained to 80.0, above its own train-half label source
+(vote 69.6; label precision .71). The held-out vote is also unstable across sample seeds (navigate held items 64.0 in bbh-bimodal vs
+74.4 here), so ±5 windows around a single VOTE draw are too tight. Corrected wording: "trained ≈ own vote" is a rough average tendency
+(misses −6.4, −3.2, +12.0 here), not a per-task predictor; training can exceed its label source. Also: seeds were +4.0 to +13.6 over
+BASE (not "+4 to +9"); boolean H3 passes on the mean but is fragile (only B1 significant, seeds differ by 9.6).

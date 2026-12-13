@@ -19,13 +19,11 @@
   reusable strategy the vote selects) — not label information.
 
 ## Next steps (in order)
-1. **bbh-gated (confirmatory, Kaggle `run.py 150`, queued #77).** One label-free PAL DPO model on the train halves of the 6 BBH
-   tasks where single-task training worked (tracking 5/7, counting-N, colored, boolean, multistep); held-out on those + 6 untrained
-   tasks. H1 keeps ≥75% of single-task mean gain (+18 of +24.2, pred. FAIL), H2 non-tracking ≥+5, H3 OUT harm ≥−2, H4 ≈ own vote.
-   Next session: `python experiments/bbh-gated/analyze.py`. If it works, that is a multi-skill label-free model (M3 breadth);
-   then consider adding navigate (trains +7 single-task, #77) and a 2nd seed pair, or the full-BBH PAL-able average as a headline.
-   bbh-votepred (#77): rule "trained ≈ own vote" holds on average (+0.3), per task only ±5–6; navigate gained +7.2 with vote ≤ greedy
-   → the vote gap is not a safe "don't train" gate. All 6 seeds +4 to +9 over BASE.
+1. **bbh-gated2 (confirmatory, Kaggle `run.py 180`, queued #78).** Fresh-seed replication of bbh-gated with 3 plain (G) vs 3
+   tracking-upweighted (W, tracking pairs ×3) multi-task models. H1 W−G tracking ≥+8 (pred ~45%), H2 no non-tracking cost, H3 wol
+   transfer replicates (mean ≥+6 over 6 models, pred ~45%), H4 other OUT ≥−2. Next session: `python experiments/bbh-gated2/analyze.py`.
+   bbh-gated (#78): one multi-task model keeps non-tracking gains in full (+7.2/+11.2 ≈ own vote −2), OUT no harm (+1.9/+3.4),
+   tracking only +10.8/+29.6 (35 labelled q; H1 FAIL). If W fixes tracking, the multi-task recipe is the M3-breadth headline.
 2. M6 line: unresolved, ~0–2 on counting (10 transitions, mean +1.8, sd 5.3, p=.09; bbh-diverse #75). Higher round-2
    temperature does nothing. Don't spend more GPU on it; decide wording at the 12-27 roadmap check (likely "not met: ≤+2").
 3. Method (from #75): training-seed noise on n=125 is sd ~3–5 pts even with identical data. Compare protocols with ≥4 seeds
@@ -34,6 +32,8 @@
    Roadmap check + tidy due 12-27.
 
 ## Done recently (one line each; full record in the journal and READMEs)
+- #78 bbh-gated H1 FAIL (IN +8.7/+17.1 < +18; shortfall all tracking), H2 PASS, H3 PASS (OUT +1.9/+3.4), H4 PASS (−2.0); wol +12.8 both seeds (expl.).
+  votepred re-scored per review: under the train-half votegap formula navigate misses by +12 (trained above its label source).
 - #77 bbh-votepred H1 PASS/PASS/FAIL (boolean −4.8, multistep 0.0, navigate +5.6 vs own vote), H2 FAIL (navigate +7.2), H3 PASS (+8.8).
 - #76 bbh-bimodal (expl.): no parser gaps left; strategy bimodality (own strategy-vote > full vote) only on tracking of 12 tasks.
 - #75 bbh-diverse H1 FAIL (distinct ×1.49, pass@11 +2.6), H2 FAIL, H3 FAIL (R2h=R2a); but the T=0.8 control R2a−R1 = +5.0

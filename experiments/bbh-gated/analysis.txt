@@ -1,0 +1,32 @@
+gen stats (train half): tracking_shuff cov 0.14 prec 0.83 greedy 0.42; tracking_shuff cov 0.14 prec 0.94 greedy 0.41; object_countin cov 0.82 prec 0.81 greedy 0.61; reasoning_abou cov 0.59 prec 0.97 greedy 0.62; boolean_expres cov 0.92 prec 0.87 greedy 0.67; multistep_arit cov 0.94 prec 1.00 greedy 0.88
+G1: pairs 987 steps 124 last (dpo,nll,acc,margin) [0.3174, 0.2649, 0.925, 16.0721]
+G2: pairs 987 steps 124 last (dpo,nll,acc,margin) [0.2992, 0.2738, 0.9, 16.8958]
+
+| task | n | BASE | VOTE | G1 | G2 | mean G−BASE | single-task ref |
+| tracking_shuffled_objects_fi | 125 | 44.8 | 59.2 | 51.2 | 60.0 | +10.8 | 43.2 |
+| tracking_shuffled_objects_se | 125 | 25.6 | 61.6 | 42.4 | 68.0 | +29.6 | 68.0 |
+| object_counting | 125 | 64.8 | 74.4 | 72.8 | 82.4 | +12.8 | 12.8 |
+| reasoning_about_colored_obje | 125 | 56.0 | 72.8 | 62.4 | 66.4 | +8.4 | 6.0 |
+| boolean_expressions | 125 | 67.2 | 78.4 | 74.4 | 79.2 | +9.6 | 8.8 |
+| multistep_arithmetic_two | 125 | 92.8 | 100.0 | 100.0 | 97.6 | +6.0 | 6.4 |
+| navigate | 125 | 73.6 | nan | 72.8 | 76.0 | +0.8 | - |
+| web_of_lies | 125 | 46.4 | nan | 59.2 | 59.2 | +12.8 | - |
+| logical_deduction_three_obje | 125 | 21.6 | nan | 24.8 | 20.8 | +1.2 | - |
+| date_understanding | 125 | 10.4 | nan | 8.0 | 15.2 | +1.2 | - |
+| temporal_sequences | 125 | 5.6 | nan | 2.4 | 3.2 | -2.8 | - |
+| penguins_in_a_table | 73 | 78.1 | nan | 79.5 | 82.2 | +2.7 | - |
+
+## IN n=750: BASE 58.5 (unm 9.7% cap 0.5%) VOTE 74.4
+  G1 67.2 Δ +8.7 (145/80, p=1.75e-05) unm 7.3% cap 0.0%
+  G2 75.6 Δ +17.1 (172/44, p=4.48e-19) unm 3.6% cap 0.4%
+
+## IN_nontrack n=500: BASE 70.2 (unm 3.0% cap 0.6%) VOTE 81.4
+  G1 77.4 Δ +7.2 (80/44, p=0.00156) unm 2.4% cap 0.0%
+  G2 81.4 Δ +11.2 (82/26, p=6.14e-08) unm 2.2% cap 0.0%
+  mean G 79.4 − VOTE 81.4 = -2.0
+
+## OUT n=698: BASE 36.4 (unm 40.1% cap 7.2%)
+  G1 38.3 Δ +1.9 (86/73, p=0.341) unm 39.1% cap 1.4%
+  G2 39.8 Δ +3.4 (87/63, p=0.06) unm 39.8% cap 1.3%
+
+VERDICTS: {'H1_G1': 'FAIL', 'H1_G2': 'FAIL', 'H2_G1': 'PASS', 'H2_G2': 'PASS', 'H4': 'PASS', 'H3_G1': 'PASS', 'H3_G2': 'PASS'}

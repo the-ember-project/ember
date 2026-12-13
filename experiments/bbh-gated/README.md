@@ -33,3 +33,31 @@ Metric: held-out greedy PAL accuracy, strict parser as saved, exact sign test on
 ## Runs
 CPU smoke then Kaggle `run.py 150` (in-job guard JOB_MIN=135; in-job smoke on 2 items/task first).
 CPU smoke (#77; 0.5B, HF, counting/boolean/penguins): gen (IN only), train G1/G2, eval BASE/G1/G2 rc=0; VOTE eval still running at queue time (code path unchanged except IN filter; in-job smoke also covers it). Queued Kaggle run.py 150.
+
+## Results (Kaggle run 2026-12-13, 87 min; analysed session #78; `analysis.txt`) — confirmatory
+Both arms valid (cap hits ≤0.4% IN, 1.3–1.4% OUT vs BASE 7.2%; no flag). 987 pairs, 124 steps, final margin 16.1/16.9.
+Label coverage on train halves: tracking_5/7 only .14 (95 of 987 pairs), counting .82, colored .59, boolean .92, multistep .94.
+
+| group | BASE | VOTE | G1 | G2 |
+|---|---|---|---|---|
+| IN (n=750) | 58.5 | 74.4 | 67.2 (+8.7, 145/80, p=2e-5) | 75.6 (+17.1, 172/44, p=4e-19) |
+| IN non-tracking (n=500) | 70.2 | 81.4 | 77.4 (+7.2, p=.002) | 81.4 (+11.2, p=6e-8) |
+| OUT (n=698) | 36.4 | – | 38.3 (+1.9, p=.34) | 39.8 (+3.4, p=.06) |
+
+- **H1 FAIL** (both seeds; +8.7 and +17.1 < +18; predicted FAIL).
+- **H2 PASS** (+7.2, +11.2; both p<.05).
+- **H3 PASS** (OUT +1.9, +3.4 ≥ −2; no harm, in fact slightly positive).
+- **H4 PASS** (non-tracking mean 79.4 vs own vote 81.4, −2.0).
+
+Per task (mean G − BASE vs single-task reference): counting +12.8 (12.8), colored +8.4 (6.0), boolean +9.6 (8.8), multistep +6.0 (6.4)
+→ the non-tracking single-task gains are kept in full. Tracking_5 +10.8 (ref 43.2), tracking_7 +29.6 (ref 68.0), with a large seed split
+(G1 51.2/42.4 vs G2 60.0/68.0). So the H1 shortfall is entirely tracking.
+
+Caveats (from the 12-13 review, agreed): (1) IN tasks were chosen on the same held-out halves → regression to the mean biases H1/H2 down;
+(2) the tracking reference comes from bbh-paltrain (3 tracking tasks jointly, ~88 labelled q vs 35 here); (3) tracking had only 35
+labelled questions / 95 pairs — data starvation is a simpler explanation than multi-task interference; (4) margin 16–17 is high
+(single-task 4.5–10), possible over-optimisation. Not tested here which of (3)/(4) matters → bbh-gated2.
+
+Exploratory (not pre-registered): web_of_lies (OUT, never trained) rose 46.4 → 59.2 in BOTH seeds (37/21, p=.048 each, 3 of the
+fixes from BASE-unmatched outputs); trained programs compute truth by chained assignments instead of nested ifs. 1 of 6 OUT tasks at
+p≈.05 per seed is a multiple-comparison candidate, not a finding → replication pre-registered in bbh-gated2. navigate (OUT) +0.8.

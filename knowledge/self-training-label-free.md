@@ -266,5 +266,10 @@ Related: Lin et al. 2605.19444 (TTRL gains = sharpening); ScPO 2411.04109 is the
   held-out n=125: boolean 76.0 vs VOTE 80.8 (BASE 67.2), multistep 98.4 vs 98.4 (92.0), navigate 80.0 vs 74.4 (72.8). H1 (±5)
   PASS/PASS/FAIL (+5.6); mean trained−VOTE +0.3. Sharp prediction failed: navigate gained +7.2 though its train-half vote is below
   greedy (bbh-paltransfer multi-task had navigate −6.4/−9.6 at the same label precision → sign flips across protocols). All 6 seeds
-  above BASE (+4 to +9); boolean seeds 80.8 vs 71.2 with identical pairs. Upshot: on tasks with above-chance PAL greedy, one
-  label-free round gives ~+6–9; the vote gap predicts the level to ~±5 but is not a safe 'don't train' gate.
+  above BASE (+4.0 to +13.6); boolean seeds 80.8 vs 71.2 with identical pairs. **Corrected #78 (review):** under the original
+  votegap formula (BASE_held + train-half vote−greedy) misses are −6.4/−3.2/+12.0 — navigate trained above its own label source
+  (train vote 69.6, label prec .71). "Trained ≈ own vote" ≈ sharpening (Huang et al. 2412.01951) holds only as a rough average.
+- **bbh-gated (#78, confirmatory): one multi-task label-free PAL DPO model on 6 tasks.** IN +8.7/+17.1 (H1 ≥+18 FAIL; all of the
+  shortfall is tracking: +10.8/+29.6 vs single-task 43/68, only 35 labelled q), non-tracking +7.2/+11.2 = single-task gains kept
+  in full (counting 12.8, colored 8.4, boolean 9.6, multistep 6.0), OUT (6 untrained tasks) +1.9/+3.4 = no harm. Expl.: web_of_lies
+  +12.8 in both seeds (p=.048 each) → replication pre-registered in bbh-gated2 (+ tracking ×3 upweighting, 3 seeds/arm).
