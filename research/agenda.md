@@ -19,19 +19,21 @@
   reusable strategy the vote selects) — not label information.
 
 ## Next steps (in order)
-1. **bbh-gated2 (confirmatory, Kaggle `run.py 180`, queued #78).** Fresh-seed replication of bbh-gated with 3 plain (G) vs 3
-   tracking-upweighted (W, tracking pairs ×3) multi-task models. H1 W−G tracking ≥+8 (pred ~45%), H2 no non-tracking cost, H3 wol
-   transfer replicates (mean ≥+6 over 6 models, pred ~45%), H4 other OUT ≥−2. Next session: `python experiments/bbh-gated2/analyze.py`.
-   bbh-gated (#78): one multi-task model keeps non-tracking gains in full (+7.2/+11.2 ≈ own vote −2), OUT no harm (+1.9/+3.4),
-   tracking only +10.8/+29.6 (35 labelled q; H1 FAIL). If W fixes tracking, the multi-task recipe is the M3-breadth headline.
+1. **bbh-woltransfer (confirmatory, Modal `run.py 125`, queued #79).** Which training task carries the web_of_lies transfer
+   (8/8 multi-task models +, mean +10)? Boolean-only (B1–3) vs counting-only (C1–3) single-task PAL DPO, eval wol/navigate/logic3.
+   H1 B wol ≥+6 (~50%), H2 B−C ≥+5 (~40%); validity B boolean ≥+4, C counting ≥+5. Next: `python experiments/bbh-woltransfer/analyze.py`.
+   Then: write the multi-task label-free PAL model up as the M3-breadth headline (gated2: IN +21 on 6 tasks, no OUT harm, wol +10).
+   Possible next: add navigate/wol-type tasks; a "BBH PAL-able average" vs BASE greedy and vs own vote as a public-benchmark number.
 2. M6 line: unresolved, ~0–2 on counting (10 transitions, mean +1.8, sd 5.3, p=.09; bbh-diverse #75). Higher round-2
    temperature does nothing. Don't spend more GPU on it; decide wording at the 12-27 roadmap check (likely "not met: ≤+2").
 3. Method (from #75): training-seed noise on n=125 is sd ~3–5 pts even with identical data. Compare protocols with ≥4 seeds
    per arm and a test over seed-level means; item-level pooled sign tests across chains overstate protocol effects.
-4. Compute: Modal ~$6.2 left for December (nothing queued; resets Jan 1); Kaggle ~930/1440 min used in the last 7 days at #75.
+4. Compute: Modal ~$6.2 left for December (woltransfer ≤$2.5 queued #79; resets Jan 1); Kaggle 1151/1440 min used at #79.
    Roadmap check + tidy due 12-27.
 
 ## Done recently (one line each; full record in the journal and READMEs)
+- #79 bbh-gated2 H1 FAIL (W−G tracking +6.0, over-optimised margins 25–30), H2 PASS (narrow), H3 PASS (wol +9.5, 6/6), H4 PASS (−0.1);
+  G arm IN +21 over 3 seeds, tracking +41 ≈ single-task → multi-task recipe works; bbh-gated's tracking shortfall was a draw.
 - #78 bbh-gated H1 FAIL (IN +8.7/+17.1 < +18; shortfall all tracking), H2 PASS, H3 PASS (OUT +1.9/+3.4), H4 PASS (−2.0); wol +12.8 both seeds (expl.).
   votepred re-scored per review: under the train-half votegap formula navigate misses by +12 (trained above its label source).
 - #77 bbh-votepred H1 PASS/PASS/FAIL (boolean −4.8, multistep 0.0, navigate +5.6 vs own vote), H2 FAIL (navigate +7.2), H3 PASS (+8.8).

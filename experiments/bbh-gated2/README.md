@@ -27,3 +27,29 @@ Metric: held-out greedy PAL accuracy (strict parser as saved), gains vs BASE per
 
 ## Runs
 CPU unit checks (#78): build_pairs IN vs INW (tracking ×3 only), analyze.py on renamed bbh-gated outputs OK; full flow = bbh-gated (smoke-tested #77) + in-job smoke. Queued Kaggle run.py 180 (JOB_MIN 165).
+Kaggle run 2026-12-14: complete, 191 GPU min (163 min wall), all 6 arms valid (cap hits ≤1.6% everywhere, BASE OUT 7.4%).
+
+## Results (confirmatory; `analysis.txt`, session #79)
+Gen (fresh seed 7811): tracking label coverage .10/.15 (28 labelled q, precision 1.00 — vs bbh-gated .14/.14 at precision .88/.94).
+Seed gains vs BASE (held-out greedy PAL):
+
+| | G1 | G2 | G3 | W1 | W2 | W3 |
+|---|---|---|---|---|---|---|
+| TRACK (n=250, BASE 34.8) | +45.2 | +35.2 | +42.8 | +25.6 | +53.6 | +62.0 |
+| NONTRACK IN (n=500, BASE 70.0) | +11.4 | +10.6 | +11.2 | +9.8 | +7.0 | +11.2 |
+| web_of_lies (n=125, BASE 48.8) | +0.8 | +12.8 | +15.2 | +5.6 | +12.8 | +9.6 |
+| OUT excl. wol (n=573) | −0.7 | +1.9 | +0.7 | −2.3 | −2.4 | +2.3 |
+| final log-ratio margin | 18.5 | 14.9 | 17.0 | 29.6 | 25.1 | 27.0 |
+
+- **H1 FAIL:** W−G tracking +6.0 (< +8; Welch t 0.53) and worst W (+25.6) < mean G (+41.1). W's seeds span 26–62.
+- **H2 PASS (narrow):** W non-tracking +9.3 ≥ G +11.1 − 2 = 9.1.
+- **H3 PASS:** wol mean +9.5 over 6 models, 6/6 > 0 (3/6 individually p<.05). With bbh-gated: 8/8 models positive, mean +10.3.
+  Not a format artefact: BASE answers 120/125 at 50.8%; trained models answer 108–119 at 57–67%; Yes/No balance unchanged.
+  No simple program feature explains it (`= not` chains are not more accurate after training). Mechanism open.
+- **H4 PASS:** OUT excl. wol mean −0.1.
+- Reported: G-arm IN pooled +22.7/+18.8/+21.7 — far above bbh-gated's +8.7/+17.1, with *fewer* tracking labels. G tracking +41 mean
+  ≈ single-task references (43/68). So bbh-gated's tracking shortfall was a seed/gen draw (possibly its 11 wrong-label tracking pairs;
+  exploratory), not multi-task interference. W margins 25–30 (> 20) with the widest seed spread → upweighting over-optimises (W1).
+- Exploratory: W arms hurt navigate (−9.6/−8.0/−1.6; G: +2.4/0/+3.2).
+- Conclusion: one label-free multi-task PAL DPO model reproduces the single-task gains on all 6 trained tasks (IN +21 mean over 3
+  seeds), does no harm on 5 untrained tasks, and transfers +10 to web_of_lies (replicated). Upweighting tracking is unnecessary.

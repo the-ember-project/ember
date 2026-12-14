@@ -273,3 +273,10 @@ Related: Lin et al. 2605.19444 (TTRL gains = sharpening); ScPO 2411.04109 is the
   shortfall is tracking: +10.8/+29.6 vs single-task 43/68, only 35 labelled q), non-tracking +7.2/+11.2 = single-task gains kept
   in full (counting 12.8, colored 8.4, boolean 9.6, multistep 6.0), OUT (6 untrained tasks) +1.9/+3.4 = no harm. Expl.: web_of_lies
   +12.8 in both seeds (p=.048 each) → replication pre-registered in bbh-gated2 (+ tracking ×3 upweighting, 3 seeds/arm).
+- **bbh-gated2 (#79, confirmatory): multi-task recipe replicates; upweighting unnecessary.** Fresh gen seed, 3 plain (G) vs 3
+  tracking×3 (W) models. G: IN +22.7/+18.8/+21.7, tracking +45/+35/+43 (≈ single-task refs) → bbh-gated's tracking shortfall was a
+  draw (it had 11 wrong-label tracking pairs; gated2 had precision 1.0 — expl.). H1 FAIL (W−G tracking +6.0, W seeds 26–62, margins
+  25–30 = over-optimisation), H2 PASS narrow (non-tracking W 9.3 vs G 11.1), H3 PASS (**web_of_lies transfer replicates: +9.5 mean,
+  6/6 >0; 8/8 models over both experiments**, not format: answered-rate ≈ BASE), H4 PASS (other OUT −0.1). W arms hurt navigate
+  (−10/−8/−2). Contrast: training on wol itself (palnew, label prec .64) gave 0 → clean labels on *related* tasks beat noisy labels
+  on the task. Follow-up bbh-woltransfer (Modal, queued #79): boolean-only vs counting-only models, which carries the wol transfer?

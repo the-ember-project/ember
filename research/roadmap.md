@@ -16,8 +16,8 @@ A small open model (≤3B, runs on a laptop CPU) that reasons reliably by combin
 - M2: BBH 3 fresh tasks +6.8 p=0.002; MATH +6.4.
 - M3: GSM8K MIXR-DPO greedy +2.9–5.3 strict (40–75% is answer format under L2). BBH PAL DPO: tracking +42 (2 seeds, #66);
   object_counting +45 = +34 prompt repair + ~+13 training beyond the best prompt (4 seeds, #70–72); null/n.s. on
-  web_of_lies, dyck, shapes, colored (+6, fixed parser); no transfer (#67). One multi-task model on 6 tasks (#78): non-tracking gains kept
-  (+7/+11), no harm on 6 untrained tasks, tracking weaker. "Trained ≈ own vote" is only a rough tendency (navigate +12 over it).
+  web_of_lies, dyck, shapes, colored (+6, fixed parser); no transfer from tracking-only training (#67). One multi-task model on 6 tasks (#78, replicated #79 with 3 fresh seeds):
+  IN +21 mean (tracking +41, non-tracking +11), no harm on 5 untrained tasks, web_of_lies (untrained) +10 in 8/8 models. "Trained ≈ own vote" is only a rough tendency (navigate +12 over it).
 - M5: NOT MET after 3 designs (best V10 82.3/81.5 vs 83.2; training adds ≤+1 under L2 once voting). Stopped tuning votes on the test set.
 - M6: FAILED on GSM8K (2×; round 2 saturates at the own vote, ~75–76 greedy) and on BBH counting.
   BBH counting: 3 experiments, 10 round-2 transitions: mean +1.8 (sd 5.3, pooled p=.09); per-experiment −2.8 to +5.0 under
