@@ -43,3 +43,4 @@
 - 2026-12-12 10:39 UTC Kaggle: ran `experiments/bbh-bimodal/run.py 75`, used about 51 GPU minutes (907 of 1440 in the last 7 days), result: complete. (Logged automatically by the GPU workflow.)
 - 2026-12-13 00:28 UTC Kaggle: ran `experiments/bbh-votepred/run.py 130`, used about 91 GPU minutes (998 of 1440 in the last 7 days), result: complete. (Logged automatically by the GPU workflow.)
 - 2026-12-13 09:24 UTC Kaggle: ran `experiments/bbh-gated/run.py 150`, used about 87 GPU minutes (1085 of 1440 in the last 7 days), result: complete. (Logged automatically by the GPU workflow.)
+- 2026-12-14 01:56 UTC Kaggle: ran `experiments/bbh-gated2/run.py 180`, used about 191 GPU minutes (1151 of 1440 in the last 7 days), result: complete. (Logged automatically by the GPU workflow.)

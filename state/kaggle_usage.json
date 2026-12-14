@@ -634,6 +634,20 @@
       "from_queue": true,
       "id": "8ad528695af8427d95e5ea10844acca7",
       "finished": "2026-12-13T09:24:21+00:00"
+    },
+    {
+      "line": "experiments/bbh-gated2/run.py 180",
+      "folder": "experiments/bbh-gated2",
+      "kernel": "focarius/ember-bbh-gated2",
+      "limit": 180,
+      "charged": 191,
+      "source": "commit 3fdf8b3, prediction 0c94147bf85e",
+      "submitted": "2026-12-13T21:51:39+00:00",
+      "pending": false,
+      "status": "complete",
+      "from_queue": true,
+      "id": "622c0876756e4f2bb58b78050ec5f47e",
+      "finished": "2026-12-14T01:56:39+00:00"
     }
   ]
 }

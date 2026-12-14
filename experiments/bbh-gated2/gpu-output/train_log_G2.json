@@ -1,0 +1,46 @@
+{
+ "stats": {
+  "tracking_shuffled_objects_five_objects_pairs": 29,
+  "tracking_shuffled_objects_five_objects_chosen_correct": 29,
+  "tracking_shuffled_objects_five_objects_q": 11,
+  "tracking_shuffled_objects_five_objects_q_label_correct": 11,
+  "tracking_shuffled_objects_seven_objects_pairs": 49,
+  "tracking_shuffled_objects_seven_objects_chosen_correct": 49,
+  "tracking_shuffled_objects_seven_objects_q": 17,
+  "tracking_shuffled_objects_seven_objects_q_label_correct": 17,
+  "object_counting_pairs": 225,
+  "object_counting_chosen_correct": 162,
+  "object_counting_q": 83,
+  "object_counting_q_label_correct": 65,
+  "reasoning_about_colored_objects_pairs": 138,
+  "reasoning_about_colored_objects_chosen_correct": 130,
+  "reasoning_about_colored_objects_q": 60,
+  "reasoning_about_colored_objects_q_label_correct": 58,
+  "boolean_expressions_pairs": 235,
+  "boolean_expressions_chosen_correct": 187,
+  "boolean_expressions_q": 98,
+  "boolean_expressions_q_label_correct": 81,
+  "multistep_arithmetic_two_pairs": 280,
+  "multistep_arithmetic_two_chosen_correct": 280,
+  "multistep_arithmetic_two_q": 112,
+  "multistep_arithmetic_two_q_label_correct": 112,
+  "pairs": 956
+ },
+ "train_tasks": "IN",
+ "train_seed": 7822,
+ "steps": 120,
+ "total": 120,
+ "secs": 1303,
+ "first": [
+  0.6924,
+  0.2644,
+  0.4875,
+  0.0161
+ ],
+ "last": [
+  0.3229,
+  0.2462,
+  0.9375,
+  14.9353
+ ]
+}
