@@ -1,0 +1,55 @@
+gen stats (train half): boolean_expres cov 0.92 prec 0.83 greedy 0.68; object_countin cov 0.81 prec 0.83 greedy 0.61
+B1: pairs 236 steps 30 last (dpo,nll,acc,margin) [0.5189, 0.3685, 0.925, 4.2615]
+B2: pairs 236 steps 30 last (dpo,nll,acc,margin) [0.4917, 0.3459, 0.9, 4.9963]
+B3: pairs 236 steps 30 last (dpo,nll,acc,margin) [0.4933, 0.348, 0.925, 4.9591]
+C1: pairs 192 steps 24 last (dpo,nll,acc,margin) [0.4388, 0.1642, 0.8625, 7.3247]
+C2: pairs 192 steps 24 last (dpo,nll,acc,margin) [0.3351, 0.1745, 0.9125, 11.5703]
+C3: pairs 192 steps 24 last (dpo,nll,acc,margin) [0.3966, 0.2275, 0.85, 11.3122]
+
+| task | n | BASE | B1 | B2 | B3 | C1 | C2 | C3 |
+| boolean_expressions | 125 | 67.2 | 78.4 | 79.2 | 76.8 | 73.6 | 70.4 | 68.8 |
+| object_counting | 125 | 64.0 | 64.0 | 60.8 | 66.4 | 72.0 | 81.6 | 76.0 |
+| web_of_lies | 125 | 48.8 | 44.8 | 43.2 | 44.0 | 40.8 | 50.4 | 52.0 |
+| navigate | 125 | 73.6 | 73.6 | 78.4 | 68.8 | 68.8 | 64.8 | 68.8 |
+| logical_deduction_three_obje | 125 | 21.6 | 20.8 | 20.8 | 22.4 | 27.2 | 27.2 | 25.6 |
+
+boolean_expressions B1: +11.2 (24/10, p=0.0243) cap 0.0% (BASE 2.4%) answered 124/125
+boolean_expressions B2: +12.0 (24/9, p=0.0135) cap 0.0% (BASE 2.4%) answered 121/125
+boolean_expressions B3: +9.6 (23/11, p=0.0576) cap 0.0% (BASE 2.4%) answered 121/125
+boolean_expressions C1: +6.4 (12/4, p=0.0768) cap 0.0% (BASE 2.4%) answered 119/125
+boolean_expressions C2: +3.2 (11/7, p=0.481) cap 0.0% (BASE 2.4%) answered 118/125
+boolean_expressions C3: +1.6 (13/11, p=0.839) cap 0.0% (BASE 2.4%) answered 116/125
+object_counting B1: +0.0 (6/6, p=1) cap 0.0% (BASE 0.0%) answered 120/125
+object_counting B2: -3.2 (4/8, p=0.388) cap 0.0% (BASE 0.0%) answered 120/125
+object_counting B3: +2.4 (6/3, p=0.508) cap 0.0% (BASE 0.0%) answered 122/125
+object_counting C1: +8.0 (20/10, p=0.0987) cap 0.0% (BASE 0.0%) answered 113/125
+object_counting C2: +17.6 (25/3, p=2.74e-05) cap 0.0% (BASE 0.0%) answered 124/125
+object_counting C3: +12.0 (20/5, p=0.00408) cap 0.0% (BASE 0.0%) answered 121/125
+web_of_lies B1: -4.0 (19/24, p=0.542) cap 0.0% (BASE 0.0%) answered 117/125
+web_of_lies B2: -5.6 (17/24, p=0.349) cap 1.6% (BASE 0.0%) answered 112/125
+web_of_lies B3: -4.8 (22/28, p=0.48) cap 0.0% (BASE 0.0%) answered 113/125
+web_of_lies C1: -8.0 (16/26, p=0.164) cap 1.6% (BASE 0.0%) answered 113/125
+web_of_lies C2: +1.6 (22/20, p=0.878) cap 0.8% (BASE 0.0%) answered 114/125
+web_of_lies C3: +3.2 (24/20, p=0.652) cap 1.6% (BASE 0.0%) answered 112/125
+navigate B1: +0.0 (5/5, p=1) cap 0.0% (BASE 0.8%) answered 122/125
+navigate B2: +4.8 (8/2, p=0.109) cap 0.8% (BASE 0.8%) answered 122/125
+navigate B3: -4.8 (5/11, p=0.21) cap 1.6% (BASE 0.8%) answered 119/125
+navigate C1: -4.8 (12/18, p=0.362) cap 0.0% (BASE 0.8%) answered 120/125
+navigate C2: -8.8 (8/19, p=0.0522) cap 0.0% (BASE 0.8%) answered 123/125
+navigate C3: -4.8 (15/21, p=0.405) cap 0.0% (BASE 0.8%) answered 120/125
+logical_deduction_th B1: -0.8 (13/14, p=1) cap 4.0% (BASE 2.4%) answered 82/125
+logical_deduction_th B2: -0.8 (12/13, p=1) cap 2.4% (BASE 2.4%) answered 73/125
+logical_deduction_th B3: +0.8 (13/12, p=1) cap 4.8% (BASE 2.4%) answered 78/125
+logical_deduction_th C1: +5.6 (19/12, p=0.281) cap 4.0% (BASE 2.4%) answered 81/125
+logical_deduction_th C2: +5.6 (18/11, p=0.265) cap 4.0% (BASE 2.4%) answered 85/125
+logical_deduction_th C3: +4.0 (19/14, p=0.487) cap 2.4% (BASE 2.4%) answered 88/125
+
+Validity: B on boolean +10.9 (>=+4: True); C on counting +12.5 (>=+5: True)
+wol gains B [-4.0, -5.6, -4.8] mean -4.8; C [-8.0, 1.6, 3.2] mean -1.1; B-C -3.7
+boolean_expressions: B mean +10.9, C mean +3.7
+object_counting: B mean -0.3, C mean +12.5
+web_of_lies: B mean -4.8, C mean -1.1
+navigate: B mean +0.0, C mean -6.1
+logical_deduction_three_: B mean -0.3, C mean +5.1
+
+VERDICTS: {'H1': 'FAIL', 'H2': 'FAIL'} (valid B: True valid C: True )

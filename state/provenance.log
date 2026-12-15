@@ -626,3 +626,18 @@
 2026-12-15 02:00:47 file created: experiments/bbh-cotref/__pycache__/run.cpython-312.pyc
 2026-12-15 02:00:47 file created: experiments/bbh-cotref/__pycache__/base.cpython-312.pyc
 2026-12-15 02:03:52 file created: experiments/bbh-cotref/analyze.py
+# Session 81
+2026-12-15 14:01:10 file created: experiments/bbh-cotref/analysis.txt
+2026-12-15 14:02:05 file created: experiments/bbh-cotref/router_expl.py
+2026-12-15 14:02:10 file created: experiments/bbh-cotref/router_expl.txt
+2026-12-15 14:02:49 file created: experiments/bbh-cotref/mixvote_expl.txt
+2026-12-15 14:02:49 file created: experiments/bbh-cotref/mixvote_expl.py
+2026-12-15 14:04:07 file created: experiments/bbh-hybrid/run.py
+2026-12-15 14:06:04 prediction written: experiments/bbh-hybrid/README.md (dcdd2ee220de)
+2026-12-15 14:07:29 file created: experiments/bbh-hybrid/analyze.py
+2026-12-15 14:10:41 file created: experiments/bbh-hybrid/__pycache__/run.cpython-312.pyc
+2026-12-15 14:11:27 file created: experiments/bbh-woltransfer2/run.py
+2026-12-15 14:11:31 file created: experiments/bbh-woltransfer2/__pycache__/run.cpython-312.pyc
+2026-12-15 14:11:53 file created: experiments/bbh-woltransfer2/analyze.py
+2026-12-15 14:12:06 prediction written: experiments/bbh-woltransfer2/README.md (7b033c890ba4)
+2026-12-15 14:12:40 file created: experiments/bbh-woltransfer/analysis.txt

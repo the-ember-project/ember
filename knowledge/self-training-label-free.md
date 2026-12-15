@@ -280,3 +280,13 @@ Related: Lin et al. 2605.19444 (TTRL gains = sharpening); ScPO 2411.04109 is the
   6/6 >0; 8/8 models over both experiments**, not format: answered-rate ≈ BASE), H4 PASS (other OUT −0.1). W arms hurt navigate
   (−10/−8/−2). Contrast: training on wol itself (palnew, label prec .64) gave 0 → clean labels on *related* tasks beat noisy labels
   on the task. Follow-up bbh-woltransfer (Modal, queued #79): boolean-only vs counting-only models, which carries the wol transfer?
+- **bbh-woltransfer (#81, confirmatory): single-task training does not carry the wol transfer.** Boolean-only B1–3: wol −4.8
+  (0/3 >0; boolean +10.9 valid); counting-only C1–3: wol −1.1 (counting +12.5 valid). H1/H2 FAIL → transfer needs the mixture
+  (or tracking, or more steps: single-task ~30 steps/margin 4–12 vs mixture ~110/16–17). Follow-up bbh-woltransfer2 (Modal #81):
+  mixture-minus-tracking (X, steps matched) vs tracking-only (T).
+- **bbh-cotref (#81, confirmatory): vs standard CoT.** On the 12 gated2 held halves: G mean 59.9 macro vs BASE CoT greedy 47.9
+  (H1 +12.0 PASS) and CoT maj@7 52.6 (H2 +7.3 PASS); CoT wins date/logical3/temporal (H3 PASS); on the 6 never-trained tasks G 40.5
+  vs CoT 50.3 (H4 FAIL, as predicted) — the PAL *format* loses there (BASE PAL −11.6 vs CoT), not training. Exploratory:
+  vote of 7 CoT samples + 3 G models' PAL greedy (weight 2) = 70.9 macro (PAL abstains on date/temporal → CoT decides; PAL
+  dominates tracking/multistep). A label-free BASE-agreement format router fails (56.5 < G 58.3). Confirmatory test: bbh-hybrid
+  (Kaggle #81; 22 tasks incl. 10 never-used MC tasks, compute-matched CoT maj@10).

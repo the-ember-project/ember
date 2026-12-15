@@ -1,0 +1,3 @@
+w=1 macro12 64.6  boolea:87 date_u:57 logica:54 multis:97 naviga:73 object:80 pengui:82 reason:53 tempor:16 tracki:54 tracki:53 web_of:70
+w=2 macro12 70.9  boolea:86 date_u:58 logica:56 multis:99 naviga:77 object:82 pengui:86 reason:66 tempor:15 tracki:78 tracki:78 web_of:68
+w=3 macro12 72.0  boolea:86 date_u:58 logica:51 multis:99 naviga:78 object:82 pengui:88 reason:72 tempor:16 tracki:82 tracki:83 web_of:69

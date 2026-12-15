@@ -1,0 +1,33 @@
+common items 1448 (COT_G 1448)
+| task | n | unparsed CoT-G | cap CoT-G | PAL_BASE | COT_G | COT_V7 | G1 | G2 | G3 | Gmean |
+|---|---|---|---|---|---|---|---|---|---|---|
+| boolean_expressions | 125 | 0.0 | 0.0 | 67.2 | 80.0 | 81.6 | 87.2 | 78.4 | 84.0 | 83.2 |
+| date_understanding | 125 | 0.8 | 0.8 | 8.8 | 47.2 | 57.6 | 11.2 | 8.0 | 8.8 | 9.3 |
+| logical_deduction_three_obje | 125 | 0.0 | 0.0 | 20.0 | 54.4 | 55.2 | 18.4 | 33.6 | 24.8 | 25.6 |
+| multistep_arithmetic_two | 125 | 0.0 | 0.0 | 92.0 | 60.8 | 72.8 | 99.2 | 99.2 | 97.6 | 98.7 |
+| navigate | 125 | 0.8 | 0.8 | 72.8 | 64.0 | 65.6 | 75.2 | 72.8 | 76.0 | 74.7 |
+| object_counting | 125 | 0.0 | 3.2 | 64.0 | 58.4 | 68.8 | 80.0 | 82.4 | 80.8 | 81.1 |
+| penguins_in_a_table | 73 | 1.4 | 1.4 | 78.1 | 69.9 | 69.9 | 69.9 | 76.7 | 72.6 | 73.1 |
+| reasoning_about_colored_obje | 125 | 0.0 | 0.0 | 56.8 | 39.2 | 48.0 | 59.2 | 62.4 | 62.4 | 61.3 |
+| temporal_sequences | 125 | 0.0 | 0.0 | 4.0 | 16.8 | 16.8 | 2.4 | 0.8 | 2.4 | 1.9 |
+| tracking_shuffled_objects_fi | 125 | 0.0 | 0.0 | 44.0 | 17.6 | 21.6 | 78.4 | 66.4 | 78.4 | 74.4 |
+| tracking_shuffled_objects_se | 125 | 0.0 | 0.0 | 25.6 | 16.8 | 15.2 | 81.6 | 73.6 | 76.8 | 77.3 |
+| web_of_lies | 125 | 1.6 | 1.6 | 48.8 | 49.6 | 58.4 | 49.6 | 61.6 | 64.0 | 58.4 |
+
+ALL12 macro: PAL_BASE 48.5, COT_G 47.9, COT_V7 52.6, G1 59.4, G2 59.7, G3 60.7, Gmean 59.9
+IN6 macro: PAL_BASE 58.3, COT_G 45.5, COT_V7 51.3, G1 80.9, G2 77.1, G3 80.0, Gmean 79.3
+OUT6 macro: PAL_BASE 38.7, COT_G 50.3, COT_V7 53.9, G1 37.8, G2 42.3, G3 41.4, Gmean 40.5
+CoT greedy unparsed 0.3% (max per task 1.6%), cap hits 0.6%; CoT samples unparsed 0.7%
+mean ntok CoT greedy 182
+pooled items G1 vs COT_G: fixed 383 broken 211 p=1.6e-12
+pooled items G1 vs COT_V7: fixed 328 broken 227 p=2.08e-05
+pooled items G2 vs COT_G: fixed 396 broken 223 p=3.45e-12
+pooled items G2 vs COT_V7: fixed 336 broken 234 p=2.23e-05
+pooled items G3 vs COT_G: fixed 403 broken 212 p=1.13e-14
+pooled items G3 vs COT_V7: fixed 347 broken 227 p=6.22e-07
+
+H1 Gmean 59.9 - COT_G 47.9 = +12.0 (>= +5): PASS
+H2 Gmean 59.9 - COT_V7 52.6 = +7.3 (>= 0): PASS
+H3 tasks where CoT greedy > mean G: 3 (>= 3): PASS
+H4 OUT6 Gmean 40.5 - COT_G 50.3 = -9.8 (>= 0): FAIL
+validity: unparsed max-per-task <=10% and cap <=5%: see line above

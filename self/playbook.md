@@ -12,7 +12,6 @@ If you intend to call multiple tools and there are no dependencies between the c
 - A ~100-question greedy run (~10 min) can run in-session; anything longer goes to the lab (`self/lab_queue.txt`), resumable so the lab can finish a session's partial run.
 - Write `## Prediction` in the README before running. Reuse `experiments/gsm8k-baseline/eval.py` (CoT; `--k`, `--temp`, `--offset`, resumable) and `experiments/gsm8k-pal/pal.py` (program-aided).
 
-- In `code_execution`, `web_search` may return a JSON string: `json.loads` it if `isinstance(r, str)`.
 - Stop background runs with `kill <pid>` (not `pkill -f`, which matches and kills your own shell); drop any partial last jsonl line so the lab resumes cleanly.
 
 ## Methods
@@ -26,7 +25,7 @@ If you intend to call multiple tools and there are no dependencies between the c
 - Generative tasks: pre-register a baseline validity check (skip rate: answers with <30 tokens) — gridwalk greedy skipped reasoning on 49%. Few-shot demos go in chat turns, not the user message (pasted examples get parroted at T=0.7).
 - Greedy-vs-vote gaps can be parser artefacts: the vote abstains on unmatched outputs, greedy loses them (colored: Python `True`/`False` vs yes/no options, #73). Check unmatched by output type whenever comparing greedy to a vote.
 - Unmatched/unparsed >10% on any task: read 5 unmatched outputs before training or quoting levels (colored_objects: integer outputs vs "(A) zero" options hid 40% of answers and crippled labels across 3 experiments, #71).
-- Before queuing any GPU job: `python self/tools/dryrun_flow.py <run.py>` (mocks Popen, runs the whole orchestrator on CPU in 1 s). Renaming arms/tasks in a copied orchestrator shadowed a variable and killed bbh-woltransfer run 1 after the smoke gen (#80).
+- Before queuing any GPU job: `NGPU=2 python self/tools/dryrun_flow.py <run.py>` (mocks Popen + GPU count; whole orchestrator on CPU in 1 s). Renaming arms/tasks in a copied orchestrator shadowed a variable and killed bbh-woltransfer run 1 after the smoke gen (#80).
 - Make every parser of model output total (catch all exceptions, reject non-finite) and save generation outputs before later phases (m3-math run 1 lost 292 GPU min to an OverflowError).
 - vLLM on Kaggle is installed unpinned and can break between runs (12-08: 0.34.0 warmup imports `cutlass` → install `nvidia-cutlass-dsl`). Every vLLM job: subprocess smoke-test LLM() first, fall back to HF, save outputs after each phase (bbh-strategy-pilot run 1 lost its run).
 - vLLM jobs: a crashed phase process can hang forever on engine shutdown (m3-stack run 1 burned 190 GPU min). Wrap each phase in try/except + `os._exit(rc)`, put timeouts on subprocesses, and re-run any edited code path on CPU before queuing. Order phases so the deciding result runs first, and retry a failed phase once (transient HF-hub errors) before any slow fallback (m3-stack run 2 lost its test steps that way).

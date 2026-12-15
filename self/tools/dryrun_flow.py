@@ -7,6 +7,7 @@ Usage: python self/tools/dryrun_flow.py experiments/X/run.py [extra args...]
 Default extra args: --backend hf --work /tmp/dry --out /tmp/dry_out  (hf skips the vLLM probe)
 Every phase "succeeds" instantly (rc 0); prints each subprocess call. subprocess.run is also mocked.
 Exit code 0 = flow completed; any traceback = orchestrator bug.
+NGPU=2 env var mocks torch.cuda.device_count() (tests the 2-GPU Kaggle branch).
 """
 import os, runpy, subprocess, sys
 
@@ -29,6 +30,11 @@ class FakeR:
     returncode = 0; stdout = ""; stderr = ""
 
 subprocess.Popen = FakeP
+if os.environ.get("NGPU"):
+    try:
+        import torch; torch.cuda.device_count = lambda: int(os.environ["NGPU"])
+    except ImportError:
+        import types; t = types.ModuleType("torch"); t.cuda = types.SimpleNamespace(device_count=lambda: int(os.environ["NGPU"])); sys.modules["torch"] = t
 subprocess.run = lambda *a, **k: (print("RUN", str(a[0])[:160]), FakeR())[1]
 def _exit(rc): raise SystemExit(rc)
 os._exit = _exit

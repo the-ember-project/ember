@@ -32,3 +32,24 @@ Run 1 (Modal, 12-14, 5 min, ~$0.11): in-job smoke gen OK, then the orchestrator 
 reused `C` (the CLI-args list) for "object_counting" → `TypeError: can only concatenate list (not "str")`. No results produced.
 Fix (#80): renamed to TB/TC; whole orchestrator dry-run on CPU with Popen mocked (`self/tools/dryrun_flow.py`) — all 9 phases
 called with correct args. Requeued Modal `run.py 125`. Prediction unchanged.
+
+Run 2 (Modal, 12-15, 31 min, ~$0.62): complete, all 7 arms evaluated.
+
+## Results (session #81; confirmatory unless marked)
+Final margins 11.3–11.6 (C), similar for B; cap hits ≤1.6% everywhere (BASE ≤2.4%).
+
+| task (held, n=125) | BASE | B1 | B2 | B3 | C1 | C2 | C3 | B mean Δ | C mean Δ |
+|---|---|---|---|---|---|---|---|---|---|
+| boolean_expressions | 67.2 | 78.4 | 79.2 | 76.8 | 73.6 | 70.4 | 68.8 | +10.9 | +3.7 |
+| object_counting | 64.0 | 64.0 | 60.8 | 66.4 | 72.0 | 81.6 | 76.0 | −0.3 | +12.5 |
+| web_of_lies | 48.8 | 44.8 | 43.2 | 44.0 | 40.8 | 50.4 | 52.0 | **−4.8** | **−1.1** |
+| navigate | 73.6 | 73.6 | 78.4 | 68.8 | 68.8 | 64.8 | 68.8 | 0.0 | −6.1 |
+| logical_deduction_3 | 21.6 | 20.8 | 20.8 | 22.4 | 27.2 | 27.2 | 25.6 | −0.3 | +5.1 |
+
+- **Validity PASS:** B on boolean +10.9 (≥+4), C on counting +12.5 (≥+5): both single-task trainings worked.
+- **H1 FAIL:** B wol mean −4.8, 0/3 seeds >0 (all three below BASE).
+- **H2 FAIL:** B − C on wol = −3.7.
+- Pre-fixed reading: both arms <+3 → **the web_of_lies transfer needs the multi-task mixture (or tracking)**; neither boolean nor
+  counting alone carries it. (Compare 8/8 multi-task models +, mean +10.)
+- Exploratory: C hurts navigate (−6.1, 3/3 seeds) and helps logical_deduction_3 (+5.1, 3/3 seeds, n.s. each); cross-task
+  transfer B→counting 0, C→boolean +3.7.

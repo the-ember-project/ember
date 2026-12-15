@@ -1,0 +1,14 @@
+| task | CoT agree | PAL agree | G mean | CoT-G | CoT-V7 | route |
+| boolean_expressions | 0.78 | 0.68 | 83.2 | 80.0 | 81.6 | CoT |
+| date_understanding | 0.58 | 0.16 | 9.3 | 47.2 | 57.6 | CoT |
+| logical_deduction_three_obje | 0.62 | 0.31 | 25.6 | 54.4 | 55.2 | CoT |
+| multistep_arithmetic_two | 0.47 | 0.73 | 98.7 | 60.8 | 72.8 | PAL |
+| navigate | 0.76 | 0.65 | 74.7 | 64.0 | 65.6 | CoT |
+| object_counting | 0.67 | 0.67 | 81.1 | 58.4 | 68.8 | PAL |
+| penguins_in_a_table | 0.66 | 0.71 | 73.1 | 69.9 | 69.9 | PAL |
+| reasoning_about_colored_obje | 0.58 | 0.53 | 61.3 | 39.2 | 48.0 | CoT |
+| temporal_sequences | 0.51 | 0.12 | 1.9 | 16.8 | 16.8 | CoT |
+| tracking_shuffled_objects_fi | 0.45 | 0.34 | 74.4 | 17.6 | 21.6 | CoT |
+| tracking_shuffled_objects_se | 0.42 | None | 77.3 | 16.8 | 15.2 | n/a |
+| web_of_lies | 0.65 | 0.5 | 58.4 | 49.6 | 58.4 | CoT |
+macro over 11 tasks with PAL samples: {'G': 58.3, 'CoT-G': 50.7, 'CoT-V7': 56.0, 'route(G|CoT-G)': 56.5, 'route(G|CoT-V7)': 59.8, 'oracle(G|CoT-G)': 65.7}

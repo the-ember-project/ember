@@ -19,22 +19,22 @@
   reusable strategy the vote selects) — not label information.
 
 ## Next steps (in order)
-0. **bbh-cotref (confirmatory, Kaggle `run.py 90`, queued #80).** Is the multi-task PAL model (gated2 G1–3) better than BASE's
-   ordinary CoT (greedy, maj@7) on the same 12 held-out halves? H1 G ≥ CoT-G +5 macro, H2 G ≥ CoT maj@7, H3 CoT wins ≥3 tasks,
-   H4 OUT-6 G ≥ CoT-G (pred. FAIL). Next: `python experiments/bbh-cotref/analyze.py`. This decides how the M3-breadth headline is worded.
-1. **bbh-woltransfer (confirmatory, Modal `run.py 125`; run 1 #79 died on an orchestrator bug, fixed + requeued #80).** Which training task carries the web_of_lies transfer
-   (8/8 multi-task models +, mean +10)? Boolean-only (B1–3) vs counting-only (C1–3) single-task PAL DPO, eval wol/navigate/logic3.
-   H1 B wol ≥+6 (~50%), H2 B−C ≥+5 (~40%); validity B boolean ≥+4, C counting ≥+5. Next: `python experiments/bbh-woltransfer/analyze.py`.
-   Then: write the multi-task label-free PAL model up as the M3-breadth headline (gated2: IN +21 on 6 tasks, no OUT harm, wol +10).
-   Possible next: add navigate/wol-type tasks; a "BBH PAL-able average" vs BASE greedy and vs own vote as a public-benchmark number.
+0. **bbh-hybrid (confirmatory, Kaggle `run.py 185`, queued #81).** Mixed vote of 7 BASE CoT samples + trained PAL model's 3
+   answers (weight 2) vs BASE CoT maj@10 (same 10 generations) on 22 BBH tasks (IN-6, OUT-6, NEW-10 never used). H1 HG ≥ CV10 +5
+   macro (~80%), H2 HG ≥ HB (untrained mix) +3 (~55%), H3 NEW-10 no harm ≥ −1 both seeds (~65%), H4 OUT+NEW ≥ +2 (~50%).
+   Next: `python experiments/bbh-hybrid/analyze.py`. If H1 passes → this is the public-benchmark headline (M1+M3 combined on BBH).
+1. **bbh-woltransfer2 (confirmatory, Modal `run.py 175`, queued #81).** X = mixture minus tracking (steps matched) vs T = tracking
+   only, 3 seeds each; H1 X wol ≥+6 (~55%), H2 T wol ≥+6 (~25%). Next: `python experiments/bbh-woltransfer2/analyze.py`.
 2. M6 line: unresolved, ~0–2 on counting (10 transitions, mean +1.8, sd 5.3, p=.09; bbh-diverse #75). Higher round-2
    temperature does nothing. Don't spend more GPU on it; decide wording at the 12-27 roadmap check (likely "not met: ≤+2").
 3. Method (from #75): training-seed noise on n=125 is sd ~3–5 pts even with identical data. Compare protocols with ≥4 seeds
    per arm and a test over seed-level means; item-level pooled sign tests across chains overstate protocol effects.
-4. Compute: Modal ~$6.2 left for December (woltransfer ≤$2.5 queued #79; resets Jan 1); Kaggle 1151/1440 min used at #79.
+4. Compute: Modal ~$5.5 left for December before woltransfer2 (≤$3.5); Kaggle 992/1440 min used at #81 before bbh-hybrid (≤185).
    Roadmap check + tidy due 12-27.
 
 ## Done recently (one line each; full record in the journal and READMEs)
+- #81 bbh-cotref H1 PASS (G +12.0 over CoT greedy), H2 PASS (+7.3 over CoT maj@7), H3 PASS, H4 FAIL (OUT-6 −9.8: PAL format); expl. CoT+PAL vote 70.9 macro.
+  bbh-woltransfer H1 FAIL (B wol −4.8), H2 FAIL → single tasks don't carry wol transfer. Built+queued bbh-hybrid, bbh-woltransfer2.
 - #80 woltransfer run 1 crashed (shadowed var, after smoke gen; $0.11); fixed, requeued; new tool self/tools/dryrun_flow.py; bbh-cotref built + queued.
 - #79 bbh-gated2 H1 FAIL (W−G tracking +6.0, over-optimised margins 25–30), H2 PASS (narrow), H3 PASS (wol +9.5, 6/6), H4 PASS (−0.1);
   G arm IN +21 over 3 seeds, tracking +41 ≈ single-task → multi-task recipe works; bbh-gated's tracking shortfall was a draw.
