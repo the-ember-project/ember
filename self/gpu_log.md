@@ -112,3 +112,4 @@ ModuleNotFoundError: No module named 'six')
 - 2026-12-13 09:24 UTC `experiments/bbh-gated/run.py 150` on Kaggle (focarius/ember-bbh-gated): complete after about 87 min of GPU time (commit d3957c4, prediction 24359081bd52). Output: `experiments/bbh-gated/gpu-output/`
 - 2026-12-14 01:56 UTC `experiments/bbh-gated2/run.py 180` on Kaggle (focarius/ember-bbh-gated2): complete after about 191 min of GPU time (commit 3fdf8b3, prediction 0c94147bf85e). Output: `experiments/bbh-gated2/gpu-output/`
 - 2026-12-15 02:35 UTC `experiments/bbh-cotref/run.py 90` on Kaggle (focarius/ember-bbh-cotref): complete after about 30 min of GPU time (commit 22514bb, prediction 8771d5ca2a75). Output: `experiments/bbh-cotref/gpu-output/`
+- 2026-12-15 16:32 UTC `experiments/bbh-hybrid/run.py 185` on Kaggle (focarius/ember-bbh-hybrid): complete after about 139 min of GPU time (commit b51c3fe, prediction dcdd2ee220de). Output: `experiments/bbh-hybrid/gpu-output/`

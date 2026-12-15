@@ -1,0 +1,44 @@
+{
+ "tracking_shuffled_objects_five_objects": {
+  "n": 125,
+  "pal_sample": 0.26181818181818184,
+  "label_cov": 0.152,
+  "label_prec": 1.0,
+  "pal_greedy": 0.424
+ },
+ "tracking_shuffled_objects_seven_objects": {
+  "n": 125,
+  "pal_sample": 0.23781818181818182,
+  "label_cov": 0.096,
+  "label_prec": 1.0,
+  "pal_greedy": 0.408
+ },
+ "object_counting": {
+  "n": 125,
+  "pal_sample": 0.5418181818181819,
+  "label_cov": 0.784,
+  "label_prec": 0.8061224489795918,
+  "pal_greedy": 0.608
+ },
+ "reasoning_about_colored_objects": {
+  "n": 125,
+  "pal_sample": 0.4712727272727273,
+  "label_cov": 0.544,
+  "label_prec": 0.9705882352941176,
+  "pal_greedy": 0.64
+ },
+ "boolean_expressions": {
+  "n": 125,
+  "pal_sample": 0.6014545454545455,
+  "label_cov": 0.88,
+  "label_prec": 0.8545454545454545,
+  "pal_greedy": 0.68
+ },
+ "multistep_arithmetic_two": {
+  "n": 125,
+  "pal_sample": 0.7127272727272728,
+  "label_cov": 0.96,
+  "label_prec": 0.9916666666666667,
+  "pal_greedy": 0.896
+ }
+}
