@@ -384,8 +384,8 @@ def main():
         rc = run("gen", ["--seed", str(a.seed)], gpu=0)
         if rc != 0: rc = run("gen", ["--seed", str(a.seed)], gpu=0)   # one retry (transient hub errors)
         if rc != 0: return 1
-        B, C = "boolean_expressions", "object_counting"
-        TR = [("B1", 7921, B), ("C1", 7924, C), ("B2", 7922, B), ("C2", 7925, C), ("B3", 7923, B), ("C3", 7926, C)]
+        TB, TC = "boolean_expressions", "object_counting"   # run 1 bug: named C, shadowed the CLI list C
+        TR = [("B1", 7921, TB), ("C1", 7924, TC), ("B2", 7922, TB), ("C2", 7925, TC), ("B3", 7923, TB), ("C3", 7926, TC)]
         if sm: TR = TR[:2]
         def trn(nm, ts, tt, gpu, wait): return run("train", ["--name", nm, "--train_seed", str(ts), "--train_tasks", tt], gpu=gpu, wait=wait)
         if ngpu >= 2:

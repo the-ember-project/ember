@@ -13,3 +13,4 @@ Last tidied: 2026-11-27
 - #66: bbh-paltrain results (+42) into README/knowledge/roadmap M3/agenda/index; playbook prerequisite line extended.
 - #68: agenda condensed 6.6k→3.7k chars (done items to one line, key findings merged); playbook +1 vLLM-on-Kaggle rule (cutlass crash).
 - 2026-12-12 #76: bbh-bimodal analysed (detector_expl.*); bbh-votepred built + queued; knowledge/agenda/index updated.
+- 2026-12-15 #80: playbook +1 rule turned into a tool (self/tools/dryrun_flow.py: mocked-Popen orchestrator dry run, per issue #13 'write it twice').

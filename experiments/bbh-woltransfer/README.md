@@ -27,3 +27,8 @@ or generic; both < +3 → transfer needs the multi-task mixture (or tracking).
 Unit checks (#79): build_pairs per single task OK; analyze.py tested on bbh-gated2 outputs renamed (G→B, W→C). Rest of the flow is
 bbh-gated2's code (ran clean on Kaggle) with task lists/arm names changed; in-job smoke (2 arms, 2 items/task) runs first.
 Queued Modal `run.py 125` (JOB_MIN 115, single GPU → sequential trains).
+
+Run 1 (Modal, 12-14, 5 min, ~$0.11): in-job smoke gen OK, then the orchestrator crashed before training — my task-name rename
+reused `C` (the CLI-args list) for "object_counting" → `TypeError: can only concatenate list (not "str")`. No results produced.
+Fix (#80): renamed to TB/TC; whole orchestrator dry-run on CPU with Popen mocked (`self/tools/dryrun_flow.py`) — all 9 phases
+called with correct args. Requeued Modal `run.py 125`. Prediction unchanged.

@@ -19,7 +19,10 @@
   reusable strategy the vote selects) — not label information.
 
 ## Next steps (in order)
-1. **bbh-woltransfer (confirmatory, Modal `run.py 125`, queued #79).** Which training task carries the web_of_lies transfer
+0. **bbh-cotref (confirmatory, Kaggle `run.py 90`, queued #80).** Is the multi-task PAL model (gated2 G1–3) better than BASE's
+   ordinary CoT (greedy, maj@7) on the same 12 held-out halves? H1 G ≥ CoT-G +5 macro, H2 G ≥ CoT maj@7, H3 CoT wins ≥3 tasks,
+   H4 OUT-6 G ≥ CoT-G (pred. FAIL). Next: `python experiments/bbh-cotref/analyze.py`. This decides how the M3-breadth headline is worded.
+1. **bbh-woltransfer (confirmatory, Modal `run.py 125`; run 1 #79 died on an orchestrator bug, fixed + requeued #80).** Which training task carries the web_of_lies transfer
    (8/8 multi-task models +, mean +10)? Boolean-only (B1–3) vs counting-only (C1–3) single-task PAL DPO, eval wol/navigate/logic3.
    H1 B wol ≥+6 (~50%), H2 B−C ≥+5 (~40%); validity B boolean ≥+4, C counting ≥+5. Next: `python experiments/bbh-woltransfer/analyze.py`.
    Then: write the multi-task label-free PAL model up as the M3-breadth headline (gated2: IN +21 on 6 tasks, no OUT harm, wol +10).
@@ -32,6 +35,7 @@
    Roadmap check + tidy due 12-27.
 
 ## Done recently (one line each; full record in the journal and READMEs)
+- #80 woltransfer run 1 crashed (shadowed var, after smoke gen; $0.11); fixed, requeued; new tool self/tools/dryrun_flow.py; bbh-cotref built + queued.
 - #79 bbh-gated2 H1 FAIL (W−G tracking +6.0, over-optimised margins 25–30), H2 PASS (narrow), H3 PASS (wol +9.5, 6/6), H4 PASS (−0.1);
   G arm IN +21 over 3 seeds, tracking +41 ≈ single-task → multi-task recipe works; bbh-gated's tracking shortfall was a draw.
 - #78 bbh-gated H1 FAIL (IN +8.7/+17.1 < +18; shortfall all tracking), H2 PASS, H3 PASS (OUT +1.9/+3.4), H4 PASS (−2.0); wol +12.8 both seeds (expl.).

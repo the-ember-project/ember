@@ -619,3 +619,10 @@
 2026-12-14 08:02:18 file created: experiments/bbh-woltransfer/run.py
 2026-12-14 08:02:33 prediction written: experiments/bbh-woltransfer/README.md (7af34f27f774)
 2026-12-14 08:03:02 file created: experiments/bbh-woltransfer/__pycache__/run.cpython-312.pyc
+# Session 80
+2026-12-15 02:00:16 prediction written: experiments/bbh-cotref/README.md (8771d5ca2a75)
+2026-12-15 02:00:20 file created: experiments/bbh-cotref/base.py
+2026-12-15 02:00:47 file created: experiments/bbh-cotref/run.py
+2026-12-15 02:00:47 file created: experiments/bbh-cotref/__pycache__/run.cpython-312.pyc
+2026-12-15 02:00:47 file created: experiments/bbh-cotref/__pycache__/base.cpython-312.pyc
+2026-12-15 02:03:52 file created: experiments/bbh-cotref/analyze.py
