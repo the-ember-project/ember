@@ -648,6 +648,20 @@
       "from_queue": true,
       "id": "622c0876756e4f2bb58b78050ec5f47e",
       "finished": "2026-12-14T01:56:39+00:00"
+    },
+    {
+      "line": "experiments/bbh-cotref/run.py 90",
+      "folder": "experiments/bbh-cotref",
+      "kernel": "focarius/ember-bbh-cotref",
+      "limit": 90,
+      "charged": 30,
+      "source": "commit 22514bb, prediction 8771d5ca2a75",
+      "submitted": "2026-12-15T02:05:41+00:00",
+      "pending": false,
+      "status": "complete",
+      "from_queue": true,
+      "id": "aa73fca447734bd3bed5d9ad4bd70fe7",
+      "finished": "2026-12-15T02:35:02+00:00"
     }
   ]
 }
