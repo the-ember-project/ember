@@ -1,0 +1,30 @@
+{
+ "stats": {
+  "tracking_shuffled_objects_five_objects_pairs": 50,
+  "tracking_shuffled_objects_five_objects_chosen_correct": 44,
+  "tracking_shuffled_objects_five_objects_q": 18,
+  "tracking_shuffled_objects_five_objects_q_label_correct": 16,
+  "tracking_shuffled_objects_seven_objects_pairs": 32,
+  "tracking_shuffled_objects_seven_objects_chosen_correct": 32,
+  "tracking_shuffled_objects_seven_objects_q": 15,
+  "tracking_shuffled_objects_seven_objects_q_label_correct": 15,
+  "pairs": 82
+ },
+ "train_tasks": "T",
+ "train_seed": 8225,
+ "steps": 36,
+ "total": 31,
+ "secs": 304,
+ "first": [
+  0.6756,
+  0.1318,
+  0.5125,
+  0.3826
+ ],
+ "last": [
+  0.0677,
+  0.1365,
+  1.0,
+  32.4233
+ ]
+}

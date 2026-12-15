@@ -1,0 +1,38 @@
+{
+ "stats": {
+  "object_counting_pairs": 177,
+  "object_counting_chosen_correct": 141,
+  "object_counting_q": 70,
+  "object_counting_q_label_correct": 58,
+  "reasoning_about_colored_objects_pairs": 154,
+  "reasoning_about_colored_objects_chosen_correct": 138,
+  "reasoning_about_colored_objects_q": 59,
+  "reasoning_about_colored_objects_q_label_correct": 55,
+  "boolean_expressions_pairs": 235,
+  "boolean_expressions_chosen_correct": 188,
+  "boolean_expressions_q": 93,
+  "boolean_expressions_q_label_correct": 78,
+  "multistep_arithmetic_two_pairs": 260,
+  "multistep_arithmetic_two_chosen_correct": 260,
+  "multistep_arithmetic_two_q": 106,
+  "multistep_arithmetic_two_q_label_correct": 106,
+  "pairs": 826
+ },
+ "train_tasks": "X",
+ "train_seed": 8222,
+ "steps": 104,
+ "total": 104,
+ "secs": 509,
+ "first": [
+  0.6919,
+  0.2666,
+  0.525,
+  0.0257
+ ],
+ "last": [
+  0.2756,
+  0.2744,
+  0.9,
+  17.4735
+ ]
+}

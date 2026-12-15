@@ -194,6 +194,20 @@
       "id": "f5bb2efb7d034213b5631c40c4b78986",
       "minutes": 31,
       "finished": "2026-12-15T02:37:15+00:00"
+    },
+    {
+      "line": "experiments/bbh-woltransfer2/run.py 175",
+      "folder": "experiments/bbh-woltransfer2",
+      "limit": 175,
+      "source": "commit b51c3fe, prediction 7b033c890ba4",
+      "submitted": "2026-12-15T14:14:08+00:00",
+      "pending": false,
+      "dollars": 1.29,
+      "status": "complete",
+      "from_queue": true,
+      "id": "86fe2e11aa734874b9e6d57cddc14965",
+      "minutes": 66,
+      "finished": "2026-12-15T15:20:00+00:00"
     }
   ]
 }

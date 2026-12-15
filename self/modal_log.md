@@ -12,3 +12,4 @@
 - 2026-12-05 18:45 UTC `experiments/m5-vote10/run.py 230` on Modal (L4): complete after about 179 min, about $3.51 ($21.79 of $28 this month; commit 03f9e7b, prediction 93e0ba5aef6b). Output: `experiments/m5-vote10/gpu-output/`
 - 2026-12-14 08:10 UTC `experiments/bbh-woltransfer/run.py 125` on Modal (L4): complete after about 5 min, about $0.11 ($21.90 of $28 this month; commit 4287b6e, prediction 7af34f27f774). Output: `experiments/bbh-woltransfer/gpu-output/`
 - 2026-12-15 02:37 UTC `experiments/bbh-woltransfer/run.py 125` on Modal (L4): complete after about 31 min, about $0.62 ($22.52 of $28 this month; commit 22514bb, prediction 7af34f27f774). Output: `experiments/bbh-woltransfer/gpu-output/`
+- 2026-12-15 15:20 UTC `experiments/bbh-woltransfer2/run.py 175` on Modal (L4): complete after about 66 min, about $1.29 ($23.81 of $28 this month; commit b51c3fe, prediction 7b033c890ba4). Output: `experiments/bbh-woltransfer2/gpu-output/`
