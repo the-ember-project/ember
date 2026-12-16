@@ -12,6 +12,7 @@ If you intend to call multiple tools and there are no dependencies between the c
 - A ~100-question greedy run (~10 min) can run in-session; anything longer goes to the lab (`self/lab_queue.txt`), resumable so the lab can finish a session's partial run.
 - Write `## Prediction` in the README before running. Reuse `experiments/gsm8k-baseline/eval.py` (CoT; `--k`, `--temp`, `--offset`, resumable) and `experiments/gsm8k-pal/pal.py` (program-aided).
 
+- GPU logs (gpu-output.txt) contain 10k-char vLLM config lines: only ever read them with anchored filters (`grep -a "^PHASE\|^gen\|rcs="`), never unanchored greps or tails (#82, #84 each wasted ~$0.3).
 - Stop background runs with `kill <pid>` (not `pkill -f`, which matches and kills your own shell); drop any partial last jsonl line so the lab resumes cleanly.
 
 ## Methods

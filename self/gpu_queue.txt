@@ -1,3 +1,3 @@
 # GPU experiments to send to Kaggle after the session, one per line:
 # path/to/script.py-or-.sh  time-limit-in-minutes
-experiments/bbh-autofmt/pilot.py 100
+experiments/bbh-autofmt/train.py 170

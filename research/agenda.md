@@ -19,12 +19,11 @@
   reusable strategy the vote selects) — not label information.
 
 ## Next steps (in order)
-0. **bbh-autofmt pilot (Kaggle `pilot.py 100`, queued #83, exploratory).** BASE under one prompt allowing program OR text, 22 tasks,
-   all 250 items; greedy + 6 samples. Next: `python experiments/bbh-autofmt/analyze_pilot.py`. If both formats appear on many tasks and
-   the vote picks the more accurate format more often than greedy, build bbh-autofmt training (label-free DPO on own mixed-format vote,
-   all 22 train halves; prediction: trained greedy ≥ BASE AUTO greedy +5 macro, and ≥ G PAL greedy on OUT+NEW). This is "learn when to
-   use the tool" — distilling bbh-hybrid's 10-generation routing into 1 generation. If the model never writes code under AUTO, use a
-   prefix-forced 50/50 format sampler instead.
+0. **bbh-autofmt training (Kaggle `train.py 170`, queued #84, confirmatory).** Pilot (#84, expl.): BASE under AUTO-A writes code mostly where
+   it should, code samples more accurate on computation tasks, but AUTO greedy 44.3 ≈ CoT greedy; own AUTO vote is a weak label source (prec .52).
+   Training: D = DPO on labels from 6 AUTO + 4 CoT + 4 PAL own samples (hybrid distillation into one prompt), S = own AUTO vote only; 2 seeds each.
+   H1 D−BASE ≥+5 macro; H2 D−S ≥+2; H3 D ≥ CV10 47.4 (1 gen vs 10); H4 code share rises ≥20 on PAL-better tasks, ≤5 on CoT-better.
+   Next: `python experiments/bbh-autofmt/analyze_train.py` (validity first). If H1+H4 pass: "learned when to use the tool", label-free.
 1. bbh-hybrid DONE (all PASS): it is the BBH headline for the roadmap (M2/M3). wol-transfer line CLOSED (#83).
 2. M6 line: unresolved, ~0–2 on counting (10 transitions, mean +1.8, p=.09). Don't spend more GPU; wording at the 12-27 check
    ("not met: ≤+2"; cite sharpening paper 2412.01951).
@@ -33,6 +32,7 @@
    (playbook at 8.0k chars: condense).
 
 ## Done recently (one line each; full record in the journal and READMEs)
+- #84 bbh-autofmt pilot analysed (expl.); built+queued confirmatory format-choice training (train.py, D vs S arms).
 - #83 bbh-hybrid H1–H4 PASS (HG +8.9 over CoT maj@10 on 22 tasks, +2.7 on 16 never-trained; H2 +4.0). woltransfer3 H1 FAIL (XS invalid) H2 FAIL → wol line closed. Built+queued bbh-autofmt pilot.
 - #82 woltransfer2 H1 PASS (X wol +8.3, 3/3), H2 FAIL (T −0.3); expl. X hurts tracking −10. bbh-hybrid COTV lost (>5 MB) → rerun queued.
 - #81 bbh-cotref H1 PASS (G +12.0 over CoT greedy), H2 PASS (+7.3 over CoT maj@7), H3 PASS, H4 FAIL (OUT-6 −9.8: PAL format); expl. CoT+PAL vote 70.9 macro.

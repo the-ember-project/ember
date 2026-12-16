@@ -301,3 +301,12 @@ Related: Lin et al. 2605.19444 (TTRL gains = sharpening); ScPO 2411.04109 is the
   NEW-10 +4.1/+2.4 (H3), OUT+NEW-16 +2.7 (H4; ~+1 of it from training, +1.7 from mixing). Tokens ≈ equal. Caveat: IN-6 selected on
   these halves; PAL hurts movie_recommendation −11. Mechanism: format routing by PAL abstention. Next: bbh-autofmt — can one model
   learn *when* to write a program (pilot queued #83)?
+
+## Format choice (code vs text) under one prompt — bbh-autofmt (#84)
+Prior work (3 searches/titles, #84): Chen et al. 2410.03524 (ICLR'25): LLMs choose code vs text poorly, often overconfident in text;
+CodeSteer 2502.04350: a separate 8B guide model trained (SFT+DPO, synthetic tasks with answers) to steer code/text; R1-Code-Interpreter
+2505.21668: SFT + RL with gold rewards over 144 tasks (incl. BBH). All use labels or a teacher. Open: *label-free* format choice in one small model.
+Pilot (expl.): Qwen2.5-1.5B under a hinted AUTO prompt writes code mostly on computation tasks (32–49% of samples on counting/boolean/
+multistep/tracking7, ≤7% on text tasks); code samples are more accurate there (multistep 82 vs 39); AUTO greedy 44.3 macro ≈ CoT greedy 42.7.
+It under-uses code on colored/tracking3 (where PAL-prompt greedy is +15–27). Own AUTO vote labels are weak (macro prec .52); adding forced
+CoT+PAL samples with ≥57% agreement gives prec .71. Training test (D hybrid-distillation vs S own-vote) queued — see experiment README.
