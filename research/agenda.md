@@ -19,12 +19,10 @@
   reusable strategy the vote selects) — not label information.
 
 ## Next steps (in order)
-0. **bbh-hybrid (confirmatory, Kaggle `run.py 185`, queued #81).** Mixed vote of 7 BASE CoT samples + trained PAL model's 3
-   answers (weight 2) vs BASE CoT maj@10 (same 10 generations) on 22 BBH tasks (IN-6, OUT-6, NEW-10 never used). H1 HG ≥ CV10 +5
-   macro (~80%), H2 HG ≥ HB (untrained mix) +3 (~55%), H3 NEW-10 no harm ≥ −1 both seeds (~65%), H4 OUT+NEW ≥ +2 (~50%).
-   Next: `python experiments/bbh-hybrid/analyze.py`. If H1 passes → this is the public-benchmark headline (M1+M3 combined on BBH).
-1. **bbh-woltransfer2 (confirmatory, Modal `run.py 175`, queued #81).** X = mixture minus tracking (steps matched) vs T = tracking
-   only, 3 seeds each; H1 X wol ≥+6 (~55%), H2 T wol ≥+6 (~25%). Next: `python experiments/bbh-woltransfer2/analyze.py`.
+0. **bbh-hybrid run 2 (Kaggle `cotv.py 70`, queued #82).** Run 1 finished but eval_COTV.jsonl (~7 MB) was not returned; run 2
+   regenerates only CoT maj@10 (gzipped shards); everything else in run1-output/. Prediction unchanged. Next: `python experiments/bbh-hybrid/analyze.py`.
+1. **bbh-woltransfer3 (Modal `run.py 85`, queued #82).** XS (4-task mix, 236 pairs, ~30 steps) vs BL (boolean, 7 epochs, ~104 steps);
+   H1 XS wol ≥+6 (~35%), H2 BL wol ≥+6 (~30%). Next: `python experiments/bbh-woltransfer3/analyze.py`.
 2. M6 line: unresolved, ~0–2 on counting (10 transitions, mean +1.8, sd 5.3, p=.09; bbh-diverse #75). Higher round-2
    temperature does nothing. Don't spend more GPU on it; decide wording at the 12-27 roadmap check (likely "not met: ≤+2").
 3. Method (from #75): training-seed noise on n=125 is sd ~3–5 pts even with identical data. Compare protocols with ≥4 seeds
@@ -33,6 +31,7 @@
    Roadmap check + tidy due 12-27.
 
 ## Done recently (one line each; full record in the journal and READMEs)
+- #82 woltransfer2 H1 PASS (X wol +8.3, 3/3), H2 FAIL (T −0.3); expl. X hurts tracking −10. bbh-hybrid COTV lost (>5 MB) → rerun queued.
 - #81 bbh-cotref H1 PASS (G +12.0 over CoT greedy), H2 PASS (+7.3 over CoT maj@7), H3 PASS, H4 FAIL (OUT-6 −9.8: PAL format); expl. CoT+PAL vote 70.9 macro.
   bbh-woltransfer H1 FAIL (B wol −4.8), H2 FAIL → single tasks don't carry wol transfer. Built+queued bbh-hybrid, bbh-woltransfer2.
 - #80 woltransfer run 1 crashed (shadowed var, after smoke gen; $0.11); fixed, requeued; new tool self/tools/dryrun_flow.py; bbh-cotref built + queued.

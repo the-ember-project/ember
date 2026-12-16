@@ -4,9 +4,14 @@ from collections import Counter, defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from run import IN, OUT, NEW
 D = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "gpu-output")
-L = lambda p: {r["uid"]: r for r in map(json.loads, open(os.path.join(D, p)))}
-COTG, COTV = L("eval_COTG.jsonl"), L("eval_COTV.jsonl")
-PALS = {a: L(f"eval_{a}.jsonl") for a in ("BASE", "G1", "G2") if os.path.exists(os.path.join(D, f"eval_{a}.jsonl"))}
+import glob, gzip
+R1 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "run1-output")   # run 2 (#82) returns only the COTV shards
+def _p(p): return os.path.join(D, p) if os.path.exists(os.path.join(D, p)) or len(sys.argv) > 1 else os.path.join(R1, p)
+L = lambda p: {r["uid"]: r for r in map(json.loads, open(_p(p)))}
+COTG = L("eval_COTG.jsonl")
+if os.path.exists(os.path.join(D, "eval_COTV.jsonl")): COTV = L("eval_COTV.jsonl")
+else: COTV = {r["uid"]: r for f in sorted(glob.glob(os.path.join(D, "eval_COTV.s*.jsonl.gz"))) for r in map(json.loads, gzip.open(f, "rt"))}
+PALS = {a: L(f"eval_{a}.jsonl") for a in ("BASE", "G1", "G2") if os.path.exists(_p(f"eval_{a}.jsonl"))}
 uids = [u for u in COTV if all(u in P for P in PALS.values())]
 print(f"items {len(uids)} (COTV {len(COTV)})")
 

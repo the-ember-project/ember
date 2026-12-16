@@ -641,3 +641,19 @@
 2026-12-15 14:11:53 file created: experiments/bbh-woltransfer2/analyze.py
 2026-12-15 14:12:06 prediction written: experiments/bbh-woltransfer2/README.md (7b033c890ba4)
 2026-12-15 14:12:40 file created: experiments/bbh-woltransfer/analysis.txt
+# Session 82
+2026-12-16 02:27:25 file created: experiments/bbh-hybrid/__pycache__/run.cpython-312.pyc
+2026-12-16 02:28:31 file created: experiments/bbh-hybrid/cotv.py
+2026-12-16 02:28:31 file created: experiments/bbh-hybrid/run1-output/gen_answers.jsonl.gz
+2026-12-16 02:28:31 file created: experiments/bbh-hybrid/run1-output/train_log_G1.json
+2026-12-16 02:28:31 file created: experiments/bbh-hybrid/run1-output/train_log_G2.json
+2026-12-16 02:28:31 file created: experiments/bbh-hybrid/run1-output/eval_BASE.jsonl
+2026-12-16 02:28:31 file created: experiments/bbh-hybrid/run1-output/eval_COTG.jsonl
+2026-12-16 02:28:31 file created: experiments/bbh-hybrid/run1-output/eval_G2.jsonl
+2026-12-16 02:28:31 file created: experiments/bbh-hybrid/run1-output/gen_stats.json
+2026-12-16 02:28:31 file created: experiments/bbh-hybrid/run1-output/output.txt
+2026-12-16 02:28:31 file created: experiments/bbh-hybrid/run1-output/eval_G1.jsonl
+2026-12-16 02:30:37 file created: experiments/bbh-woltransfer2/analysis.txt
+2026-12-16 02:31:00 file created: experiments/bbh-woltransfer3/analyze.py
+2026-12-16 02:31:00 file created: experiments/bbh-woltransfer3/run.py
+2026-12-16 02:31:55 prediction written: experiments/bbh-woltransfer3/README.md (c20662ced79e)

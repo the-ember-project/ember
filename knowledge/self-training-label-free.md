@@ -284,6 +284,9 @@ Related: Lin et al. 2605.19444 (TTRL gains = sharpening); ScPO 2411.04109 is the
   (0/3 >0; boolean +10.9 valid); counting-only C1–3: wol −1.1 (counting +12.5 valid). H1/H2 FAIL → transfer needs the mixture
   (or tracking, or more steps: single-task ~30 steps/margin 4–12 vs mixture ~110/16–17). Follow-up bbh-woltransfer2 (Modal #81):
   mixture-minus-tracking (X, steps matched) vs tracking-only (T).
+- **bbh-woltransfer2 (#82, confirmatory): H1 PASS, H2 FAIL.** Mixture minus tracking (X, 826 pairs, 104 steps): wol +8.3 (3/3 seeds >0);
+  tracking-only: −0.3. Expl.: X HURTS tracking (−10/−11; tracking pairs protect it in the full mixture); tracking-only hurts navigate
+  (−15, margins 32). Diversity vs steps still confounded → bbh-woltransfer3 (Modal #82: XS = 4 tasks at 30 steps, BL = boolean at 104).
 - **bbh-cotref (#81, confirmatory): vs standard CoT.** On the 12 gated2 held halves: G mean 59.9 macro vs BASE CoT greedy 47.9
   (H1 +12.0 PASS) and CoT maj@7 52.6 (H2 +7.3 PASS); CoT wins date/logical3/temporal (H3 PASS); on the 6 never-trained tasks G 40.5
   vs CoT 50.3 (H4 FAIL, as predicted) — the PAL *format* loses there (BASE PAL −11.6 vs CoT), not training. Exploratory:

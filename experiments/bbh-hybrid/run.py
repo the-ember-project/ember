@@ -391,7 +391,9 @@ def phase_cot(a):
     a.max_new = a.max_new_cot
     items = [it for it in load_items(a.n_per) if it[2] == "held"]
     g = Gen(a); t0 = time.time()
+    if a.nshard > 1: items = items[a.shard::a.nshard]
     pp = [g.chat(q, cot_instr(t)) for _, t, _, q, _ in items]
+    if a.vote_only: return phase_cotv(a, g, items, pp)
     og, ng = g(pp, 1, 0.0)
     print(f"greedy done {time.time()-t0:.0f}s", flush=True)
     with open(os.path.join(a.out, "eval_COTG.jsonl"), "w") as f:
@@ -405,6 +407,15 @@ def phase_cot(a):
                                     tails=[x[-200:] for x in o])) + "\n")
 
 
+def phase_cotv(a, g, items, pp):
+    """Run 2 (#82): run 1's eval_COTV.jsonl (~7 MB) was written but not returned (file too big). Gzipped, short tails, sharded."""
+    t0 = time.time(); ov, nv = g(pp, a.k_cotv, 0.8)
+    print(f"vote done {time.time()-t0:.0f}s", flush=True)
+    with gzip.open(os.path.join(a.out, f"eval_COTV.s{a.shard}.jsonl.gz"), "wt") as f:
+        for (uid, t, s, q, gold), o, n in zip(items, ov, nv):
+            f.write(json.dumps(dict(uid=uid, task=t, gold=gold, ans=[parse_ans(x, t, q) for x in o], ntok=n,
+                                    tails=[x[-120:] for x in o])) + "\n")
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--phase", default="all"); ap.add_argument("--backend", default="auto")
@@ -414,7 +425,7 @@ def main():
     ap.add_argument("--beta", type=float, default=0.1); ap.add_argument("--alpha", type=float, default=1.0)
     ap.add_argument("--epochs", type=int, default=2); ap.add_argument("--lr", type=float, default=5e-5); ap.add_argument("--mb", type=int, default=2)
     ap.add_argument("--max_len", type=int, default=896); ap.add_argument("--train_seed", type=int, default=6201); ap.add_argument("--name", default="S1"); ap.add_argument("--train_tasks", default="all")
-    ap.add_argument("--eval_arms", default="BASE"); ap.add_argument("--k_pals", type=int, default=2); ap.add_argument("--k_cotv", type=int, default=10); ap.add_argument("--max_new_cot", type=int, default=1024); ap.add_argument("--work", default="/tmp/bbhhy"); ap.add_argument("--out", default=HERE)
+    ap.add_argument("--eval_arms", default="BASE"); ap.add_argument("--k_pals", type=int, default=2); ap.add_argument("--k_cotv", type=int, default=10); ap.add_argument("--max_new_cot", type=int, default=1024); ap.add_argument("--work", default="/tmp/bbhhy"); ap.add_argument("--vote_only", type=int, default=0); ap.add_argument("--shard", type=int, default=0); ap.add_argument("--nshard", type=int, default=1); ap.add_argument("--out", default=HERE)
     a = ap.parse_args(); os.makedirs(a.work, exist_ok=True); os.makedirs(a.out, exist_ok=True)
     if a.phase != "all":   # hard-exit either way (vLLM shutdown hangs, m3-stack run 1)
         rc = 0
@@ -472,6 +483,22 @@ def main():
             run("eval", ["--eval_arms", "BASE,G1,G2", "--seed", str(a.seed + 2)], gpu=0)
         return 0
 
+    if os.environ.get("COTV_ONLY"):   # run 2 (#82): regenerate only the CoT maj@10 samples, one shard per GPU
+        def cv(sm):
+            out = (a.work + "_smoke_out") if sm else a.out; os.makedirs(out, exist_ok=True); n = max(1, min(ngpu, 2)); ps = []
+            for i in range(n):
+                e = dict(os.environ); e["MASTER_PORT"] = str(29500 + i)
+                if ngpu: e["CUDA_VISIBLE_DEVICES"] = str(i)
+                ex = ["--k_cotv", "2", "--max_new_cot", "256", "--n_per", "2"] if sm else ["--n_per", str(a.n_per)]
+                ps.append(subprocess.Popen(me + ["--phase", "cot", "--vote_only", "1", "--shard", str(i), "--nshard", str(n),
+                                                 "--seed", str(a.seed + 1), "--out", out, "--work", a.work] + ex, env=e))
+            rcs = []
+            for p in ps:
+                try: rcs.append(p.wait(timeout=1500 if sm else max(600, LIMIT - (time.time() - T0))))
+                except subprocess.TimeoutExpired: p.kill(); rcs.append(-9)
+            print(f"{'SMOKE ' if sm else ''}COTV rcs={rcs} (total {(time.time()-T0)/60:.0f} min)", flush=True); return max(rcs)
+        if cv(True) != 0: print("smoke failed"); sys.stdout.flush(); os._exit(1)
+        rc = cv(False); print("DONE", rc); sys.stdout.flush(); os._exit(0)
     if flow(True) != 0: print("smoke failed; stopping before the full run"); sys.stdout.flush(); os._exit(1)
     if os.environ.get("SMOKE_ONLY"): print("SMOKE_ONLY done"); sys.stdout.flush(); os._exit(0)
     flow(False); print("DONE"); sys.stdout.flush(); os._exit(0)

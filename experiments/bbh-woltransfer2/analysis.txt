@@ -1,0 +1,79 @@
+gen stats (train half): tracking_shuff cov 0.14 prec 0.89 greedy 0.42; tracking_shuff cov 0.13 prec 1.00 greedy 0.41; object_countin cov 0.78 prec 0.87 greedy 0.62; reasoning_abou cov 0.57 prec 0.94 greedy 0.64; boolean_expres cov 0.88 prec 0.85 greedy 0.67; multistep_arit cov 0.93 prec 1.00 greedy 0.90
+X1: pairs 826 steps 104 last (dpo,nll,acc,margin) [0.347, 0.2926, 0.9, 14.2246]
+X2: pairs 826 steps 104 last (dpo,nll,acc,margin) [0.2756, 0.2744, 0.9, 17.4735]
+X3: pairs 826 steps 104 last (dpo,nll,acc,margin) [0.2888, 0.2677, 0.925, 18.1999]
+T1: pairs 82 steps 36 last (dpo,nll,acc,margin) [0.0648, 0.1444, 1.0, 32.569]
+T2: pairs 82 steps 36 last (dpo,nll,acc,margin) [0.0677, 0.1365, 1.0, 32.4233]
+T3: pairs 82 steps 36 last (dpo,nll,acc,margin) [0.0619, 0.1442, 1.0, 32.2681]
+
+| task | n | BASE | X1 | X2 | X3 | T1 | T2 | T3 |
+| tracking_shuffled_objects_fi | 125 | 44.0 | 36.0 | 37.6 | 28.0 | 84.8 | 88.0 | 80.8 |
+| tracking_shuffled_objects_se | 125 | 25.6 | 14.4 | 20.0 | 9.6 | 82.4 | 89.6 | 82.4 |
+| object_counting | 125 | 64.0 | 74.4 | 73.6 | 78.4 | 58.4 | 65.6 | 67.2 |
+| reasoning_about_colored_obje | 125 | 56.8 | 68.8 | 63.2 | 64.8 | 69.6 | 49.6 | 52.0 |
+| boolean_expressions | 125 | 67.2 | 84.0 | 83.2 | 80.8 | 74.4 | 75.2 | 73.6 |
+| multistep_arithmetic_two | 125 | 93.6 | 97.6 | 99.2 | 100.0 | 96.8 | 96.8 | 96.8 |
+| web_of_lies | 125 | 48.8 | 63.2 | 52.0 | 56.0 | 47.2 | 53.6 | 44.8 |
+| navigate | 125 | 73.6 | 72.8 | 71.2 | 73.6 | 57.6 | 68.0 | 49.6 |
+
+tracking_shuffled_ob X1: -8.0 (17/27, p=0.174) cap 0.0% (BASE 0.0%) answered 103/125
+tracking_shuffled_ob X2: -6.4 (15/23, p=0.256) cap 0.0% (BASE 0.0%) answered 94/125
+tracking_shuffled_ob X3: -16.0 (8/28, p=0.00119) cap 0.0% (BASE 0.0%) answered 93/125
+tracking_shuffled_ob T1: +40.8 (61/10, p=4.64e-10) cap 0.0% (BASE 0.0%) answered 108/125
+tracking_shuffled_ob T2: +44.0 (64/9, p=2.38e-11) cap 0.0% (BASE 0.0%) answered 115/125
+tracking_shuffled_ob T3: +36.8 (59/13, p=3.81e-08) cap 0.0% (BASE 0.0%) answered 105/125
+tracking_shuffled_ob X1: -11.2 (9/23, p=0.0201) cap 0.0% (BASE 0.8%) answered 89/125
+tracking_shuffled_ob X2: -5.6 (16/23, p=0.337) cap 0.0% (BASE 0.8%) answered 71/125
+tracking_shuffled_ob X3: -16.0 (6/26, p=0.000535) cap 0.0% (BASE 0.8%) answered 57/125
+tracking_shuffled_ob T1: +56.8 (76/5, p=2.26e-17) cap 0.0% (BASE 0.8%) answered 109/125
+tracking_shuffled_ob T2: +64.0 (86/6, p=3.09e-19) cap 0.0% (BASE 0.8%) answered 118/125
+tracking_shuffled_ob T3: +56.8 (79/8, p=8.38e-16) cap 0.0% (BASE 0.8%) answered 106/125
+object_counting X1: +10.4 (20/7, p=0.0192) cap 0.0% (BASE 0.0%) answered 125/125
+object_counting X2: +9.6 (20/8, p=0.0357) cap 0.0% (BASE 0.0%) answered 125/125
+object_counting X3: +14.4 (25/7, p=0.0021) cap 0.0% (BASE 0.0%) answered 125/125
+object_counting T1: -5.6 (8/15, p=0.21) cap 0.0% (BASE 0.0%) answered 110/125
+object_counting T2: +1.6 (8/6, p=0.791) cap 0.0% (BASE 0.0%) answered 123/125
+object_counting T3: +3.2 (8/4, p=0.388) cap 0.0% (BASE 0.0%) answered 124/125
+reasoning_about_colo X1: +12.0 (23/8, p=0.0107) cap 0.0% (BASE 0.0%) answered 117/125
+reasoning_about_colo X2: +6.4 (25/17, p=0.28) cap 0.0% (BASE 0.0%) answered 115/125
+reasoning_about_colo X3: +8.0 (21/11, p=0.11) cap 0.0% (BASE 0.0%) answered 117/125
+reasoning_about_colo T1: +12.8 (26/10, p=0.0113) cap 0.0% (BASE 0.0%) answered 116/125
+reasoning_about_colo T2: -7.2 (11/20, p=0.15) cap 0.0% (BASE 0.0%) answered 98/125
+reasoning_about_colo T3: -4.8 (20/26, p=0.461) cap 0.0% (BASE 0.0%) answered 95/125
+boolean_expressions X1: +16.8 (30/9, p=0.00107) cap 0.0% (BASE 2.4%) answered 124/125
+boolean_expressions X2: +16.0 (28/8, p=0.00119) cap 0.0% (BASE 2.4%) answered 122/125
+boolean_expressions X3: +13.6 (25/8, p=0.00455) cap 0.0% (BASE 2.4%) answered 124/125
+boolean_expressions T1: +7.2 (18/9, p=0.122) cap 0.0% (BASE 2.4%) answered 124/125
+boolean_expressions T2: +8.0 (19/9, p=0.0872) cap 0.0% (BASE 2.4%) answered 125/125
+boolean_expressions T3: +6.4 (19/11, p=0.2) cap 0.0% (BASE 2.4%) answered 122/125
+multistep_arithmetic X1: +4.0 (6/1, p=0.125) cap 0.0% (BASE 0.0%) answered 125/125
+multistep_arithmetic X2: +5.6 (7/0, p=0.0156) cap 0.0% (BASE 0.0%) answered 125/125
+multistep_arithmetic X3: +6.4 (8/0, p=0.00781) cap 0.0% (BASE 0.0%) answered 125/125
+multistep_arithmetic T1: +3.2 (4/0, p=0.125) cap 0.0% (BASE 0.0%) answered 125/125
+multistep_arithmetic T2: +3.2 (6/2, p=0.289) cap 0.0% (BASE 0.0%) answered 125/125
+multistep_arithmetic T3: +3.2 (4/0, p=0.125) cap 0.0% (BASE 0.0%) answered 125/125
+web_of_lies X1: +14.4 (35/17, p=0.0175) cap 0.0% (BASE 0.0%) answered 117/125
+web_of_lies X2: +3.2 (27/23, p=0.672) cap 0.0% (BASE 0.0%) answered 112/125
+web_of_lies X3: +7.2 (30/21, p=0.262) cap 0.0% (BASE 0.0%) answered 115/125
+web_of_lies T1: -1.6 (24/26, p=0.888) cap 0.0% (BASE 0.0%) answered 107/125
+web_of_lies T2: +4.8 (28/22, p=0.48) cap 0.8% (BASE 0.0%) answered 111/125
+web_of_lies T3: -4.0 (25/30, p=0.59) cap 0.0% (BASE 0.0%) answered 112/125
+navigate X1: -0.8 (13/14, p=1) cap 0.0% (BASE 0.8%) answered 124/125
+navigate X2: -2.4 (11/14, p=0.69) cap 0.0% (BASE 0.8%) answered 122/125
+navigate X3: +0.0 (10/10, p=1) cap 0.0% (BASE 0.8%) answered 123/125
+navigate T1: -16.0 (13/33, p=0.00453) cap 1.6% (BASE 0.8%) answered 114/125
+navigate T2: -5.6 (10/17, p=0.248) cap 0.0% (BASE 0.8%) answered 115/125
+navigate T3: -24.0 (6/36, p=2.83e-06) cap 2.4% (BASE 0.8%) answered 107/125
+
+Validity: X on counting +11.5 (>=+5: True); T on tracking 5/7 mean +49.9 (>=+15: True)
+wol gains X [14.4, 3.2, 7.2] mean +8.3; T [-1.6, 4.8, -4.0] mean -0.3
+tracking_shuffled_object: X mean -10.1, T mean +40.5
+tracking_shuffled_object: X mean -10.9, T mean +59.2
+object_counting: X mean +11.5, T mean -0.3
+reasoning_about_colored_: X mean +8.8, T mean +0.3
+boolean_expressions: X mean +15.5, T mean +7.2
+multistep_arithmetic_two: X mean +5.3, T mean +3.2
+web_of_lies: X mean +8.3, T mean -0.3
+navigate: X mean -1.1, T mean -15.2
+
+VERDICTS: {'H1': 'PASS', 'H2': 'FAIL'} (valid X: True valid T: True )

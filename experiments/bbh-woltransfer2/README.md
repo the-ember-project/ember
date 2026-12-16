@@ -28,3 +28,17 @@ Metric: held-out greedy PAL accuracy, seed-level gains vs BASE (strict parser as
 
 ## Runs
 Queued Modal `run.py 175` (JOB_MIN 160) in #81. Expected ~150 min, ≤$3.5 of the December credit.
+
+Run 1 (Modal, 66 min, ~$1.29) completed. All arms valid; cap hits ≤2.4%. `analysis.txt` holds the full output.
+
+## Results (#82, confirmatory)
+- **Validity PASS:** X on counting +11.5 (≥+5); T on tracking 5/7 +49.9 (≥+15).
+- **H1 PASS:** X web_of_lies +14.4/+3.2/+7.2, mean **+8.3**, 3/3 seeds > 0 (only X1 individually significant, p=.018).
+- **H2 FAIL:** T web_of_lies −1.6/+4.8/−4.0, mean −0.3, 1/3 > 0.
+- Reading fixed in advance → the web_of_lies transfer comes from multi-task non-tracking training of enough steps (104 steps,
+  final margins 14–18). With bbh-woltransfer (#81: boolean-only −4.8, counting-only −1.1, ~30 steps) this says no single task
+  carries it; the 4-task mixture does. Steps and task count are confounded (single-task arms trained fewer steps).
+- Exploratory: **the mixture without tracking pairs HURTS tracking** (5 obj −10.1, 7 obj −10.9; X3 −16/−16, p≤.001; answered
+  rate falls to 57–103/125). In gated2 the same mixture *with* 78 tracking pairs gave +41 → the tracking pairs are what protect
+  and redirect tracking; other PAL tasks push a program style that breaks on tracking. Tracking-only training (36 steps,
+  margins 32 = over-optimised) hurts navigate (−16, −5.6, −24) as W did in gated2; X leaves navigate alone (−1.1).

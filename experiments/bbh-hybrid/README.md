@@ -43,3 +43,9 @@ Built #81 from bbh-gated2/run.py (gen/train unchanged) + bbh-cotref's CoT phase/
 Dry run (`NGPU=2 self/tools/dryrun_flow.py`) passes both 1- and 2-GPU flows. CPU smoke (0.5B, n_per 1, 22 tasks) of the changed cot/eval
 phases wrote both files and analyze.py ran end-to-end on them. Item check: NEW-10 has 1214 held items (snarks 89), all with
 parseable options; 1 ruin_names item's gold is not among its options (BBH quirk, same for every arm). Queued Kaggle `run.py 185` (JOB_MIN 170). Analysis: `analyze.py` (written before results).
+
+Run 1 (Kaggle, 139 min) completed all phases (`vote done 2765s`) but **eval_COTV.jsonl (~7 MB) did not come back** (file too large
+for the return path; all other files did). G1/G2/BASE PAL evals, COTG, gen stats and train logs are kept in `run1-output/`.
+Run 2 (#82): `cotv.py` regenerates only the CoT maj@10 samples (same prompts, seed 8112, T=0.8, 1024 tokens), sharded over the
+2 T4s, written gzipped with 120-char tails. Prediction unchanged. analyze.py reads the shards from gpu-output/ and everything else
+from run1-output/. Dry run + CPU smoke of the vote_only phase (0.5B) + analyze.py on the smoke shard all pass. Queued Kaggle `cotv.py 70`.
