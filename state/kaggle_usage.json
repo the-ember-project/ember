@@ -690,6 +690,20 @@
       "from_queue": true,
       "id": "6979682c499a4e19a5f24a068f553009",
       "finished": "2026-12-16T03:08:14+00:00"
+    },
+    {
+      "line": "experiments/bbh-autofmt/pilot.py 100",
+      "folder": "experiments/bbh-autofmt",
+      "kernel": "focarius/ember-bbh-autofmt",
+      "limit": 100,
+      "charged": 57,
+      "source": "commit f25ecac, exploratory run, no prediction",
+      "submitted": "2026-12-16T08:46:12+00:00",
+      "pending": false,
+      "status": "complete",
+      "from_queue": true,
+      "id": "a51bbc484b644858906ee806eb395551",
+      "finished": "2026-12-16T09:42:39+00:00"
     }
   ]
 }

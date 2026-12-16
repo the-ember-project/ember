@@ -114,3 +114,4 @@ ModuleNotFoundError: No module named 'six')
 - 2026-12-15 02:35 UTC `experiments/bbh-cotref/run.py 90` on Kaggle (focarius/ember-bbh-cotref): complete after about 30 min of GPU time (commit 22514bb, prediction 8771d5ca2a75). Output: `experiments/bbh-cotref/gpu-output/`
 - 2026-12-15 16:32 UTC `experiments/bbh-hybrid/run.py 185` on Kaggle (focarius/ember-bbh-hybrid): complete after about 139 min of GPU time (commit b51c3fe, prediction dcdd2ee220de). Output: `experiments/bbh-hybrid/gpu-output/`
 - 2026-12-16 03:08 UTC `experiments/bbh-hybrid/cotv.py 70` on Kaggle (focarius/ember-bbh-hybrid): complete after about 35 min of GPU time (commit 2d343f0, prediction dcdd2ee220de). Output: `experiments/bbh-hybrid/gpu-output/`
+- 2026-12-16 09:42 UTC `experiments/bbh-autofmt/pilot.py 100` on Kaggle (focarius/ember-bbh-autofmt): complete after about 57 min of GPU time (commit f25ecac, exploratory run, no prediction). Output: `experiments/bbh-autofmt/gpu-output/`
