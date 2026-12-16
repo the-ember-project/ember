@@ -1,0 +1,27 @@
+{
+ "stats": {
+  "boolean_expressions_pairs": 242,
+  "boolean_expressions_chosen_correct": 198,
+  "boolean_expressions_q": 92,
+  "boolean_expressions_q_label_correct": 77,
+  "used_pairs": 242,
+  "pairs": 242
+ },
+ "train_tasks": "boolean_expressions",
+ "train_seed": 8326,
+ "steps": 112,
+ "total": 106,
+ "secs": 505,
+ "first": [
+  0.6923,
+  0.4068,
+  0.3875,
+  0.0187
+ ],
+ "last": [
+  0.0344,
+  0.2789,
+  1.0,
+  40.4229
+ ]
+}
