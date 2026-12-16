@@ -18,6 +18,7 @@ A small open model (≤3B, runs on a laptop CPU) that reasons reliably by combin
   object_counting +45 = +34 prompt repair + ~+13 training beyond the best prompt (4 seeds, #70–72); null/n.s. on
   web_of_lies, dyck, shapes, colored (+6, fixed parser); no transfer from tracking-only training (#67). One multi-task model on 6 tasks (#78, replicated #79 with 3 fresh seeds):
   IN +21 mean (tracking +41, non-tracking +11), no harm on 5 untrained tasks, web_of_lies (untrained) +10 in 8/8 models.
+  Hybrid (#83, 22 tasks, equal 10 gens): CoT samples + trained-PAL vote +8.9 over CoT maj@10; +2.7 on 16 never-trained tasks.
   vs standard CoT (#81): +12.0 over BASE CoT greedy, +7.3 over CoT maj@7 on 12 tasks, but −9.8 on the 6 untrained (PAL format). "Trained ≈ own vote" is only a rough tendency (navigate +12 over it).
 - M5: NOT MET after 3 designs (best V10 82.3/81.5 vs 83.2; training adds ≤+1 under L2 once voting). Stopped tuning votes on the test set.
 - M6: FAILED on GSM8K (2×; round 2 saturates at the own vote, ~75–76 greedy) and on BBH counting.

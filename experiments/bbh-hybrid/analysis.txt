@@ -1,0 +1,42 @@
+items 2662 (COTV 2662)
+| task | n | COT_G | CV7 | CV10 | PAL_BASE | PAL_G1 | PAL_G2 | HB | HG1 | HG2 | PAL unparsed G1 |
+| tracking_shuffled_objects_fi | 125 | 17.6 | 20.8 | 18.4 | 44.0 | 71.2 | 47.2 | 33.6 | 67.2 | 59.2 | 12 |
+| tracking_shuffled_objects_se | 125 | 18.4 | 18.4 | 22.4 | 25.6 | 61.6 | 35.2 | 40.0 | 65.6 | 51.2 | 20 |
+| object_counting | 125 | 58.4 | 61.6 | 65.6 | 64.0 | 78.4 | 80.0 | 71.2 | 82.4 | 80.8 | 2 |
+| reasoning_about_colored_obje | 125 | 41.6 | 42.4 | 44.0 | 56.8 | 68.8 | 64.0 | 66.4 | 74.4 | 73.6 | 6 |
+| boolean_expressions | 125 | 80.0 | 82.4 | 81.6 | 67.2 | 85.6 | 79.2 | 83.2 | 85.6 | 83.2 | 4 |
+| multistep_arithmetic_two | 125 | 60.0 | 72.0 | 76.0 | 92.8 | 96.8 | 97.6 | 95.2 | 99.2 | 99.2 | 0 |
+| navigate | 125 | 63.2 | 65.6 | 68.0 | 72.8 | 75.2 | 76.8 | 71.2 | 76.0 | 75.2 | 5 |
+| web_of_lies | 125 | 48.0 | 60.0 | 60.8 | 48.0 | 47.2 | 48.8 | 57.6 | 56.8 | 60.8 | 15 |
+| logical_deduction_three_obje | 125 | 54.4 | 59.2 | 60.0 | 20.8 | 18.4 | 18.4 | 55.2 | 58.4 | 52.0 | 49 |
+| date_understanding | 125 | 47.2 | 49.6 | 53.6 | 9.6 | 6.4 | 8.8 | 54.4 | 51.2 | 50.4 | 89 |
+| temporal_sequences | 125 | 16.0 | 17.6 | 13.6 | 5.6 | 4.0 | 1.6 | 15.2 | 9.6 | 13.6 | 84 |
+| penguins_in_a_table | 73 | 69.9 | 67.1 | 69.9 | 78.1 | 83.6 | 79.5 | 82.2 | 86.3 | 83.6 | 15 |
+| tracking_shuffled_objects_th | 125 | 38.4 | 33.6 | 32.8 | 65.6 | 84.0 | 84.8 | 55.2 | 80.0 | 73.6 | 5 |
+| logical_deduction_five_objec | 125 | 26.4 | 33.6 | 32.0 | 20.8 | 5.6 | 9.6 | 37.6 | 33.6 | 31.2 | 67 |
+| logical_deduction_seven_obje | 125 | 25.6 | 25.6 | 24.8 | 14.4 | 7.2 | 8.8 | 23.2 | 28.0 | 30.4 | 72 |
+| disambiguation_qa | 125 | 44.8 | 48.0 | 50.4 | 18.4 | 15.2 | 15.2 | 48.0 | 45.6 | 46.4 | 43 |
+| geometric_shapes | 125 | 16.0 | 16.8 | 20.8 | 7.2 | 8.0 | 8.0 | 17.6 | 17.6 | 17.6 | 49 |
+| hyperbaton | 125 | 58.4 | 65.6 | 68.0 | 56.0 | 63.2 | 60.8 | 64.8 | 69.6 | 64.8 | 9 |
+| movie_recommendation | 125 | 42.4 | 56.8 | 62.4 | 12.8 | 13.6 | 15.2 | 51.2 | 51.2 | 50.4 | 62 |
+| ruin_names | 125 | 32.0 | 37.6 | 38.4 | 31.2 | 6.4 | 9.6 | 44.0 | 39.2 | 40.8 | 64 |
+| salient_translation_error_de | 125 | 27.2 | 25.6 | 24.0 | 19.2 | 11.2 | 14.4 | 29.6 | 29.6 | 25.6 | 34 |
+| snarks | 89 | 52.8 | 55.1 | 55.1 | 39.3 | 50.6 | 48.3 | 55.1 | 55.1 | 51.7 | 11 |
+ALL22 macro: COT_G 42.7, CV7 46.1, CV10 47.4, PAL_BASE 39.6, PAL_G1 43.7, PAL_G2 41.4, HB 52.3, HG1 57.4, HG2 55.2, HG mean 56.3
+IN6 macro: COT_G 46.0, CV7 49.6, CV10 51.3, PAL_BASE 58.4, PAL_G1 77.1, PAL_G2 67.2, HB 64.9, HG1 79.1, HG2 74.5, HG mean 76.8
+OUT6 macro: COT_G 49.8, CV7 53.2, CV10 54.3, PAL_BASE 39.1, PAL_G1 39.1, PAL_G2 39.0, HB 56.0, HG1 56.4, HG2 55.9, HG mean 56.2
+NEW10 macro: COT_G 36.4, CV7 39.8, CV10 40.9, PAL_BASE 28.5, PAL_G1 26.5, PAL_G2 27.5, HB 42.6, HG1 44.9, HG2 43.2, HG mean 44.1
+OUT+NEW16 macro: COT_G 41.4, CV7 44.8, CV10 45.9, PAL_BASE 32.5, PAL_G1 31.2, PAL_G2 31.8, HB 47.6, HG1 49.2, HG2 48.0, HG mean 48.6
+CoT greedy cap 0.7%, samples cap 0.1%; max unparsed greedy 4.0% (geometric_shapes), samples 2.5% (web_of_lies)
+validity G1: IN6 PAL greedy gain +18.7 (>= +10)
+validity G2: IN6 PAL greedy gain +8.8 (>= +10)
+mean tokens per item: {'CV10': 1910, 'HB': 1832, 'HG1': 1810, 'HG2': 1818}
+pooled HG1 vs CV10: fixed 452 broken 186 p=1.72e-26
+pooled HG1 vs HB: fixed 316 broken 180 p=1.07e-09
+pooled HG2 vs CV10: fixed 401 broken 191 p=3.89e-18
+pooled HG2 vs HB: fixed 278 broken 198 p=0.000285
+pooled HB vs CV10: fixed 312 broken 182 p=5.32e-09
+H1 HG - CV10 ALL22 = +8.9 (>= +5): PASS
+H2 HG - HB ALL22 = +4.0 (>= +3): PASS
+H3 NEW10 HG_s - CV10 = +4.1, +2.4 (both >= -1): PASS
+H4 OUT+NEW16 HG - CV10 = +2.7 (>= +2): PASS

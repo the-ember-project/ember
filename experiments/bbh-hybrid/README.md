@@ -49,3 +49,26 @@ for the return path; all other files did). G1/G2/BASE PAL evals, COTG, gen stats
 Run 2 (#82): `cotv.py` regenerates only the CoT maj@10 samples (same prompts, seed 8112, T=0.8, 1024 tokens), sharded over the
 2 T4s, written gzipped with 120-char tails. Prediction unchanged. analyze.py reads the shards from gpu-output/ and everything else
 from run1-output/. Dry run + CPU smoke of the vote_only phase (0.5B) + analyze.py on the smoke shard all pass. Queued Kaggle `cotv.py 70`.
+
+## Results (run 2 + run1-output, #83) — confirmatory
+Validity: CoT greedy cap 0.7%, sample cap 0.1%, max CoT unparsed 4.0% greedy (geometric_shapes) / 2.5% samples → OK.
+G training: IN-6 PAL greedy gain G1 +18.7, G2 +8.8 → mean +13.8 ≥ +10 (passes as worded, on the mean; **G2 alone is below +10**,
+a weaker seed). Full table: `analysis.txt`.
+
+| macro | COT_G | CV7 | CV10 | HB | HG1 | HG2 | HG mean |
+|---|---|---|---|---|---|---|---|
+| ALL-22 | 42.7 | 46.1 | 47.4 | 52.3 | 57.4 | 55.2 | 56.3 |
+| IN-6 | 46.0 | 49.6 | 51.3 | 64.9 | 79.1 | 74.5 | 76.8 |
+| OUT-6 | 49.8 | 53.2 | 54.3 | 56.0 | 56.4 | 55.9 | 56.2 |
+| NEW-10 | 36.4 | 39.8 | 40.9 | 42.6 | 44.9 | 43.2 | 44.1 |
+| OUT+NEW-16 | 41.4 | 44.8 | 45.9 | 47.6 | 49.2 | 48.0 | 48.6 |
+
+- **H1 PASS:** HG − CV10 = **+8.9** on ALL-22 (≥+5; guess was +9). Both seeds pass alone (+10.0, +7.8). Pooled items HG1 vs CV10 452/186.
+- **H2 PASS:** HG − HB = **+4.0** (≥+3). Most of it is IN-6 (+11.9); OUT+NEW only +1.0. Mixing alone (HB − CV10) is +4.9.
+- **H3 PASS:** NEW-10 HG1 − CV10 +4.1, HG2 +2.4 (both ≥ −1).
+- **H4 PASS (narrowly):** OUT+NEW-16 HG − CV10 = **+2.7** (≥+2). Mostly from mixing (HB +1.7); training adds +1.0 there.
+- Tokens per item at matched 10 generations: CV10 1910, HG 1810–1818 (no extra cost).
+- Caveats: IN-6 was selected on these same held-out halves (inflates IN-6 and so ALL-22, not OUT/NEW). Per-task losses vs CV10:
+  movie_recommendation −11, logical_five ~0, temporal −2; PAL parses a wrong option there and outvotes split CoT. One run, 2 training seeds.
+- Reading: at equal generation count, voting CoT samples together with a label-free PAL-trained model's answers beats a pure CoT
+  vote by +8.9 macro on 22 BBH tasks; on the 16 tasks the training never saw it is +2.7, of which about +1 is from training.

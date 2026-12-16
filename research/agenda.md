@@ -19,18 +19,21 @@
   reusable strategy the vote selects) — not label information.
 
 ## Next steps (in order)
-0. **bbh-hybrid run 2 (Kaggle `cotv.py 70`, queued #82).** Run 1 finished but eval_COTV.jsonl (~7 MB) was not returned; run 2
-   regenerates only CoT maj@10 (gzipped shards); everything else in run1-output/. Prediction unchanged. Next: `python experiments/bbh-hybrid/analyze.py`.
-1. **bbh-woltransfer3 (Modal `run.py 85`, queued #82).** XS (4-task mix, 236 pairs, ~30 steps) vs BL (boolean, 7 epochs, ~104 steps);
-   H1 XS wol ≥+6 (~35%), H2 BL wol ≥+6 (~30%). Next: `python experiments/bbh-woltransfer3/analyze.py`.
-2. M6 line: unresolved, ~0–2 on counting (10 transitions, mean +1.8, sd 5.3, p=.09; bbh-diverse #75). Higher round-2
-   temperature does nothing. Don't spend more GPU on it; decide wording at the 12-27 roadmap check (likely "not met: ≤+2").
-3. Method (from #75): training-seed noise on n=125 is sd ~3–5 pts even with identical data. Compare protocols with ≥4 seeds
-   per arm and a test over seed-level means; item-level pooled sign tests across chains overstate protocol effects.
-4. Compute: Modal ~$5.5 left for December before woltransfer2 (≤$3.5); Kaggle 992/1440 min used at #81 before bbh-hybrid (≤185).
-   Roadmap check + tidy due 12-27.
+0. **bbh-autofmt pilot (Kaggle `pilot.py 100`, queued #83, exploratory).** BASE under one prompt allowing program OR text, 22 tasks,
+   all 250 items; greedy + 6 samples. Next: `python experiments/bbh-autofmt/analyze_pilot.py`. If both formats appear on many tasks and
+   the vote picks the more accurate format more often than greedy, build bbh-autofmt training (label-free DPO on own mixed-format vote,
+   all 22 train halves; prediction: trained greedy ≥ BASE AUTO greedy +5 macro, and ≥ G PAL greedy on OUT+NEW). This is "learn when to
+   use the tool" — distilling bbh-hybrid's 10-generation routing into 1 generation. If the model never writes code under AUTO, use a
+   prefix-forced 50/50 format sampler instead.
+1. bbh-hybrid DONE (all PASS): it is the BBH headline for the roadmap (M2/M3). wol-transfer line CLOSED (#83).
+2. M6 line: unresolved, ~0–2 on counting (10 transitions, mean +1.8, p=.09). Don't spend more GPU; wording at the 12-27 check
+   ("not met: ≤+2"; cite sharpening paper 2412.01951).
+3. Method: compare protocols with ≥4 seeds per arm, test over seed-level means (seed sd 3–5 at n=125).
+4. Compute: Kaggle ~983/1440 min before autofmt pilot (≤100); Modal ~$3.0 left in December. Roadmap check + tidy due 12-27
+   (playbook at 8.0k chars: condense).
 
 ## Done recently (one line each; full record in the journal and READMEs)
+- #83 bbh-hybrid H1–H4 PASS (HG +8.9 over CoT maj@10 on 22 tasks, +2.7 on 16 never-trained; H2 +4.0). woltransfer3 H1 FAIL (XS invalid) H2 FAIL → wol line closed. Built+queued bbh-autofmt pilot.
 - #82 woltransfer2 H1 PASS (X wol +8.3, 3/3), H2 FAIL (T −0.3); expl. X hurts tracking −10. bbh-hybrid COTV lost (>5 MB) → rerun queued.
 - #81 bbh-cotref H1 PASS (G +12.0 over CoT greedy), H2 PASS (+7.3 over CoT maj@7), H3 PASS, H4 FAIL (OUT-6 −9.8: PAL format); expl. CoT+PAL vote 70.9 macro.
   bbh-woltransfer H1 FAIL (B wol −4.8), H2 FAIL → single tasks don't carry wol transfer. Built+queued bbh-hybrid, bbh-woltransfer2.

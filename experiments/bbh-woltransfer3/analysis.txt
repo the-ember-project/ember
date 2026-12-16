@@ -1,0 +1,79 @@
+gen stats (train half): tracking_shuff cov 0.14 prec 0.94 greedy 0.43; tracking_shuff cov 0.11 prec 1.00 greedy 0.41; object_countin cov 0.78 prec 0.83 greedy 0.62; reasoning_abou cov 0.62 prec 0.94 greedy 0.63; boolean_expres cov 0.87 prec 0.85 greedy 0.67; multistep_arit cov 0.97 prec 1.00 greedy 0.89
+XS1: pairs 236 steps 30 last (dpo,nll,acc,margin) [0.4533, 0.2793, 0.925, 6.3964]
+XS2: pairs 236 steps 30 last (dpo,nll,acc,margin) [0.4222, 0.2763, 0.9625, 7.3561]
+XS3: pairs 236 steps 30 last (dpo,nll,acc,margin) [0.4164, 0.2899, 0.9375, 8.1391]
+BL1: pairs 242 steps 112 last (dpo,nll,acc,margin) [0.0316, 0.2999, 1.0, 41.031]
+BL2: pairs 242 steps 112 last (dpo,nll,acc,margin) [0.0262, 0.2784, 1.0, 42.5662]
+BL3: pairs 242 steps 112 last (dpo,nll,acc,margin) [0.0344, 0.2789, 1.0, 40.4229]
+
+| task | n | BASE | XS1 | XS2 | XS3 | BL1 | BL2 | BL3 |
+| tracking_shuffled_objects_fi | 125 | 44.8 | 32.8 | 25.6 | 28.8 | 28.8 | 32.8 | 21.6 |
+| tracking_shuffled_objects_se | 125 | 25.6 | 28.0 | 15.2 | 20.8 | 8.8 | 12.0 | 5.6 |
+| object_counting | 125 | 64.0 | 67.2 | 58.4 | 66.4 | 56.0 | 51.2 | 58.4 |
+| reasoning_about_colored_obje | 125 | 57.6 | 64.8 | 67.2 | 64.0 | 62.4 | 59.2 | 61.6 |
+| boolean_expressions | 125 | 67.2 | 75.2 | 86.4 | 83.2 | 77.6 | 68.0 | 74.4 |
+| multistep_arithmetic_two | 125 | 93.6 | 100.0 | 99.2 | 100.0 | 90.4 | 91.2 | 80.8 |
+| web_of_lies | 125 | 48.0 | 54.4 | 54.4 | 36.8 | 56.8 | 47.2 | 49.6 |
+| navigate | 125 | 72.0 | 72.0 | 76.0 | 74.4 | 60.8 | 62.4 | 60.8 |
+
+tracking_shuffled_ob XS1: -12.0 (11/26, p=0.0201) cap 0.0% (BASE 0.0%) answered 100/125
+tracking_shuffled_ob XS2: -19.2 (5/29, p=3.86e-05) cap 0.0% (BASE 0.0%) answered 94/125
+tracking_shuffled_ob XS3: -16.0 (7/27, p=0.000821) cap 0.0% (BASE 0.0%) answered 89/125
+tracking_shuffled_ob BL1: -16.0 (10/30, p=0.00222) cap 0.0% (BASE 0.0%) answered 82/125
+tracking_shuffled_ob BL2: -12.0 (13/28, p=0.0275) cap 0.0% (BASE 0.0%) answered 82/125
+tracking_shuffled_ob BL3: -23.2 (8/37, p=1.54e-05) cap 0.0% (BASE 0.0%) answered 64/125
+tracking_shuffled_ob XS1: +2.4 (14/11, p=0.69) cap 0.0% (BASE 0.8%) answered 78/125
+tracking_shuffled_ob XS2: -10.4 (3/16, p=0.00443) cap 0.0% (BASE 0.8%) answered 69/125
+tracking_shuffled_ob XS3: -4.8 (9/15, p=0.307) cap 0.0% (BASE 0.8%) answered 70/125
+tracking_shuffled_ob BL1: -16.8 (4/25, p=0.000104) cap 0.0% (BASE 0.8%) answered 56/125
+tracking_shuffled_ob BL2: -13.6 (10/27, p=0.00763) cap 0.0% (BASE 0.8%) answered 58/125
+tracking_shuffled_ob BL3: -20.0 (2/27, p=1.62e-06) cap 0.0% (BASE 0.8%) answered 42/125
+object_counting XS1: +3.2 (19/15, p=0.608) cap 0.0% (BASE 0.0%) answered 119/125
+object_counting XS2: -5.6 (12/19, p=0.281) cap 0.8% (BASE 0.0%) answered 122/125
+object_counting XS3: +2.4 (15/12, p=0.701) cap 0.0% (BASE 0.0%) answered 123/125
+object_counting BL1: -8.0 (9/19, p=0.0872) cap 0.0% (BASE 0.0%) answered 113/125
+object_counting BL2: -12.8 (9/25, p=0.00904) cap 0.0% (BASE 0.0%) answered 107/125
+object_counting BL3: -5.6 (13/20, p=0.296) cap 0.8% (BASE 0.0%) answered 107/125
+reasoning_about_colo XS1: +7.2 (16/7, p=0.0931) cap 0.0% (BASE 0.0%) answered 117/125
+reasoning_about_colo XS2: +9.6 (19/7, p=0.029) cap 0.0% (BASE 0.0%) answered 118/125
+reasoning_about_colo XS3: +6.4 (17/9, p=0.169) cap 1.6% (BASE 0.0%) answered 114/125
+reasoning_about_colo BL1: +4.8 (16/10, p=0.327) cap 0.0% (BASE 0.0%) answered 119/125
+reasoning_about_colo BL2: +1.6 (18/16, p=0.864) cap 0.0% (BASE 0.0%) answered 118/125
+reasoning_about_colo BL3: +4.0 (20/15, p=0.5) cap 0.0% (BASE 0.0%) answered 116/125
+boolean_expressions XS1: +8.0 (22/12, p=0.121) cap 0.0% (BASE 2.4%) answered 123/125
+boolean_expressions XS2: +19.2 (28/4, p=1.93e-05) cap 0.0% (BASE 2.4%) answered 122/125
+boolean_expressions XS3: +16.0 (30/10, p=0.00222) cap 0.0% (BASE 2.4%) answered 124/125
+boolean_expressions BL1: +10.4 (24/11, p=0.041) cap 0.0% (BASE 2.4%) answered 120/125
+boolean_expressions BL2: +0.8 (18/17, p=1) cap 0.0% (BASE 2.4%) answered 113/125
+boolean_expressions BL3: +7.2 (26/17, p=0.222) cap 0.0% (BASE 2.4%) answered 120/125
+multistep_arithmetic XS1: +6.4 (8/0, p=0.00781) cap 0.0% (BASE 0.0%) answered 125/125
+multistep_arithmetic XS2: +5.6 (7/0, p=0.0156) cap 0.0% (BASE 0.0%) answered 125/125
+multistep_arithmetic XS3: +6.4 (8/0, p=0.00781) cap 0.0% (BASE 0.0%) answered 125/125
+multistep_arithmetic BL1: -3.2 (5/9, p=0.424) cap 0.0% (BASE 0.0%) answered 125/125
+multistep_arithmetic BL2: -2.4 (5/8, p=0.581) cap 0.0% (BASE 0.0%) answered 125/125
+multistep_arithmetic BL3: -12.8 (5/21, p=0.00249) cap 0.0% (BASE 0.0%) answered 125/125
+web_of_lies XS1: +6.4 (29/21, p=0.322) cap 1.6% (BASE 0.0%) answered 118/125
+web_of_lies XS2: +6.4 (29/21, p=0.322) cap 0.8% (BASE 0.0%) answered 112/125
+web_of_lies XS3: -11.2 (24/38, p=0.098) cap 1.6% (BASE 0.0%) answered 109/125
+web_of_lies BL1: +8.8 (30/19, p=0.152) cap 0.0% (BASE 0.0%) answered 117/125
+web_of_lies BL2: -0.8 (30/31, p=1) cap 0.0% (BASE 0.0%) answered 104/125
+web_of_lies BL3: +1.6 (35/33, p=0.904) cap 0.8% (BASE 0.0%) answered 113/125
+navigate XS1: +0.0 (8/8, p=1) cap 0.0% (BASE 1.6%) answered 119/125
+navigate XS2: +4.0 (12/7, p=0.359) cap 0.0% (BASE 1.6%) answered 120/125
+navigate XS3: +2.4 (15/12, p=0.701) cap 2.4% (BASE 1.6%) answered 117/125
+navigate BL1: -11.2 (12/26, p=0.0336) cap 0.8% (BASE 1.6%) answered 117/125
+navigate BL2: -9.6 (16/28, p=0.0961) cap 0.8% (BASE 1.6%) answered 110/125
+navigate BL3: -11.2 (16/30, p=0.0541) cap 1.6% (BASE 1.6%) answered 117/125
+
+Validity: XS on counting +0.0 (>=+5: False); BL on boolean +6.1 (>=+5: True)
+wol gains X [6.4, 6.4, -11.2] mean +0.5; T [8.8, -0.8, 1.6] mean +3.2
+tracking_shuffled_object: X mean -15.7, T mean -17.1
+tracking_shuffled_object: X mean -4.3, T mean -16.8
+object_counting: X mean +0.0, T mean -8.8
+reasoning_about_colored_: X mean +7.7, T mean +3.5
+boolean_expressions: X mean +14.4, T mean +6.1
+multistep_arithmetic_two: X mean +6.1, T mean -6.1
+web_of_lies: X mean +0.5, T mean +3.2
+navigate: X mean +2.1, T mean -10.7
+
+VERDICTS: {'H1': 'FAIL', 'H2': 'FAIL'} (valid XS: False valid BL: True )

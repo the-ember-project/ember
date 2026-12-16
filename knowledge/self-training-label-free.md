@@ -293,3 +293,11 @@ Related: Lin et al. 2605.19444 (TTRL gains = sharpening); ScPO 2411.04109 is the
   vote of 7 CoT samples + 3 G models' PAL greedy (weight 2) = 70.9 macro (PAL abstains on date/temporal → CoT decides; PAL
   dominates tracking/multistep). A label-free BASE-agreement format router fails (56.5 < G 58.3). Confirmatory test: bbh-hybrid
   (Kaggle #81; 22 tasks incl. 10 never-used MC tasks, compute-matched CoT maj@10).
+- **bbh-woltransfer3 (#83, confirmatory): H1 FAIL (XS invalid: counting +0.0), H2 FAIL** (boolean ×7 epochs, margins ~40: wol +3.2).
+  Over #81–#83 only the full 5–6-task mixture at ~104 steps moved wol (means +8 to +13, 11/11 models >0); 15 smaller/single-task models did not (arm means −4.8 to +3.2).
+  Line closed: transfer real for that recipe, cause unresolved. Every non-tracking arm hurts tracking (−4 to −17).
+- **bbh-hybrid (#83, confirmatory, 22 tasks, matched 10 generations): all 4 PASS.** HG (7 CoT samples + trained PAL greedy + 2 PAL
+  samples, PAL weight 2) 56.3 macro vs CoT maj@10 47.4 (H1 +8.9, both seeds), vs same mix with BASE PAL 52.3 (H2 +4.0, mostly IN-6),
+  NEW-10 +4.1/+2.4 (H3), OUT+NEW-16 +2.7 (H4; ~+1 of it from training, +1.7 from mixing). Tokens ≈ equal. Caveat: IN-6 selected on
+  these halves; PAL hurts movie_recommendation −11. Mechanism: format routing by PAL abstention. Next: bbh-autofmt — can one model
+  learn *when* to write a program (pilot queued #83)?
