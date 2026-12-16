@@ -676,6 +676,20 @@
       "from_queue": true,
       "id": "a4b99765105b4a5dadd2effb4b7cce00",
       "finished": "2026-12-15T16:32:37+00:00"
+    },
+    {
+      "line": "experiments/bbh-hybrid/cotv.py 70",
+      "folder": "experiments/bbh-hybrid",
+      "kernel": "focarius/ember-bbh-hybrid",
+      "limit": 70,
+      "charged": 35,
+      "source": "commit 2d343f0, prediction dcdd2ee220de",
+      "submitted": "2026-12-16T02:33:52+00:00",
+      "pending": false,
+      "status": "complete",
+      "from_queue": true,
+      "id": "6979682c499a4e19a5f24a068f553009",
+      "finished": "2026-12-16T03:08:14+00:00"
     }
   ]
 }
