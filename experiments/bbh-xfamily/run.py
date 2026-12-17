@@ -364,11 +364,16 @@ def main():
             except ImportError: subprocess.run([sys.executable, "-m", "pip", "install", "-q", "vllm", "peft"], timeout=1200, check=True)
             try: import cutlass   # bbh-strategy-pilot run 1: vLLM 0.34 warmup imports cutlass, missing on Kaggle
             except Exception: subprocess.run([sys.executable, "-m", "pip", "install", "-q", "nvidia-cutlass-dsl"], timeout=600, check=False)
+            # run 1 (#87): the check used gpu_memory_utilization=0.5, too little for a 3B model's KV cache, so the whole
+            # job fell back to HF and timed out in gen (201 GPU min lost). Check with the SAME settings as Gen.
             subprocess.run([sys.executable, "-c", "from vllm import LLM, SamplingParams; "
-                            f"l=LLM('{a.model}', dtype='half', max_model_len=1024, gpu_memory_utilization=0.5); "
+                            f"l=LLM('{a.model}', dtype='half', max_model_len=2048, gpu_memory_utilization=0.85, enable_lora=True, max_lora_rank=16, max_loras=1); "
                             "print('VLLM_OK', l.generate(['2+2='], SamplingParams(max_tokens=8))[0].outputs[0].text)"], timeout=900, check=True)
             a.backend = "vllm"
-        except Exception as e: print("vLLM unavailable, falling back to HF:", repr(e)[:300], flush=True)
+        except Exception as e:
+            print("vLLM unavailable:", repr(e)[:300], flush=True)
+            if not os.environ.get("ALLOW_HF"):   # HF generation of a 3B model cannot finish the main run in time: abort cheaply
+                print("ABORT: no vLLM; HF fallback too slow for this job", flush=True); sys.exit(1)
     try:
         import torch; ngpu = torch.cuda.device_count()
     except Exception: ngpu = 0

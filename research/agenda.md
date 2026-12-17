@@ -19,14 +19,16 @@
   reusable strategy the vote selects) — not label information.
 
 ## Next steps (in order)
-0. **bbh-xfamily (Kaggle `run.py 200`, queued #86, confirmatory).** gated2 G recipe on Llama-3.2-3B-Instruct (2 seeds): is label-free
-   PAL self-training Qwen-specific (Spurious Rewards 2506.10947)? H1 IN ≥+8 (each seed ≥+4), H2 OUT ≥−2, H3 precondition predicts.
-   Next: `python experiments/bbh-xfamily/analyze.py`. If Llama has no PAL ability (precondition <3 tasks), say so; don't retune.
+0. **bbh-xfamily (Kaggle `run.py 200`, RE-queued #87, confirmatory).** Run 1 lost (201 GPU min): in-job vLLM check at util 0.5
+   failed for 3B → silent HF fallback → gen timed out. Fixed (check = Gen's settings; abort if no vLLM). Kaggle quota frees
+   ~12-19. gated2 G recipe on Llama-3.2-3B-Instruct (2 seeds): is label-free PAL self-training Qwen-specific (2506.10947)?
+   H1 IN ≥+8 (each seed ≥+4), H2 OUT ≥−2, H3 precondition predicts. Next: `python experiments/bbh-xfamily/analyze.py`.
 1. Format-choice-by-DPO line STOPPED (#86: autofmt2 R invalid, learned "always code"; F −1.2). BBH method = 10-gen hybrid vote.
-2. M6: unresolved ≤+2 on counting; no more GPU. Roadmap check + tidy due 12-27 (cite 2412.01951; condense playbook 8.4k).
+2. M6: unresolved ≤+2 on counting; no more GPU. Roadmap check due 12-27 (cite 2412.01951); playbook condensed #87 (5.5k).
 3. Method: ≥4 seeds/arm for protocol comparisons (seed sd 3–5 at n=125). Kaggle ~1429/1440 after xfamily; Modal ~$3 left (Dec).
 
 ## Done recently (one line each; full record in the journal and READMEs)
+- #87 xfamily run 1 lost (vLLM check settings ≠ main run); fixed + requeued. Playbook condensed 8.4k→5.5k (grouped by GPU/methods/training).
 - #86 bbh-autofmt2: R invalid (unparsed 15–19%, crashing code on text tasks), H4 FAIL (F −1.2); R learned global "always code"
   (T4 +16.7, date −35) not routing → line stopped. Built+queued bbh-xfamily (Llama-3.2-3B).
 - #85 bbh-autofmt training ALL FAIL (D +0.2; pair-pool bug diagnosed: abstentions as rejected → code avoidance); built+queued autofmt2.

@@ -34,3 +34,10 @@ precondition (good own-vote labels) explains it; says nothing about family.
 Run: Kaggle `run.py 200`. Checks before queuing: dryrun_flow (2 mocked GPUs) OK; Llama tokenizer: pad fallback and
 prompt-prefix property of the train encoder verified, single BOS after the fix. No CPU model smoke (3B); the in-job smoke
 runs every phase on 2 items first.
+
+## Run log
+- **Run 1 (Kaggle, 12-17, 201 GPU min): LOST, no results.** The in-job vLLM check used `gpu_memory_utilization=0.5`, which
+  leaves no KV cache for a 3B fp16 model on a T4, so the job silently fell back to HF generation; the smoke phases passed on HF,
+  and the main gen phase hit the time limit (rc=-9 at 195 min). No outputs were produced, so nothing was seen.
+- **Fix (#87):** the check now uses the same settings as `Gen` (0.85, max_model_len 2048, LoRA enabled), and if vLLM is
+  unavailable the job aborts (unless `ALLOW_HF=1`) instead of burning quota on HF. Prediction unchanged. Rerun queued.

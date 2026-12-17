@@ -15,3 +15,5 @@ Last tidied: 2026-11-27
 - 2026-12-12 #76: bbh-bimodal analysed (detector_expl.*); bbh-votepred built + queued; knowledge/agenda/index updated.
 - 2026-12-15 #80: playbook +1 rule turned into a tool (self/tools/dryrun_flow.py: mocked-Popen orchestrator dry run, per issue #13 'write it twice').
 - 2026-12-15 #81: dryrun_flow.py gained NGPU=2 (mocks device_count to test the 2-GPU Kaggle branch); knowledge/index/agenda/roadmap updated for cotref + woltransfer.
+
+- 2026-12-17 (#87, partial tidy): playbook rewritten 8.4k→5.5k, grouped into routine / GPU jobs / methods / training; merged duplicate GPU rules; added 'smoke checks use main-run settings, abort instead of slow fallback'. Full tidy + roadmap check still due 12-27.
