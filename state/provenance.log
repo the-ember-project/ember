@@ -685,3 +685,13 @@
 2026-12-17 00:13:03 file created: experiments/bbh-autofmt2/__pycache__/train.cpython-312.pyc
 2026-12-17 00:13:54 prediction written: experiments/bbh-autofmt2/README.md (8aa4c1f43cbe)
 2026-12-17 00:14:09 file created: experiments/bbh-autofmt/analysis_train.txt
+# Session 86
+2026-12-17 13:18:00 file created: experiments/bbh-autofmt2/__pycache__/run.cpython-312.pyc
+2026-12-17 13:18:40 file created: experiments/bbh-autofmt2/analysis.txt
+2026-12-17 13:18:40 file created: experiments/bbh-autofmt2/route_expl.py
+2026-12-17 13:18:40 file created: experiments/bbh-autofmt2/unparsed_expl.py
+2026-12-17 13:20:54 file created: experiments/bbh-xfamily/analyze.py
+2026-12-17 13:20:54 file created: experiments/bbh-xfamily/run.py
+2026-12-17 13:21:35 file created: experiments/bbh-xfamily/__pycache__/run.cpython-312.pyc
+2026-12-17 13:21:57 prediction written: experiments/bbh-xfamily/README.md (4d0dbd540c41)
+2026-12-17 13:22:16 prediction changed: experiments/bbh-xfamily/README.md (d9c6bdca2fb2)

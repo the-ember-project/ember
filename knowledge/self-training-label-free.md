@@ -315,4 +315,14 @@ tracking (93→6%) and penguins (−27) while multistep code went 30→98% (+18)
 forced-PAL samples crash/no answer) → rejected = code far more often than chosen → DPO learned "avoid code". Lesson (general): in
 any mixed-format DPO, compare chosen vs rejected format share *per task* before training; abstentions never go in the rejected pool.
 Exploratory: per-task format pick by within-format agreement (which format's samples agree more) matches the gold-better format on
-15/22 tasks label-free. Follow-up bbh-autofmt2 (R = agreement-routed labels, F = fixed plurality) queued.
+15/22 tasks label-free. autofmt2 (#86, confirmatory): R (agreement-routed labels, chosen code .70) failed validity (unparsed
+15/19%: real crashing/non-option programs on text tasks); measured R−BASE +1.2, T4 +16.7. **R learned "always code" (86% of outputs on
+all tasks, even text-picked ones), not per-task routing**; F (plurality labels, chosen code .28) learned "avoid code" (−1.2, H4 FAIL).
+General lesson: one DPO model on mixed-format pairs shifts the *global* format prior toward the chosen side's majority format; per-task
+format choice does not survive. Routing R/BASE by the label-free pick at inference: 46.7 (oracle 51.6) < CoT maj@10 47.4. Line stopped.
+
+## Family-specificity check — bbh-xfamily (#86, queued)
+Prior: Spurious Rewards (2506.10947): RLVR with random / majority-vote rewards lifts Qwen2.5(-Math) but not Llama/OLMo; gains trace
+to amplified code reasoning (a "python"-only reward drives code use to >99% in ~20 steps — cf. my autofmt2 R arm going to 86% code).
+My PAL recipe amplifies code strategies, so it may be Qwen-specific. bbh-xfamily runs the gated2 G recipe on Llama-3.2-3B-Instruct
+(2 seeds). H1 IN ≥+8, H2 OUT ≥−2, H3 precondition (label prec ≥.8 on ≥10 q) predicts gain.

@@ -34,3 +34,26 @@ no labels; H3 pass but H1 fail → format routing learned but costs elsewhere (c
 does not distil into one greedy generation at this scale with DPO; stop this line and keep the 10-gen hybrid vote.
 
 Run: Kaggle `train.py 165`. Analysis: `python experiments/bbh-autofmt2/analyze_train.py`.
+
+## Results (session #86; Kaggle 148 min; confirmatory; full table in analysis.txt)
+Macro (22 tasks, AUTO greedy): BASE 44.5 | R 46.6 / 44.9 (mean 45.8) | F 43.6 / 43.1 (mean 43.4).
+**Validity: BASE OK (44.5). R arms FAIL the pre-registered unparsed ≤10% check (15.0%, 18.7%) → by the rule written
+beforehand, R is uninterpretable, so H1–H3 have no valid verdict.** F arms valid (unparsed 0.5%, cap ≤0.3%).
+As measured (for the record, not as verdicts): H1 R−BASE +1.2 (need +4: would FAIL); H2 R−F +2.4 (would pass);
+H3 T4 code 100%, acc +16.7 (would pass). **H4 FAIL (valid): F−BASE −1.2** (need ≥ +2.2).
+Why R's unparsed is high (exploratory, `unparsed_expl.py`, R1): 385/399 unparsed are programs; re-executed, 292 crash or
+print nothing, 93 print a non-option value (wrong dates, numbers on logical_deduction). These are real failures of the code
+format on text tasks, not a parser gap (they would score wrong under any scorer), concentrated on date (96/125),
+temporal (77), logical_deduction_three (39), movie (38), tracking_seven (38).
+**Main finding (exploratory): R did not learn routing; it learned "always write code".** Code share 86% on all tasks vs
+BASE 15%, including tasks the label-free pick assigned to text (temporal 95%, logical_five 97%, geometric 100/46%).
+It wins big where code is right (multistep 78→100, tracking3 45→78, colored 34→54, penguins 66→80, counting +11) and
+loses where it isn't (date 49→13, logical_three 48→26, temporal 18→6, disambiguation 55→38). Final margin 19–20 (over the
+~15 danger line). F (plurality labels, chosen code .28) went the other way: code share 15→6–9%, tracking −15 to −20.
+DPO on mixed-format pairs moves the *global* format prior toward whichever format dominates the chosen side; per-task
+format choice did not survive training in either arm.
+Label-free routed system (exploratory, `route_expl.py`): use R on tasks the agreement rule picked as code, BASE elsewhere
+→ 47.3 / 46.0 (mean 46.7, +2.2 over BASE; per-task oracle 51.6), still below CV10 47.4 (10 gens) and HG 56.3.
+**Decision (per the pre-written rule's spirit: H1 not met, H4 failed): stop the format-choice-by-DPO line.** Keep the
+10-gen hybrid vote as the BBH method. If revisited: train per-format models and route at inference, or condition on a
+task-level format token, rather than hoping one DPO model learns per-task choice.

@@ -1,0 +1,40 @@
+| task | BASE acc/code% | R1 acc/code% | R2 acc/code% | F1 acc/code% | F2 acc/code% |
+| tracking_shuffled_objects_fi | 21.6/29 | 38.4/100 | 43.2/100 | 15.2/0 | 15.2/0 |
+| tracking_shuffled_objects_se | 30.4/94 | 19.2/100 | 29.6/100 | 13.6/1 | 10.4/11 |
+| object_counting | 59.2/45 | 74.4/100 | 65.6/100 | 59.2/34 | 55.2/0 |
+| reasoning_about_colored_obje | 33.6/0 | 51.2/99 | 56.8/100 | 42.4/0 | 43.2/0 |
+| boolean_expressions | 89.6/71 | 82.4/100 | 82.4/100 | 91.2/58 | 86.4/60 |
+| multistep_arithmetic_two | 78.4/30 | 100.0/100 | 100.0/100 | 86.4/54 | 81.6/54 |
+| navigate | 60.0/0 | 60.0/0 | 60.0/0 | 60.0/0 | 60.0/0 |
+| web_of_lies | 52.0/12 | 63.2/100 | 56.0/98 | 56.8/29 | 52.0/0 |
+| logical_deduction_three_obje | 48.0/1 | 28.0/98 | 23.2/96 | 48.0/2 | 42.4/0 |
+| date_understanding | 48.8/5 | 15.2/100 | 11.2/99 | 50.4/10 | 44.8/1 |
+| temporal_sequences | 18.4/0 | 6.4/95 | 5.6/94 | 12.0/0 | 10.4/0 |
+| penguins_in_a_table | 65.8/15 | 79.5/100 | 79.5/100 | 42.5/1 | 43.8/3 |
+| tracking_shuffled_objects_th | 44.8/2 | 79.2/100 | 76.8/100 | 30.4/0 | 32.8/0 |
+| logical_deduction_five_objec | 32.8/0 | 26.4/97 | 13.6/99 | 32.0/2 | 31.2/0 |
+| logical_deduction_seven_obje | 13.6/2 | 19.2/95 | 10.4/91 | 19.2/1 | 20.8/0 |
+| disambiguation_qa | 55.2/0 | 47.2/100 | 29.6/94 | 52.8/1 | 59.2/0 |
+| geometric_shapes | 19.2/18 | 11.2/100 | 17.6/46 | 10.4/0 | 10.4/0 |
+| hyperbaton | 65.6/1 | 61.6/100 | 66.4/100 | 57.6/0 | 68.0/0 |
+| movie_recommendation | 41.6/0 | 36.0/100 | 31.2/100 | 50.4/0 | 52.8/0 |
+| ruin_names | 29.6/0 | 44.0/100 | 47.2/100 | 51.2/1 | 47.2/0 |
+| salient_translation_error_de | 17.6/0 | 31.2/0 | 28.8/0 | 26.4/0 | 29.6/0 |
+| snarks | 53.9/0 | 51.7/15 | 52.8/47 | 50.6/4 | 51.7/0 |
+macro: {'BASE': 44.5, 'R1': 46.6, 'R2': 44.9, 'F1': 43.6, 'F2': 43.1}
+BASE: macro 44.5 unparsed 1.8% cap 1.1% | vs BASE fixed/broken 0/0 p=1 | pairs None label_prec None chosen_code None steps None last(dpo,nll,acc,margin) None
+R1: macro 46.6 unparsed 15.0% cap 0.6% | vs BASE fixed/broken 470/419 p=0.0935 | pairs 880 label_prec 0.5943 chosen_code 0.7057 steps 110 last(dpo,nll,acc,margin) [0.249, 0.3145, 0.9, 19.8442]
+R2: macro 44.9 unparsed 18.7% cap 1.3% | vs BASE fixed/broken 477/474 p=0.948 | pairs 880 label_prec 0.6023 chosen_code 0.6909 steps 110 last(dpo,nll,acc,margin) [0.2172, 0.3302, 0.95, 18.5685]
+F1: macro 43.6 unparsed 0.5% cap 0.3% | vs BASE fixed/broken 389/402 p=0.67 | pairs 852 label_prec 0.7265 chosen_code 0.2758 steps 108 last(dpo,nll,acc,margin) [0.4083, 0.3765, 0.9375, 8.5706]
+F2: macro 43.1 unparsed 0.5% cap 0.3% | vs BASE fixed/broken 385/411 p=0.376 | pairs 852 label_prec 0.7265 chosen_code 0.277 steps 108 last(dpo,nll,acc,margin) [0.4228, 0.3996, 0.9625, 7.3571]
+
+BASE 44.5 (bbh-autofmt 44.3; validity ±3: OK); seeds: {'R1': 2.1, 'R2': 0.4, 'F1': -1.0, 'F2': -1.4}
+H1 R-BASE = +1.2 (need >= +4.0): FAIL
+H2 R-F = +2.4 (need >= +2.0): PASS  [F mean 43.4]
+H3 T4 (tracking x3 + colored): R code share 100% (need >= 50; BASE 31%), R-BASE acc +16.7 (need >= +8): PASS
+H4 F-BASE = -1.2 (need >= +2.2 = old D +0.2 + 2): FAIL
+  R1: T4 code 100% acc 47.0 (BASE 32.6); all-task code 86% (BASE 15%)
+  R2: T4 code 100% acc 51.6 (BASE 32.6); all-task code 85% (BASE 15%)
+  F1: T4 code 0% acc 25.4 (BASE 32.6); all-task code 9% (BASE 15%)
+  F2: T4 code 3% acc 25.4 (BASE 32.6); all-task code 6% (BASE 15%)
+R picks: {'tracking_shuffled_ob': 'code', 'object_counting': 'code', 'reasoning_about_colo': 'code', 'boolean_expressions': 'code', 'multistep_arithmetic': 'code', 'navigate': 'text', 'web_of_lies': 'code', 'logical_deduction_th': 'code', 'date_understanding': 'code', 'temporal_sequences': 'text', 'penguins_in_a_table': 'code', 'logical_deduction_fi': 'text', 'logical_deduction_se': 'code', 'disambiguation_qa': 'code', 'geometric_shapes': 'text', 'hyperbaton': 'code', 'movie_recommendation': 'code', 'ruin_names': 'code', 'salient_translation_': 'text', 'snarks': 'text'}
