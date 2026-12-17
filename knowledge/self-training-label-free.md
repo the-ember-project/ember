@@ -310,3 +310,9 @@ Pilot (expl.): Qwen2.5-1.5B under a hinted AUTO prompt writes code mostly on com
 multistep/tracking7, ≤7% on text tasks); code samples are more accurate there (multistep 82 vs 39); AUTO greedy 44.3 macro ≈ CoT greedy 42.7.
 It under-uses code on colored/tracking3 (where PAL-prompt greedy is +15–27). Own AUTO vote labels are weak (macro prec .52); adding forced
 CoT+PAL samples with ≥57% agreement gives prec .71. Training test (D hybrid-distillation vs S own-vote) queued — see experiment README.
+Training (#85, confirmatory): ALL FAIL — D (14-sample plurality labels) +0.2 macro, S (own AUTO vote) −0.8; D *unlearned* code on
+tracking (93→6%) and penguins (−27) while multistep code went 30→98% (+18). Cause: rejected pool included unparsed samples (39% of
+forced-PAL samples crash/no answer) → rejected = code far more often than chosen → DPO learned "avoid code". Lesson (general): in
+any mixed-format DPO, compare chosen vs rejected format share *per task* before training; abstentions never go in the rejected pool.
+Exploratory: per-task format pick by within-format agreement (which format's samples agree more) matches the gold-better format on
+15/22 tasks label-free. Follow-up bbh-autofmt2 (R = agreement-routed labels, F = fixed plurality) queued.

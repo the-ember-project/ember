@@ -60,3 +60,22 @@ held items: pilot AUTO-A greedy 44.3, CoT maj@10 (CV10) 47.4, HB (7 CoT + 3 base
   chosen-code share, final log-ratio margins, D vs HB/HG.
 - **Validity** (checked before reading H1–H4): this job's BASE macro within ±3 of 44.3; trained arms' unparsed ≤10% of held items and cap
   hits (ntok ≥1020) ≤5%. If a trained arm fails validity, its hypotheses are reported as not interpretable.
+
+## Training results (confirmatory, #85; Kaggle 145 min; `analysis_train.txt`)
+Validity OK: BASE 44.3 (= pilot), unparsed ≤1.6%, cap hits ≤0.9% in every arm. Macro (22 tasks): BASE 44.3, D1 44.6, D2 44.4,
+S1 44.3, S2 42.6. Item-level vs BASE: D1 409/385 (p=.41), D2 407/392 (p=.62).
+- **H1 FAIL**: D − BASE = +0.2 (need ≥ +5).
+- **H2 FAIL**: D − S = +1.0 (need ≥ +2).
+- **H3 FAIL**: D 44.5 < CV10 47.4.
+- **H4 FAIL**: code share on PAL-better tasks +10 (need +20; all of it multistep 30→98%), CoT-better −1.4.
+Per task (exploratory): D gains multistep +18, hyperbaton +16, movie +15, ruin +17, salient +9 (the last four also gain under S,
+i.e. a generic answer-format effect of training, not format choice); D loses tracking3/5/7 −12/−4/−14 (code share 30→1%,
+93→6%), penguins −27 (code 15→0), temporal −6, geometric −7. Final log-ratio margins 10.8/11.4 (D), 9.6/9.4 (S): not extreme.
+
+Diagnosis (exploratory, `label_rules_expl.py` → `label_rules_expl.txt`, and per-task pair stats in train_log_*.json):
+the D pair builder drew rejected outputs from *all* non-label samples, including unparsed ones; 39% of forced-PAL samples are
+unparsed, so rejected outputs were code much more often than chosen ones on nearly every task (snarks .14 vs .56, navigate
+.26 vs .43) and DPO learned to avoid code. Only multistep had chosen code > rejected code (.60 vs .27) and it is the only task
+where code rose. Second, the ≥8/14 plurality barely labels tracking 5/7 (coverage .02–.03). A label-free per-task format pick
+by within-format agreement chooses the gold-better format on 15/22 tasks (all large-gap tasks except logical_deduction_three,
+ruin_names). Follow-up with both fixes: `../bbh-autofmt2` (queued #85).

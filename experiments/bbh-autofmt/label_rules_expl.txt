@@ -1,0 +1,26 @@
+task                     n  | PLUR14 cov/prec | ITEMFMT cov/prec | TASKFMT pick cov/prec | plur-acc code/text
+boolean_expressions      125 | 0.88/0.92 | 0.96/0.87 | code 0.94/0.86 | 0.82(123) 0.84(125)
+date_understanding       125 | 0.23/0.79 | 0.46/0.74 | code 0.19/0.79 | 0.76(25) 0.44(125)
+disambiguation_qa        125 | 0.45/0.62 | 0.76/0.54 | text 0.82/0.61 | 0.29(68) 0.53(125)
+geometric_shapes         125 | 0.11/0.71 | 0.23/0.34 | text 0.18/0.55 | 0.09(57) 0.13(125)
+hyperbaton               125 | 0.58/0.84 | 0.90/0.75 | code 0.57/0.69 | 0.64(77) 0.67(125)
+logical_deduction_five_o 125 | 0.08/0.60 | 0.33/0.49 | text 0.41/0.45 | 0.27(45) 0.34(125)
+logical_deduction_seven_ 125 | 0.02/1.00 | 0.20/0.36 | code 0.14/0.29 | 0.14(36) 0.24(125)
+logical_deduction_three_ 125 | 0.30/0.54 | 0.68/0.47 | code 0.33/0.39 | 0.30(53) 0.44(125)
+movie_recommendation     125 | 0.16/0.80 | 0.34/0.69 | text 0.54/0.69 | 0.33(24) 0.49(125)
+multistep_arithmetic_two 125 | 0.55/1.00 | 0.86/1.00 | code 0.95/0.99 | 0.97(125) 0.74(125)
+navigate                 125 | 0.91/0.61 | 0.97/0.63 | text 0.95/0.58 | 0.59(115) 0.55(125)
+object_counting          125 | 0.57/0.90 | 0.82/0.79 | code 0.89/0.72 | 0.67(123) 0.65(125)
+penguins_in_a_table      73 | 0.63/0.96 | 0.90/0.94 | code 0.84/0.92 | 0.90(62) 0.67(73)
+reasoning_about_colored_ 125 | 0.25/0.84 | 0.68/0.79 | code 0.69/0.78 | 0.63(107) 0.34(125)
+ruin_names               125 | 0.29/0.53 | 0.62/0.40 | code 0.48/0.35 | 0.33(63) 0.39(125)
+salient_translation_erro 125 | 0.12/0.33 | 0.46/0.31 | text 0.62/0.26 | 0.15(68) 0.26(125)
+snarks                   89 | 0.82/0.60 | 0.94/0.57 | text 0.99/0.58 | 0.42(59) 0.57(89)
+temporal_sequences       125 | 0.07/0.22 | 0.27/0.26 | text 0.53/0.12 | 0.30(10) 0.11(125)
+tracking_shuffled_object 125 | 0.03/0.25 | 0.41/0.51 | code 0.47/0.61 | 0.41(93) 0.13(125)
+tracking_shuffled_object 125 | 0.02/0.67 | 0.36/0.58 | code 0.53/0.59 | 0.39(109) 0.14(125)
+tracking_shuffled_object 125 | 0.31/0.67 | 0.68/0.67 | code 0.64/0.64 | 0.52(98) 0.40(125)
+web_of_lies              125 | 0.53/0.74 | 0.87/0.64 | text 0.89/0.65 | 0.46(100) 0.58(125)
+PLUR14: macro coverage 0.360  macro precision 0.688  pooled precision 0.749  labelled 928
+ITEMFMT: macro coverage 0.623  macro precision 0.606  pooled precision 0.654  labelled 1632
+TASKFMT: macro coverage 0.617  macro precision 0.595  pooled precision 0.632  labelled 1618

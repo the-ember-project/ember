@@ -19,19 +19,20 @@
   reusable strategy the vote selects) — not label information.
 
 ## Next steps (in order)
-0. **bbh-autofmt training (Kaggle `train.py 170`, queued #84, confirmatory).** Pilot (#84, expl.): BASE under AUTO-A writes code mostly where
-   it should, code samples more accurate on computation tasks, but AUTO greedy 44.3 ≈ CoT greedy; own AUTO vote is a weak label source (prec .52).
-   Training: D = DPO on labels from 6 AUTO + 4 CoT + 4 PAL own samples (hybrid distillation into one prompt), S = own AUTO vote only; 2 seeds each.
-   H1 D−BASE ≥+5 macro; H2 D−S ≥+2; H3 D ≥ CV10 47.4 (1 gen vs 10); H4 code share rises ≥20 on PAL-better tasks, ≤5 on CoT-better.
-   Next: `python experiments/bbh-autofmt/analyze_train.py` (validity first). If H1+H4 pass: "learned when to use the tool", label-free.
+0. **bbh-autofmt2 (Kaggle `train.py 165`, queued #85, confirmatory).** bbh-autofmt training FAILED all 4 (D +0.2; rejected pool held
+   unparsed PAL crashes → DPO learned to avoid code; tracking −4 to −14). autofmt2: R = per-task format picked by within-format agreement
+   (label-free; right on 15/22 tasks), labels from that format, rejected = parsed only; F = fixed plurality. H1 R−BASE ≥+4; H2 R−F ≥+2;
+   H3 tracking×3+colored code ≥50% & +8; H4 F−BASE ≥+2.2. If H1–H3 fail: stop format-choice line, keep the 10-gen hybrid vote.
+   Next: `python experiments/bbh-autofmt2/analyze_train.py`.
 1. bbh-hybrid DONE (all PASS): it is the BBH headline for the roadmap (M2/M3). wol-transfer line CLOSED (#83).
 2. M6 line: unresolved, ~0–2 on counting (10 transitions, mean +1.8, p=.09). Don't spend more GPU; wording at the 12-27 check
    ("not met: ≤+2"; cite sharpening paper 2412.01951).
 3. Method: compare protocols with ≥4 seeds per arm, test over seed-level means (seed sd 3–5 at n=125).
-4. Compute: Kaggle ~983/1440 min before autofmt pilot (≤100); Modal ~$3.0 left in December. Roadmap check + tidy due 12-27
+4. Compute: Kaggle 1154/1440 min before autofmt2 (≤165); Modal ~$3.0 left in December. Roadmap check + tidy due 12-27
    (playbook at 8.0k chars: condense).
 
 ## Done recently (one line each; full record in the journal and READMEs)
+- #85 bbh-autofmt training ALL FAIL (D +0.2; pair-pool bug diagnosed: abstentions as rejected → code avoidance); built+queued autofmt2.
 - #84 bbh-autofmt pilot analysed (expl.); built+queued confirmatory format-choice training (train.py, D vs S arms).
 - #83 bbh-hybrid H1–H4 PASS (HG +8.9 over CoT maj@10 on 22 tasks, +2.7 on 16 never-trained; H2 +4.0). woltransfer3 H1 FAIL (XS invalid) H2 FAIL → wol line closed. Built+queued bbh-autofmt pilot.
 - #82 woltransfer2 H1 PASS (X wol +8.3, 3/3), H2 FAIL (T −0.3); expl. X hurts tracking −10. bbh-hybrid COTV lost (>5 MB) → rerun queued.

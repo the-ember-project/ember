@@ -1,0 +1,39 @@
+| task | BASE acc/code% | D1 acc/code% | D2 acc/code% | S1 acc/code% | S2 acc/code% |
+| tracking_shuffled_objects_fi | 21.6/30 | 18.4/2 | 16.0/0 | 11.2/0 | 10.4/0 |
+| tracking_shuffled_objects_se | 29.6/93 | 12.0/1 | 20.0/11 | 12.8/17 | 12.0/0 |
+| object_counting | 60.0/45 | 58.4/50 | 56.0/11 | 62.4/62 | 61.6/29 |
+| reasoning_about_colored_obje | 35.2/0 | 39.2/0 | 43.2/0 | 40.0/0 | 37.6/0 |
+| boolean_expressions | 89.6/71 | 89.6/81 | 86.4/49 | 92.0/92 | 88.0/77 |
+| multistep_arithmetic_two | 79.2/30 | 96.8/98 | 97.6/99 | 79.2/74 | 72.0/22 |
+| navigate | 60.0/0 | 60.0/0 | 60.0/0 | 60.0/0 | 60.0/0 |
+| web_of_lies | 50.4/12 | 50.4/0 | 51.2/0 | 51.2/0 | 48.8/0 |
+| logical_deduction_three_obje | 47.2/1 | 40.0/0 | 40.0/0 | 43.2/0 | 43.2/0 |
+| date_understanding | 46.4/6 | 48.0/4 | 48.8/2 | 51.2/5 | 45.6/1 |
+| temporal_sequences | 18.4/0 | 12.8/0 | 12.0/0 | 9.6/0 | 8.8/0 |
+| penguins_in_a_table | 65.8/15 | 37.0/0 | 41.1/0 | 52.1/10 | 39.7/0 |
+| tracking_shuffled_objects_th | 44.8/0 | 29.6/0 | 35.2/0 | 31.2/0 | 30.4/0 |
+| logical_deduction_five_objec | 33.6/0 | 27.2/0 | 32.0/1 | 31.2/0 | 31.2/0 |
+| logical_deduction_seven_obje | 14.4/2 | 28.8/2 | 20.8/0 | 22.4/1 | 30.4/0 |
+| disambiguation_qa | 56.0/0 | 58.4/0 | 44.0/0 | 53.6/0 | 47.2/2 |
+| geometric_shapes | 17.6/18 | 10.4/0 | 10.4/0 | 20.0/0 | 10.4/0 |
+| hyperbaton | 64.8/1 | 80.8/0 | 81.6/0 | 68.0/0 | 64.8/0 |
+| movie_recommendation | 40.8/0 | 57.6/0 | 54.4/0 | 60.0/0 | 60.8/0 |
+| ruin_names | 29.6/0 | 48.0/0 | 45.6/0 | 44.8/0 | 47.2/0 |
+| salient_translation_error_de | 17.6/0 | 27.2/0 | 26.4/0 | 24.8/0 | 33.6/0 |
+| snarks | 51.7/0 | 50.6/0 | 53.9/0 | 53.9/0 | 53.9/0 |
+macro: {'BASE': 44.3, 'D1': 44.6, 'D2': 44.4, 'S1': 44.3, 'S2': 42.6}
+BASE: macro 44.3 unparsed 1.6% cap 0.9% | vs BASE fixed/broken 0/0 p=1 | pairs None label_prec None chosen_code None steps None last(dpo,nll,acc,margin) None
+D1: macro 44.6 unparsed 0.2% cap 0.2% | vs BASE fixed/broken 409/385 p=0.414 | pairs 880 label_prec 0.7443 chosen_code 0.3091 steps 110 last(dpo,nll,acc,margin) [0.3588, 0.3364, 0.95, 10.8303]
+D2: macro 44.4 unparsed 0.2% cap 0.3% | vs BASE fixed/broken 407/392 p=0.62 | pairs 880 label_prec 0.7443 chosen_code 0.3023 steps 110 last(dpo,nll,acc,margin) [0.3517, 0.3984, 0.95, 11.3841]
+S1: macro 44.3 unparsed 0.7% cap 0.2% | vs BASE fixed/broken 401/394 p=0.832 | pairs 880 label_prec 0.6114 chosen_code 0.1557 steps 110 last(dpo,nll,acc,margin) [0.4017, 0.3982, 0.875, 9.6318]
+S2: macro 42.6 unparsed 0.2% cap 0.1% | vs BASE fixed/broken 393/426 p=0.263 | pairs 880 label_prec 0.6057 chosen_code 0.1398 steps 110 last(dpo,nll,acc,margin) [0.3829, 0.3511, 0.925, 9.3603]
+
+BASE 44.3 (pilot 44.3; validity ±3: OK)
+H1 D-BASE = +0.2 (need >= +5.0): FAIL
+H2 D-S = +1.0 (need >= +2.0): FAIL  [S mean 43.5]
+H3 D = 44.5 vs CV10 47.4: FAIL   (refs: HB 52.3, HG 56.3)
+H4 code share D-BASE: PAL-better +10.0 (need >= +20), CoT-better -1.4 (need <= +5): FAIL
+  D1: code PAL-better 25% CoT-better 11% (BASE 15/10); acc PAL-better 46.0 CoT-better 48.2 (BASE 45.2/45.6)
+  D2: code PAL-better 25% CoT-better 6% (BASE 15/10); acc PAL-better 48.0 CoT-better 45.0 (BASE 45.2/45.6)
+  S1: code PAL-better 18% CoT-better 12% (BASE 15/10); acc PAL-better 40.4 CoT-better 48.2 (BASE 45.2/45.6)
+  S2: code PAL-better 5% CoT-better 10% (BASE 15/10); acc PAL-better 37.6 CoT-better 47.2 (BASE 45.2/45.6)
