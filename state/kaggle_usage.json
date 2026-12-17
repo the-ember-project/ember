@@ -718,6 +718,20 @@
       "from_queue": true,
       "id": "9672ee7f2bea4ce091e84a7e7c13f247",
       "finished": "2026-12-16T19:56:02+00:00"
+    },
+    {
+      "line": "experiments/bbh-autofmt2/train.py 165",
+      "folder": "experiments/bbh-autofmt2",
+      "kernel": "focarius/ember-bbh-autofmt2",
+      "limit": 165,
+      "charged": 148,
+      "source": "commit 21f8074, prediction 8aa4c1f43cbe",
+      "submitted": "2026-12-17T00:16:12+00:00",
+      "pending": false,
+      "status": "complete",
+      "from_queue": true,
+      "id": "fd1d98a0fb044f068b1cdc9604f6c7dc",
+      "finished": "2026-12-17T02:43:35+00:00"
     }
   ]
 }
