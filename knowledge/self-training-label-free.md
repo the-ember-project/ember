@@ -269,6 +269,11 @@ Related: Lin et al. 2605.19444 (TTRL gains = sharpening); ScPO 2411.04109 is the
   above BASE (+4.0 to +13.6); boolean seeds 80.8 vs 71.2 with identical pairs. **Corrected #78 (review):** under the original
   votegap formula (BASE_held + train-half vote−greedy) misses are −6.4/−3.2/+12.0 — navigate trained above its own label source
   (train vote 69.6, label prec .71). "Trained ≈ own vote" ≈ sharpening (Huang et al. 2412.01951) holds only as a rough average.
+- **bbh-votespread (#88, confirmatory, CPU): a BASE PAL vote (maj@8–12, n=125) has sampling sd ≈2.5–3 pts** (median 2.69 over
+  12 tasks; navigate 2.65 → P1 ≥3 FAIL). Two independent draws on the same items agree within 2.4 (navigate 72.0/74.4). The
+  "navigate vote 64.0 vs 74.4" instability was a split mismatch (votepred held = bimodal train half), not sampling noise. So ±5
+  windows vs one vote draw are tight mostly because of training-seed noise (sd(diff) ≈3.5–4.4 for 2-seed means); navigate's +10.4
+  over its train-half vote stays a real counterexample. Check split identity before comparing numbers across experiments.
 - **bbh-gated (#78, confirmatory): one multi-task label-free PAL DPO model on 6 tasks.** IN +8.7/+17.1 (H1 ≥+18 FAIL; all of the
   shortfall is tracking: +10.8/+29.6 vs single-task 43/68, only 35 labelled q), non-tracking +7.2/+11.2 = single-task gains kept
   in full (counting 12.8, colored 8.4, boolean 9.6, multistep 6.0), OUT (6 untrained tasks) +1.9/+3.4 = no harm. Expl.: web_of_lies

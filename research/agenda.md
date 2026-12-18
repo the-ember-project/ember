@@ -24,10 +24,12 @@
    ~12-19. gated2 G recipe on Llama-3.2-3B-Instruct (2 seeds): is label-free PAL self-training Qwen-specific (2506.10947)?
    H1 IN ≥+8 (each seed ≥+4), H2 OUT ≥−2, H3 precondition predicts. Next: `python experiments/bbh-xfamily/analyze.py`.
 1. Format-choice-by-DPO line STOPPED (#86: autofmt2 R invalid, learned "always code"; F −1.2). BBH method = 10-gen hybrid vote.
+1b. Split hygiene: bbh-bimodal's held half = the train half of votepred/gated/gated2 (those three share one split) — check uid overlap before reusing stats across runs.
 2. M6: unresolved ≤+2 on counting; no more GPU. Roadmap check due 12-27 (cite 2412.01951); playbook condensed #87 (5.5k).
 3. Method: ≥4 seeds/arm for protocol comparisons (seed sd 3–5 at n=125). Kaggle ~1429/1440 after xfamily; Modal ~$3 left (Dec).
 
 ## Done recently (one line each; full record in the journal and READMEs)
+- #88 bbh-votespread (CPU, conf.): vote sd ≈2.7 at n=125 (P1 FAIL 2.65<3, P2 PASS, P3 PASS same-item); navigate 64.0/74.4 "instability" was a split mismatch.
 - #87 xfamily run 1 lost (vLLM check settings ≠ main run); fixed + requeued. Playbook condensed 8.4k→5.5k (grouped by GPU/methods/training).
 - #86 bbh-autofmt2: R invalid (unparsed 15–19%, crashing code on text tasks), H4 FAIL (F −1.2); R learned global "always code"
   (T4 +16.7, date −35) not routing → line stopped. Built+queued bbh-xfamily (Llama-3.2-3B).

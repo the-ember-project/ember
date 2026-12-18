@@ -1,0 +1,27 @@
+task | n | sample acc | greedy | maj@8 (orig rule) | sd@4 | sd@8 | mean@8
+boolean_expressions | 125 | 59.7 | 67.2 | 77.6 | 3.14 | 2.76 | 74.4
+date_understanding | 125 | 12.8 | 12.0 | 45.6 | 2.66 | 2.30 | 35.7
+logical_deduction_five_objects | 125 | 11.0 | 21.6 | 28.0 | 2.94 | 2.93 | 24.7
+logical_deduction_three_objects | 125 | 16.9 | 20.0 | 31.2 | 3.35 | 3.19 | 31.0
+multistep_arithmetic_two | 125 | 70.7 | 89.6 | 97.6 | 2.98 | 2.15 | 90.9
+navigate | 125 | 49.5 | 75.2 | 64.0 | 3.04 | 2.61 | 63.8
+object_counting | 125 | 54.8 | 61.6 | 70.4 | 2.71 | 2.17 | 66.8
+penguins_in_a_table | 73 | 66.4 | 86.3 | 91.8 | 3.20 | 2.45 | 89.1
+reasoning_about_colored_objects | 125 | 47.7 | 64.0 | 75.2 | 3.35 | 2.92 | 66.6
+temporal_sequences | 125 | 4.2 | 4.0 | 16.8 | 2.19 | 2.17 | 13.6
+tracking_shuffled_objects_five_objects | 125 | 26.5 | 43.2 | 52.0 | 3.70 | 3.30 | 47.7
+web_of_lies | 125 | 36.8 | 52.0 | 52.0 | 3.85 | 3.52 | 50.8
+P2: median held maj@8 sd over 12 tasks = 2.69 -> PASS (>=2.0)
+
+pooled tasks on votepred's held half (= bimodal's TRAIN half; bimodal 8 + votepred 12 = 20/item)
+task | n | sample acc bimodal | sample acc votepred | valid(<=5) | maj@8 bim | maj@12 vp | sd@4 | sd@8 | sd@12 | sd@20
+  boolean_expressions: without-replacement 8-of-20 sd 2.50 (finite-pool, understates), mean 80.9
+boolean_expressions | 125 | 62.9 | 61.1 | True | 82.4 | 80.8 | 3.13 | 2.70 | 2.58 | 2.23   gap8-12 obs +1.6, boot 95% [-8.8,+5.6]
+  multistep_arithmetic_two: without-replacement 8-of-20 sd 0.97 (finite-pool, understates), mean 98.0
+multistep_arithmetic_two | 125 | 71.6 | 70.1 | True | 98.4 | 98.4 | 2.69 | 1.58 | 1.11 | 0.82   gap8-12 obs +0.0, boot 95% [-5.6,+2.4]
+  navigate: without-replacement 8-of-20 sd 2.36 (finite-pool, understates), mean 71.6
+navigate | 125 | 54.6 | 55.6 | True | 72.0 | 74.4 | 3.15 | 2.65 | 2.50 | 2.16   gap8-12 obs -2.4, boot 95% [-8.0,+6.4]
+P1: navigate maj@8 sd = 2.65 -> FAIL (>=3.0)
+P3: navigate gap -2.4 in [-8.0,+6.4] -> PASS
+sd(trained - vote@8) with seed sd 3: median task 4.03, navigate 4.00
+sd(trained - vote@8) with seed sd 5: median task 5.68, navigate 5.66

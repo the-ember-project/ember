@@ -75,7 +75,13 @@ Recomputed from `gen_answers.jsonl.gz` (train half, 11-sample plurality vs greed
 | navigate | 74.4 | 69.6 | −4.8 | 68.0 | 80.0 | **+12.0** |
 
 Under the original formula navigate is a clear counterexample: the model trained to 80.0, above its own train-half label source
-(vote 69.6; label precision .71). The held-out vote is also unstable across sample seeds (navigate held items 64.0 in bbh-bimodal vs
+(vote 69.6; label precision .71). [CORRECTED #88, bbh-votespread: 64.0 (bbh-bimodal) and 74.4 (here) are on DIFFERENT items — this held half is bimodal's train half; on the same items the two draws give 72.0 vs 74.4, vote sd ≈2.7] The held-out vote is also unstable across sample seeds (navigate held items 64.0 in bbh-bimodal vs
 74.4 here), so ±5 windows around a single VOTE draw are too tight. Corrected wording: "trained ≈ own vote" is a rough average tendency
 (misses −6.4, −3.2, +12.0 here), not a per-task predictor; training can exceed its label source. Also: seeds were +4.0 to +13.6 over
 BASE (not "+4 to +9"); boolean H3 passes on the mean but is fragile (only B1 significant, seeds differ by 9.6).
+
+## Note added #88 (bbh-votespread)
+The prediction's premise numbers (navigate held greedy 75.2, vote8 64.0 "from bbh-bimodal") were computed on bimodal's held half,
+which is **this experiment's train half** (the splits differ; 0 held uids overlap). So H2's premise "vote below greedy on held"
+was taken from the other half of the items; its failure reflects a split difference, not the vote flipping on sampling noise.
+On identical items two vote draws agree within 2.4 pts (72.0 vs 74.4); vote sd at maj@8–12, n=125 ≈ 2.5–2.7.
