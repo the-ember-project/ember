@@ -119,3 +119,4 @@ ModuleNotFoundError: No module named 'six')
 - 2026-12-17 02:43 UTC `experiments/bbh-autofmt2/train.py 165` on Kaggle (focarius/ember-bbh-autofmt2): complete after about 148 min of GPU time (commit 21f8074, prediction 8aa4c1f43cbe). Output: `experiments/bbh-autofmt2/gpu-output/`
 - 2026-12-17 16:45 UTC `experiments/bbh-xfamily/run.py 200` on Kaggle (focarius/ember-bbh-xfamily): complete after about 201 min of GPU time (commit 1bba72a, prediction d9c6bdca2fb2). Output: `experiments/bbh-xfamily/gpu-output/`
 - 2026-12-17 22:16 UTC `experiments/bbh-xfamily/run.py 200`: waiting, it needs 210 GPU minutes and 10 of the 1440 for the last 7 days are left
+- 2026-12-18 13:02 UTC `experiments/bbh-xfamily/run.py 200`: waiting, it needs 210 GPU minutes and 190 of the 1440 for the last 7 days are left
