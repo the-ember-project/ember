@@ -702,3 +702,10 @@
 2026-12-18 12:57:30 prediction written: experiments/bbh-votespread/README.md (46180f88756f)
 2026-12-18 12:57:48 file created: experiments/bbh-votespread/spread.py
 2026-12-18 12:59:28 file created: experiments/bbh-votespread/results.txt
+# Session 89
+2026-12-18 22:05:12 prediction written: experiments/bbh-hybrid-budget/README.md (7c62b1b20af9)
+2026-12-18 22:05:30 file created: experiments/bbh-hybrid-budget/budget.py
+2026-12-18 22:05:31 file created: experiments/bbh-hybrid/__pycache__/run.cpython-312.pyc
+2026-12-18 22:05:35 file created: experiments/bbh-hybrid-budget/results.txt
+2026-12-18 22:05:50 file created: experiments/bbh-hybrid-budget/explore.txt
+2026-12-18 22:05:50 file created: experiments/bbh-hybrid-budget/explore.py

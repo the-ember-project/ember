@@ -1,0 +1,14 @@
+items 2662, tasks 22
+ALL22: CV1 39.7, CV2 40.0, CV4 43.3, CV6 45.9, CV10 47.4, HG2 53.3, HG2_G1 53.9, HG2_G2 52.8, HG4 50.8, HG4_G1 51.1, HG4_G2 50.5, HG6 55.6, HG6_G1 56.7, HG6_G2 54.5, HG10 56.3, HG10_G1 57.4, HG10_G2 55.2
+IN6: CV1 38.9, CV2 39.1, CV4 44.0, CV6 49.1, CV10 51.3, HG2 74.9, HG2_G1 78.5, HG2_G2 71.3, HG4 65.8, HG4_G1 68.1, HG4_G2 63.5, HG6 75.7, HG6_G1 78.9, HG6_G2 72.5, HG10 76.8, HG10_G1 79.1, HG10_G2 74.5
+OUTNEW16: CV1 40.0, CV2 40.4, CV4 43.0, CV6 44.7, CV10 45.9, HG2 45.2, HG2_G1 44.7, HG2_G2 45.8, HG4 45.2, HG4_G1 44.8, HG4_G2 45.6, HG6 48.1, HG6_G1 48.4, HG6_G2 47.7, HG10 48.6, HG10_G1 49.2, HG10_G2 48.0
+mean tokens/item: CV1 189, CV2 380, CV4 765, CV6 1147, CV10 1910, HG2_G1 348, HG2_G2 347, HG4_G1 730, HG4_G2 729, HG6_G1 1080, HG6_G2 1085, HG10_G1 1810, HG10_G2 1818
+pooled HG4_G1 vs CV10: fixed 367 broken 269 p=0.000117
+pooled HG4_G1 vs CV4: fixed 380 broken 172 p=4.75e-19
+pooled HG4_G2 vs CV10: fixed 339 broken 258 p=0.00104
+pooled HG4_G2 vs CV4: fixed 349 broken 158 p=1.33e-17
+per-task HG4 mean - CV4: tracking_shuff +21.6, tracking_shuff +25.6, object_countin +12.8, reasoning_abou +23.6, boolean_expres +10.0, multistep_arit +37.2, navigate +5.2, web_of_lies -2.0, logical_deduct +2.4, date_understan -2.0, temporal_seque -1.2, penguins_in_a_ +9.6, tracking_shuff +23.6, logical_deduct -0.4, logical_deduct +1.6, disambiguation +0.0, geometric_shap +0.8, hyperbaton +3.2, movie_recommen -7.6, ruin_names -2.0, salient_transl -1.6, snarks +4.5
+P1 HG4-CV4 ALL22 = +7.5 (>= +6): PASS  [seeds +7.8/+7.2]
+P2 HG4-CV10 ALL22 = +3.4 (>= +5): FAIL  [seeds +3.7/+3.1]
+P3 HG2-CV10 ALL22 = +6.0 (>= +0): PASS  [seeds +6.5/+5.4]
+P4 HG4-CV4 OUTNEW16 = +2.1 (>= +2): PASS  [seeds +1.7/+2.5]

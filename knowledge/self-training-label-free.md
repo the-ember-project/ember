@@ -306,6 +306,11 @@ Related: Lin et al. 2605.19444 (TTRL gains = sharpening); ScPO 2411.04109 is the
   NEW-10 +4.1/+2.4 (H3), OUT+NEW-16 +2.7 (H4; ~+1 of it from training, +1.7 from mixing). Tokens ≈ equal. Caveat: IN-6 selected on
   these halves; PAL hurts movie_recommendation −11. Mechanism: format routing by PAL abstention. Next: bbh-autofmt — can one model
   learn *when* to write a program (pilot queued #83)?
+- **bbh-hybrid-budget (#89, confirmatory re-analysis of bbh-hybrid's saved samples, CPU):** small budgets keep most of the gain.
+  HG2 (1 CoT sample + trained PAL greedy, w2 = PAL with CoT fallback on abstention) 53.3 macro at 348 tok/item vs CoT maj@10
+  47.4 at 1910 (P3 PASS +6.0, 5.5x fewer tokens). HG4 (3 CoT + PAL greedy) − CV4 +7.5 (P1 PASS), − CV10 +3.4 (P2 FAIL, ≥+5),
+  OUT+NEW-16 +2.1 (P4 PASS narrowly). HG4 < HG2 is a tie artefact: 2 agreeing CoT tie PAL w2 and ties go to CoT (expl.: w2.5
+  → 53.5, 2 CoT + 2 PAL → 55.0). Rule: give the trained-PAL voter strictly more weight than a CoT pair; PAL abstains ~44% on untrained tasks.
 
 ## Format choice (code vs text) under one prompt — bbh-autofmt (#84)
 Prior work (3 searches/titles, #84): Chen et al. 2410.03524 (ICLR'25): LLMs choose code vs text poorly, often overconfident in text;

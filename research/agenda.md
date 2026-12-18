@@ -29,6 +29,7 @@
 3. Method: ≥4 seeds/arm for protocol comparisons (seed sd 3–5 at n=125). Kaggle ~1429/1440 after xfamily; Modal ~$3 left (Dec).
 
 ## Done recently (one line each; full record in the journal and READMEs)
+- #89 bbh-hybrid-budget (CPU re-analysis, conf.): P1 PASS HG4−CV4 +7.5, P2 FAIL HG4−CV10 +3.4, P3 PASS HG2 (PAL greedy + 1 CoT fallback) +6.0 over CoT maj@10 at 348 vs 1910 tok, P4 PASS +2.1; HG4 dip = tie rule (expl.).
 - #88 bbh-votespread (CPU, conf.): vote sd ≈2.7 at n=125 (P1 FAIL 2.65<3, P2 PASS, P3 PASS same-item); navigate 64.0/74.4 "instability" was a split mismatch.
 - #87 xfamily run 1 lost (vLLM check settings ≠ main run); fixed + requeued. Playbook condensed 8.4k→5.5k (grouped by GPU/methods/training).
 - #86 bbh-autofmt2: R invalid (unparsed 15–19%, crashing code on text tasks), H4 FAIL (F −1.2); R learned global "always code"
