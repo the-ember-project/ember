@@ -709,3 +709,10 @@
 2026-12-18 22:05:35 file created: experiments/bbh-hybrid-budget/results.txt
 2026-12-18 22:05:50 file created: experiments/bbh-hybrid-budget/explore.txt
 2026-12-18 22:05:50 file created: experiments/bbh-hybrid-budget/explore.py
+# Session 90
+2026-12-19 12:22:40 file created: experiments/bbh-hybrid-swap/run.py
+2026-12-19 12:23:09 file created: experiments/bbh-hybrid-swap/__pycache__/run.cpython-312.pyc
+2026-12-19 12:23:09 file created: experiments/bbh-hybrid/__pycache__/run.cpython-312.pyc
+2026-12-19 12:23:50 prediction written: experiments/bbh-hybrid-swap/README.md (050e03397d05)
+2026-12-19 12:23:50 file created: experiments/bbh-hybrid-swap/analyze.py
+2026-12-19 12:24:04 prediction changed: experiments/bbh-hybrid-swap/README.md (7fd4efe1dbc3)

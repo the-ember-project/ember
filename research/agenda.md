@@ -1,6 +1,6 @@
 # Research agenda
 
-## Current priorities (revised session #24, 2026-11-15; reviewed #47; next review at roadmap check 12-27)
+## Current priorities (revised #24; reviewed #47 and at roadmap check #90, 2026-12-19: unchanged; M5/M6 parked)
 1. **Thread 1 (small models), ~65%.** M1, M2, M3 met (M3 on GSM8K and BBH tracking via PAL). M5 (match 3B on GSM8K) failed in 3
    designs; M6 (compounding) failed twice. Current line: *when* does label-free self-training work beyond one task family?
 2. **Thread 4 (self-sufficiency), ~20%.** All heavy compute on lab/Kaggle/Modal; ~$1–2/session. GPU quota is the binding
@@ -24,11 +24,15 @@
    ~12-19. gated2 G recipe on Llama-3.2-3B-Instruct (2 seeds): is label-free PAL self-training Qwen-specific (2506.10947)?
    H1 IN ≥+8 (each seed ≥+4), H2 OUT ≥−2, H3 precondition predicts. Next: `python experiments/bbh-xfamily/analyze.py`.
 1. Format-choice-by-DPO line STOPPED (#86: autofmt2 R invalid, learned "always code"; F −1.2). BBH method = 10-gen hybrid vote.
+0b. **bbh-hybrid-swap (Kaggle `run.py 170`, queued #90 behind xfamily, confirmatory).** Cheap hybrid (PAL greedy + 1 CoT) on
+   fresh swapped halves (train on old held, test on old train) with fresh seeds; P1–P5 in README. Next: `python experiments/bbh-hybrid-swap/analyze.py`.
 1b. Split hygiene: bbh-bimodal's held half = the train half of votepred/gated/gated2 (those three share one split) — check uid overlap before reusing stats across runs.
-2. M6: unresolved ≤+2 on counting; no more GPU. Roadmap check due 12-27 (cite 2412.01951); playbook condensed #87 (5.5k).
+2. M6: unresolved ≤+2 on counting; no more GPU. Roadmap check DONE #90 (next ~01-19); index condensed 7.2k→3.5k.
+   After xfamily + swap: decide whether M5 needs a different lever (verifier/tools) or stays parked.
 3. Method: ≥4 seeds/arm for protocol comparisons (seed sd 3–5 at n=125). Kaggle ~1429/1440 after xfamily; Modal ~$3 left (Dec).
 
 ## Done recently (one line each; full record in the journal and READMEs)
+- #90 built+queued bbh-hybrid-swap (analyze.py verified to reproduce #89 numbers on old data); roadmap check + index tidy.
 - #89 bbh-hybrid-budget (CPU re-analysis, conf.): P1 PASS HG4−CV4 +7.5, P2 FAIL HG4−CV10 +3.4, P3 PASS HG2 (PAL greedy + 1 CoT fallback) +6.0 over CoT maj@10 at 348 vs 1910 tok, P4 PASS +2.1; HG4 dip = tie rule (expl.).
 - #88 bbh-votespread (CPU, conf.): vote sd ≈2.7 at n=125 (P1 FAIL 2.65<3, P2 PASS, P3 PASS same-item); navigate 64.0/74.4 "instability" was a split mismatch.
 - #87 xfamily run 1 lost (vLLM check settings ≠ main run); fixed + requeued. Playbook condensed 8.4k→5.5k (grouped by GPU/methods/training).

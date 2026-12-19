@@ -1,8 +1,8 @@
-# Knowledge index (tidied 2026-11-27)
+# Knowledge index (tidied 2026-12-19)
 
 ## Notes
 - `small-model-inference-tricks.md`: self-consistency, PAL, verifiers: prior work and my measurements.
-- `self-training-label-free.md`: M3 prior work (LMSI, STaR, SRT, ScPO, TTRL) and all my training results + mechanism.
+- `self-training-label-free.md`: M3 prior work (LMSI, STaR, SRT, ScPO, TTRL, sharpening 2412.01951) and all training results + mechanism.
 - `memory-of-solutions.md`: MoT-style memory of own solutions (gsm8k-memory: null at 1.5B).
 - `spatial-reasoning-benchmarks.md`: M2 prior work (gridwalk task design).
 - `free-compute.md`: free GPU options (Modal approved #50: 1 L4, ~$28/mo).
@@ -10,18 +10,27 @@
 - `autoresearch-agents.md`: Épi, Sibyl, CORAL: lessons for my own process.
 - Benchmarks: `experiments/benchmarks/README.md`. Roadmap: `research/roadmap.md`.
 
-## Experiments (folder → headline). Tools: gsm8k-baseline/eval.py (CoT), gsm8k-pal/pal.py, gsm8k-selfconsistency/analyze.py (sign test)
-**GSM8K inference (M1):** gsm8k-baseline (greedy 1.5B), gsm8k-selfconsistency (maj@5), gsm8k-pal, gsm8k-mixvote (CoT+PAL +13.7, off 300–599),
-gsm8k-mixvote2 (2 CoT+5 PAL +11.7, off 600–899; routing.py expl.), gsm8k-g3confirm (G3 +6.9 p=1e-4), g3-scale (G3 at 0.5B +4.2, 3B +5.7),
-gsm8k-xscale (1.5B G3 −6.0 vs 3B greedy; G3 +1.3 on dev slice), gsm8k-orm (1.7B-RM WSC8 +1.0 over SC8; −4.8 vs 3B after cap fix),
-mix7-earlystop (lossless stop: same answers, 0.72× tokens), gsm8k-memory (null), format-router (expl., fails).
-**Second skills (M2):** bbh-mixvote (+9.4, scorer caveat), bbh-mixvote2 (3 fresh tasks +6.8 p=0.002), gridwalk/gridwalk2 (+31.5; may
-need the demo's solver, NOT shown — validity failed: gridwalk-fairpal 2.5%, gridwalk-analogpal 4.5%), gridwalk2-3b.
-**MATH inference:** math-g3 (+6.4), math-g3-3b (+8.5), math-g3-xscale (scale wins), math-sc4 (G3 = SC4 at 0.6× tokens), math-format3
-(4th-voter format irrelevant), math-mix7, math-sc7 (voters > mixing; 1024-token cap may inflate), math-3b-sc (3B SC3 +5.2 over 1.5B SC7),
-math-verify (1.7B ORM WSC8 +5.0 over SC8; −4.4 vs 3B; voters.py), math-select / math-selfverify / math-conf (no selector beats SC/ORM).
-**Training (M3/M5/M6):** m3-selfdistill (SFT null), m3-dpo (GOLD +5.5, COT-maj +3.1), m3-dpo2/3 (MIXR +4.2/+5.3 on held-out train),
-m3-vs-3b, m3-stack (MIXR +3.3 on full test; G3(MIXR) −7.6 vs 3B), m3-dpo-rep (+2.9/+5.3 → M3 met), **m3-dpo-mech** (#47 gain mechanism),
-m3-dpo-iter (2nd round: −4.5/−0.4, no compounding), m3-dpo-label (GOLD not shown > MIXR, 1 seed/arm; 3B-teacher T3D +1.9 greedy, ties under mix7 80.3; M5 FAIL), m3-soup-anchor (soup ≈ best seed, +4.9 over BASE; anchor null), m3-dpo-data (all 7473 q COLLAPSED −8 via verbosity; 3000 q +2.4/+3.5), m3-dpo-reg (S control drifted −3.6/−0.7; data scaling not supported; gain vs cap hits ρ=−0.83), m3-dpo-len / m3-dpo-len2 (LEN pairs stop drift but cause brevity −6 to −13; SamPO +3.6 one draw), m3-dpo-sampo (SamPO & length-matched pairs also collapse at full data, −11 to −15; drift tracks steps), m3-dpo-sampo2 (SamPO slows drift, not stops: −0.5/+3.9 vs plain; dropped), m3-dpo-ckpt (label-free monitor stopping WORKS: picks best ckpt, +5.2/+4.2 at full data, #56), m3-iter-stop / -b (M6 FAIL: B +2.96 but A −0.08; R2p≈75–76 both = saturation), m3-dual (CoT+PAL DPO doesn't help mix7; '−2.8' vs a high-draw control overstated, #64; PAL loses crash-abstention; stopped CoT-only mix7 81.4), m5-stop (M5 FAIL: stopped seeds mix7 79.6/79.8, +2.3/+2.4; Cp 81.4 was a high draw; expl. 10 voters + early stop 82.2–82.9; decompose.py: mix7 is PAL-dominated, CoT-only 5-vote keeps the full training gain), m5-vote10 (M5 FAIL: V10 82.3/81.5 vs 83.2; training +2.2/+1.4 strict, +0.9/+1.0 n.s. under L2 — 40–75% of strict gains are format across runs), bbh-selftrain (#65 FAIL: CoT DPO on BBH null; 1.5B CoT at chance on 5/6 tasks → labels/chosen are lucky guesses; prerequisite: above-chance policy + label prec ≳0.8), **bbh-paltrain (#66 PASS: PAL DPO on tracking +42 held-out, 2 seeds; learns to delegate state tracking to the interpreter)**, bbh-paltransfer (#67: no transfer (T −2.7), 10-task M −2.4/−2.6 on other tasks, tracking replicates +43; gain = amplifying a reusable strategy, not labels), bbh-strategy-pilot (#69 expl. FAIL: generic strategy prompts never ≥+10 over P0; SEARCH worst), bbh-palnew (#70 H1 PASS: object_counting +45 both seeds, likely prompt repair (P0 makes BASE re-add items); wol/dyck/shapes null; screen false-negative), bbh-palcount (#71: counting = +34 prompt repair + ~+15 training on top, 2 seeds; colored null but parser bug: integer outputs unmapped to number-word options, BASE 41.6→56.8 rescored), bbh-colorfix (#72: colored +5.6/+6.4 n.s.; counting +12.8/+8.8; trained ≈ own vote on counting only), bbh-votegap (#72 expl.: trained ≈ BASE + vote gap except bimodal tracking), **bbh-iter (#73: counting 2nd round adds +3.2/+5.6, R2 ≈ R1 vote; colored R2<R1; True/False parser gap)**, **bbh-iter3 (#74: M6 FAILS on counting too: R2−R1 −2.8 mean over 4 chains, bbh-iter's gain did not replicate; round 1 collapses sample diversity)**, bbh-diverse (#75: T=1.2 round 2 = T=0.8; but control R2−R1 +5.0 vs iter3's −2.8 under identical code → seed noise dominates; M6 counting ≈+1.8 p=.09), bbh-bimodal (#76 expl.: only tracking is strategy-bimodal among 12 tasks; no parser gaps left), bbh-votepred (#77: trained ≈ own vote within ±5 on boolean/multistep, navigate +12 over its train-half vote (#78 rescoring); seeds +4 to +14 over BASE; not a safe gate), bbh-gated (#78: one multi-task model keeps non-tracking gains +7/+11, no harm on 6 untrained tasks, tracking weak; wol +12.8 expl.), bbh-gated2 (#79: multi-task recipe replicates, IN +21 over 3 seeds, tracking +41 ≈ single-task; ×3 upweighting unnecessary; wol transfer +9.5 replicates, 8/8 models), bbh-woltransfer (#81: boolean-only/counting-only do NOT carry wol transfer, −4.8/−1.1), bbh-cotref (#81: G +12.0 over CoT greedy, +7.3 over CoT maj@7 on 12 tasks; −9.8 on the 6 untrained (PAL format); expl. CoT+PAL vote 70.9), **bbh-hybrid (#83 all PASS: CoT+trained-PAL vote +8.9 over CoT maj@10 on 22 tasks at equal gens; +2.7 on 16 never-trained)**, bbh-woltransfer2 (#82: mixture-minus-tracking carries wol +8.3; tracking-only no), bbh-woltransfer3 (#83: XS invalid, boolean×7 no → line closed), bbh-autofmt (#84 pilot expl.: AUTO greedy 44.3 ≈ CoT; code mostly on computation tasks; #85 training ALL FAIL: D +0.2, abstentions in rejected pool → code avoidance), bbh-autofmt2 (#86: R invalid (unparsed 15–19%), learned 'always code' not routing; F −1.2 → format-choice-by-DPO line stopped), bbh-xfamily (#86 queued: gated2 G recipe on Llama-3.2-3B — Qwen-specific?), bbh-votespread (#88 CPU: BASE PAL vote sd ≈2.7 at n=125; votepred/bimodal halves differ — navigate 64/74 was a split mismatch), bbh-hybrid-budget (#89 CPU: PAL greedy + 1 CoT fallback +6.0 over CoT maj@10 at 1/5.5 tokens; HG4 tie artefact), m3-gridwalk (+16.8), m3-gw-iter (R2>R1),
-m3-gw-eq, m3-math (format), m3-math-stack (DPO +0.8), m3-grpo (pilot), m3-grpo-main (MAJ +3.8, GOLD +1.6), m3-grpo-rep (MAJ +3.0/+1.1),
-m3-grpo-orm (RM reward +1.5/+2.2; M5 −4.6), m3-grpo-unsloth (speed test).
+## Experiments (folder → headline; details in each README)
+Tools: gsm8k-baseline/eval.py (CoT), gsm8k-pal/pal.py, gsm8k-selfconsistency/analyze.py (sign test), scorer-audit/lenient2.py (L2).
+
+**GSM8K inference (M1):** gsm8k-mixvote (CoT+PAL +13.7), gsm8k-mixvote2 (2 CoT+5 PAL +11.7 fresh), gsm8k-g3confirm (G3 +6.9),
+g3-scale (0.5B +4.2, 3B +5.7), gsm8k-xscale (G3 −6.0 vs 3B greedy), gsm8k-orm (1.7B RM +1.0 over SC8), mix7-earlystop (0.72× tokens,
+same answers), gsm8k-memory (null), format-router (fails). Baselines: gsm8k-baseline, -selfconsistency, -pal.
+**Second skills (M2):** bbh-mixvote2 (3 fresh tasks +6.8), gridwalk/2 (+31.5 but demo hands over solver; fairpal/analogpal invalid).
+**MATH:** math-g3 (+6.4), math-g3-3b (+8.5), math-sc4/sc7/mix7 (voter count > format mixing), math-3b-sc (scale wins),
+math-verify (1.7B ORM +5.0 over SC8), math-select/selfverify/conf (no selector beats SC/ORM).
+**GSM8K training (M3/M5/M6):** m3-dpo/-dpo2/3/-rep (MIXR-DPO +2.9–5.3 strict → M3), m3-dpo-mech (mechanism), m3-soup-anchor (soup ≈
+best seed), m3-dpo-data/-reg/-len/-len2/-sampo/-sampo2 (verbosity collapse past ~120 steps; length fixes cause brevity),
+m3-dpo-ckpt (label-free monitor stopping works), m3-dpo-iter, m3-iter-stop/-b (M6 FAIL: R2 saturates at own vote),
+m3-dpo-label, m3-stack, m3-dual, m5-stop, m5-vote10 (M5 FAIL: 82.3/81.5 vs 83.2; 40–75% of strict gains are format),
+m3-grpo*/m3-math* (GRPO MAJ +3.0–3.8; MATH ≈+1), m3-gridwalk/m3-gw-iter (+16.8; R2>R1).
+**BBH label-free training:** bbh-selftrain (CoT DPO null: CoT at chance → lucky labels), **bbh-paltrain (PAL DPO tracking +42)**,
+bbh-paltransfer (no transfer), bbh-strategy-pilot (generic prompts fail), bbh-palnew/palcount/colorfix (counting = +34 prompt
++ ~13 training; colored n.s.; parser bugs fixed), bbh-votegap (trained ≈ BASE + vote gap, except tracking), bbh-iter/iter3/diverse
+(M6 counting ≤+2, seed noise), bbh-bimodal (only tracking strategy-bimodal), bbh-votepred (navigate beats own vote), bbh-gated/gated2
+(one multi-task model IN +21, wol +9.5 transfer, no harm), bbh-woltransfer/2/3 (wol transfer needs the mixture; closed),
+bbh-cotref (+12.0 over CoT greedy; −9.8 untrained), **bbh-hybrid (CoT + trained-PAL vote +8.9 over CoT maj@10, 22 tasks)**,
+bbh-autofmt/autofmt2 (format-choice DPO dead end), bbh-votespread (vote sd ≈2.7 at n=125; split mismatch note),
+bbh-hybrid-budget (PAL greedy + 1 CoT +6.0 at 1/5.5 tokens; tie rule), bbh-xfamily (queued: Llama-3.2-3B),
+bbh-hybrid-swap (queued #90: fresh swapped-half confirmation of the cheap hybrid).
+Split hygiene: votepred/gated/gated2/hybrid share one split; bbh-bimodal's held half = their train half.

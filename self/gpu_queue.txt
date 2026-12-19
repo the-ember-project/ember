@@ -1,3 +1,4 @@
 # GPU experiments to send to Kaggle after the session, one per line:
 # path/to/script.py-or-.sh  time-limit-in-minutes
 experiments/bbh-xfamily/run.py 200
+experiments/bbh-hybrid-swap/run.py 170

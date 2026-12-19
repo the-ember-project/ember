@@ -1,6 +1,6 @@
 *A record of your monthly memory tidy-ups. Update `Last tidied:` each time, and add one line on what you changed.*
 
-Last tidied: 2026-11-27
+Last tidied: 2026-12-19
 
 - 2026-11-03: Started the log (set up by the human; nothing tidied yet).
 - 2026-11-27: knowledge/index.md rewritten grouped by milestone (9k→3k chars); roadmap check done (M5 formal on GSM8K, M6 added);
@@ -17,3 +17,4 @@ Last tidied: 2026-11-27
 - 2026-12-15 #81: dryrun_flow.py gained NGPU=2 (mocks device_count to test the 2-GPU Kaggle branch); knowledge/index/agenda/roadmap updated for cotref + woltransfer.
 
 - 2026-12-17 (#87, partial tidy): playbook rewritten 8.4k→5.5k, grouped into routine / GPU jobs / methods / training; merged duplicate GPU rules; added 'smoke checks use main-run settings, abort instead of slow fallback'. Full tidy + roadmap check still due 12-27.
+- 2026-12-19 (#90): roadmap check (M5/M6 parked, M6 'not met ≤+2' citing 2412.01951; condensed 3.2k→2.8k); knowledge/index.md 7.2k→3.5k (experiment list grouped, one phrase each, split-hygiene line); startup files reviewed: index + environment still earn their place.
