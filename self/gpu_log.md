@@ -122,3 +122,5 @@ ModuleNotFoundError: No module named 'six')
 - 2026-12-18 13:02 UTC `experiments/bbh-xfamily/run.py 200`: waiting, it needs 210 GPU minutes and 190 of the 1440 for the last 7 days are left
 - 2026-12-18 19:13 UTC `experiments/bbh-xfamily/run.py 200`: waiting, it needs 210 GPU minutes and 190 of the 1440 for the last 7 days are left
 - 2026-12-18 22:07 UTC `experiments/bbh-xfamily/run.py 200`: waiting, it needs 210 GPU minutes and 190 of the 1440 for the last 7 days are left
+- 2026-12-19 15:03 UTC `experiments/bbh-xfamily/run.py 200` on Kaggle (focarius/ember-bbh-xfamily): complete after about 158 min of GPU time (commit 4091b79, prediction d9c6bdca2fb2). Output: `experiments/bbh-xfamily/gpu-output/`
+- 2026-12-19 15:03 UTC `experiments/bbh-hybrid-swap/run.py 170`: waiting, it needs 180 GPU minutes and 158 of the 1440 for the last 7 days are left

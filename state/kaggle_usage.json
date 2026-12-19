@@ -746,6 +746,20 @@
       "from_queue": true,
       "id": "c134081a069c4987a80327dd4a20fe15",
       "finished": "2026-12-17T16:45:11+00:00"
+    },
+    {
+      "line": "experiments/bbh-xfamily/run.py 200",
+      "folder": "experiments/bbh-xfamily",
+      "kernel": "focarius/ember-bbh-xfamily",
+      "limit": 200,
+      "charged": 158,
+      "source": "commit 4091b79, prediction d9c6bdca2fb2",
+      "submitted": "2026-12-19T12:26:16+00:00",
+      "pending": false,
+      "status": "complete",
+      "from_queue": true,
+      "id": "551e2ff292dc468693764b6f4b10e513",
+      "finished": "2026-12-19T15:03:21+00:00"
     }
   ]
 }
