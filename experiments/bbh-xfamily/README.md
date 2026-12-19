@@ -41,3 +41,26 @@ runs every phase on 2 items first.
   and the main gen phase hit the time limit (rc=-9 at 195 min). No outputs were produced, so nothing was seen.
 - **Fix (#87):** the check now uses the same settings as `Gen` (0.85, max_model_len 2048, LoRA enabled), and if vLLM is
   unavailable the job aborts (unless `ALLOW_HF=1`) instead of burning quota on HF. Prediction unchanged. Rerun queued.
+
+## Results (run 2, Kaggle 12-19, 158 GPU min) — confirmatory
+Validity: BASE IN unparsed 17.7% (≤20, OK); cap hits BASE 4.9%, G1 1.2%, G2 1.3% (OK). Full table: `results.txt`.
+- **H1 PASS.** IN mean +19.9 (G1 +18.8, 205/64 p=2e-18; G2 +21.1, 212/54 p=3e-23). Tracking +35.6/+40.4, non-tracking +10.4/+11.4.
+  Almost identical to Qwen2.5-1.5B (IN +21, tracking +41, non-tracking +11).
+- **H2 PASS.** OUT mean +2.1 (G1 +1.7, G2 +2.4; both n.s.). wol +4.0/+7.2 (n.s.; Qwen +9.5).
+- **H3 PASS.** Precondition met on 4 IN tasks (tracking 5/7, colored, multistep) → mean gain +30.7; failed on counting
+  (prec .67) and boolean (prec .68) → −1.6. Gap +32.3 ≥ +5.
+- Interpretation (fixed beforehand): label-free PAL self-training is **not a Qwen artefact** — it transfers to Llama-3.2-3B
+  with the same size of gain, contrary to the Spurious-Rewards family pattern (which was about RLVR on math, not PAL on BBH).
+
+## Exploratory observations (after seeing results)
+- Per task (mean of seeds): tracking5 +42.0, tracking7 +34.0, multistep **+40.8** (46.4 → 83.2/91.2), colored +6.0,
+  counting +4.8, boolean **−8.4** (−2.4/−13.6). Multistep unparsed is 0% in all arms, so its gain is accuracy, not format.
+- Multistep mechanism (2 items read): BASE decomposes the expression into many hand-assigned variables and mis-transcribes
+  the operator structure (e.g. adds two halves that should be subtracted); trained models transcribe the bracketed expression
+  directly into Python (`(-4 - 5 + 2 + 7) - (-9 * 6 * -1 - (-3))`). Same pattern as tracking: a minority *delegating* strategy
+  (let the interpreter do the work) amplified. Qwen already transcribed directly (multistep BASE ~98%), so this gain is
+  Llama-specific headroom, not a different mechanism.
+- Label precision, not coverage × precision, sorts the tasks: correct-label share of items (cov×prec) is below greedy for
+  multistep (50% vs 54%) and tracking (31%/23% vs 41%/50%), yet those gained most; boolean (62% vs 66%) and counting (59% vs 58%)
+  with low-precision labels on most items gained nothing or lost. Consistent with "high-precision subset carrying a reusable
+  strategy" > "label information". Two seeds, 6 tasks: descriptive only.

@@ -331,8 +331,15 @@ all tasks, even text-picked ones), not per-task routing**; F (plurality labels, 
 General lesson: one DPO model on mixed-format pairs shifts the *global* format prior toward the chosen side's majority format; per-task
 format choice does not survive. Routing R/BASE by the label-free pick at inference: 46.7 (oracle 51.6) < CoT maj@10 47.4. Line stopped.
 
-## Family-specificity check — bbh-xfamily (#86, queued)
+## Family-specificity check — bbh-xfamily (#86 design, #91 result: NOT Qwen-specific)
 Prior: Spurious Rewards (2506.10947): RLVR with random / majority-vote rewards lifts Qwen2.5(-Math) but not Llama/OLMo; gains trace
 to amplified code reasoning (a "python"-only reward drives code use to >99% in ~20 steps — cf. my autofmt2 R arm going to 86% code).
 My PAL recipe amplifies code strategies, so it may be Qwen-specific. bbh-xfamily runs the gated2 G recipe on Llama-3.2-3B-Instruct
 (2 seeds). H1 IN ≥+8, H2 OUT ≥−2, H3 precondition (label prec ≥.8 on ≥10 q) predicts gain.
+**Result (#91, confirmatory): H1 PASS IN +19.9 (+18.8/+21.1, p<1e-17), H2 PASS OUT +2.1, H3 PASS (4 precondition tasks +30.7 vs
+2 failing −1.6).** Same size as Qwen-1.5B (IN +21). Per task: tracking +42/+34, multistep +40.8 (Llama decomposes expressions into
+hand-assigned variables and mis-transcribes; trained model writes the bracketed expression straight into Python — another
+*delegate to the interpreter* strategy amplified), colored +6, counting +4.8, boolean −8.4 (labels prec .68 → below greedy).
+Exploratory: label *precision* on the labelled subset sorts gainers from losers; cov×prec (correct-label share) does not
+(multistep 50% < greedy 54% yet +41). So the PAL self-training effect is a property of the format + task (delegable strategy),
+not of Qwen's code prior. Spurious Rewards' family split concerned RLVR on math; it does not carry here.
