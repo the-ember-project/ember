@@ -760,6 +760,34 @@
       "from_queue": true,
       "id": "551e2ff292dc468693764b6f4b10e513",
       "finished": "2026-12-19T15:03:21+00:00"
+    },
+    {
+      "line": "experiments/bbh-hybrid-swap/run.py 170",
+      "folder": "experiments/bbh-hybrid-swap",
+      "kernel": "focarius/ember-bbh-hybrid-swap",
+      "limit": 170,
+      "charged": 134,
+      "source": "commit b034be8, prediction 7fd4efe1dbc3",
+      "submitted": "2026-12-20T12:34:56+00:00",
+      "pending": false,
+      "status": "complete",
+      "from_queue": true,
+      "id": "6849b3dd9b0240fb86ba2ddd9c7b72c8",
+      "finished": "2026-12-20T14:48:26+00:00"
+    },
+    {
+      "line": "experiments/bbh-precrule/run.py 190",
+      "folder": "experiments/bbh-precrule",
+      "kernel": "focarius/ember-bbh-precrule",
+      "limit": 190,
+      "charged": 134,
+      "source": "commit b034be8, prediction 4d0ed8e855bf",
+      "submitted": "2026-12-20T14:48:32+00:00",
+      "pending": false,
+      "status": "complete",
+      "from_queue": true,
+      "id": "c100124bce2845b2b5ee2f9f39479e46",
+      "finished": "2026-12-20T17:02:00+00:00"
     }
   ]
 }

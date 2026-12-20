@@ -1,0 +1,146 @@
+{
+ "navigate": {
+  "n": 125,
+  "pal_sample": 0.52,
+  "label_cov": 0.84,
+  "label_prec": 0.7428571428571429,
+  "pal_greedy": 0.76,
+  "agree": 0.6373333333333334,
+  "parsed": 0.8313333333333334
+ },
+ "web_of_lies": {
+  "n": 125,
+  "pal_sample": 0.38981818181818184,
+  "label_cov": 0.544,
+  "label_prec": 0.5441176470588235,
+  "pal_greedy": 0.512,
+  "agree": 0.4693333333333333,
+  "parsed": 0.7406666666666667
+ },
+ "logical_deduction_three_objects": {
+  "n": 125,
+  "pal_sample": 0.19854545454545455,
+  "label_cov": 0.08,
+  "label_prec": 0.7,
+  "pal_greedy": 0.216,
+  "agree": 0.2846666666666667,
+  "parsed": 0.5073333333333333
+ },
+ "date_understanding": {
+  "n": 125,
+  "pal_sample": 0.11054545454545454,
+  "label_cov": 0.064,
+  "label_prec": 1.0,
+  "pal_greedy": 0.12,
+  "agree": 0.142,
+  "parsed": 0.162
+ },
+ "temporal_sequences": {
+  "n": 125,
+  "pal_sample": 0.05454545454545454,
+  "label_cov": 0.0,
+  "label_prec": 0.0,
+  "pal_greedy": 0.04,
+  "agree": 0.134,
+  "parsed": 0.218
+ },
+ "penguins_in_a_table": {
+  "n": 73,
+  "pal_sample": 0.6463262764632628,
+  "label_cov": 0.9041095890410958,
+  "label_prec": 0.9545454545454546,
+  "pal_greedy": 0.863013698630137,
+  "agree": 0.6860730593607306,
+  "parsed": 0.7865296803652968
+ },
+ "tracking_shuffled_objects_three_objects": {
+  "n": 125,
+  "pal_sample": 0.4072727272727273,
+  "label_cov": 0.552,
+  "label_prec": 0.8840579710144928,
+  "pal_greedy": 0.728,
+  "agree": 0.482,
+  "parsed": 0.8006666666666666
+ },
+ "logical_deduction_five_objects": {
+  "n": 125,
+  "pal_sample": 0.09745454545454546,
+  "label_cov": 0.008,
+  "label_prec": 1.0,
+  "pal_greedy": 0.2,
+  "agree": 0.20933333333333332,
+  "parsed": 0.424
+ },
+ "logical_deduction_seven_objects": {
+  "n": 125,
+  "pal_sample": 0.05818181818181818,
+  "label_cov": 0.0,
+  "label_prec": 0.0,
+  "pal_greedy": 0.136,
+  "agree": 0.17666666666666667,
+  "parsed": 0.37666666666666665
+ },
+ "disambiguation_qa": {
+  "n": 125,
+  "pal_sample": 0.21745454545454546,
+  "label_cov": 0.112,
+  "label_prec": 0.5714285714285714,
+  "pal_greedy": 0.272,
+  "agree": 0.3406666666666667,
+  "parsed": 0.6186666666666667
+ },
+ "geometric_shapes": {
+  "n": 125,
+  "pal_sample": 0.06909090909090909,
+  "label_cov": 0.016,
+  "label_prec": 1.0,
+  "pal_greedy": 0.112,
+  "agree": 0.204,
+  "parsed": 0.5226666666666666
+ },
+ "hyperbaton": {
+  "n": 125,
+  "pal_sample": 0.35345454545454547,
+  "label_cov": 0.44,
+  "label_prec": 0.7272727272727273,
+  "pal_greedy": 0.512,
+  "agree": 0.426,
+  "parsed": 0.6153333333333333
+ },
+ "movie_recommendation": {
+  "n": 125,
+  "pal_sample": 0.136,
+  "label_cov": 0.032,
+  "label_prec": 0.5,
+  "pal_greedy": 0.176,
+  "agree": 0.22,
+  "parsed": 0.36933333333333335
+ },
+ "ruin_names": {
+  "n": 125,
+  "pal_sample": 0.2298181818181818,
+  "label_cov": 0.272,
+  "label_prec": 0.5294117647058824,
+  "pal_greedy": 0.288,
+  "agree": 0.3813333333333333,
+  "parsed": 0.5766666666666667
+ },
+ "salient_translation_error_detection": {
+  "n": 125,
+  "pal_sample": 0.10472727272727272,
+  "label_cov": 0.016,
+  "label_prec": 0.0,
+  "pal_greedy": 0.12,
+  "agree": 0.2573333333333333,
+  "parsed": 0.588
+ },
+ "snarks": {
+  "n": 89,
+  "pal_sample": 0.3176710929519918,
+  "label_cov": 0.38202247191011235,
+  "label_prec": 0.47058823529411764,
+  "pal_greedy": 0.29213483146067415,
+  "agree": 0.43352059925093633,
+  "parsed": 0.6357677902621723
+ }
+}
