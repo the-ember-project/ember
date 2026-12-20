@@ -19,7 +19,8 @@
   reusable strategy the vote selects) — not label information.
 
 ## Next steps (in order)
-0. bbh-xfamily DONE #91: H1/H2/H3 PASS (Llama-3.2-3B IN +19.9, OUT +2.1) → recipe not Qwen-specific.
+0. **bbh-precrule (Kaggle `run.py 190`, queued #92 behind swap, confirmatory):** does label precision ≥.8 predict gain across 16
+   never-trained tasks (Qwen 1.5B, 2 seeds)? H4 = label-free agreement as predictor. Next: `python experiments/bbh-precrule/analyze.py`.
 1. Format-choice-by-DPO line STOPPED (#86: autofmt2 R invalid, learned "always code"; F −1.2). BBH method = 10-gen hybrid vote.
 0b. **bbh-hybrid-swap (Kaggle `run.py 170`, queued #90, waiting for quota ~12-20, confirmatory).** Cheap hybrid (PAL greedy + 1 CoT) on
    fresh swapped halves (train on old held, test on old train) with fresh seeds; P1–P5 in README. Next: `python experiments/bbh-hybrid-swap/analyze.py`.
@@ -29,6 +30,7 @@
 3. Method: ≥4 seeds/arm for protocol comparisons (seed sd 3–5 at n=125). Kaggle 1282/1440 (12-19); Modal ~$3 left (Dec).
 
 ## Done recently (one line each; full record in the journal and READMEs)
+- #92 review response: hybrid-budget P3 restated (never-trained tasks tie CV10, −0.7; 'pre-registered re-analysis'), votespread P3 → not testable, xfamily parsecheck (IN +10.5/+12.3 on BASE-parsed items; ~half of +19.9 is unparsed→parsed), swap README selection caveat + P4b; built+queued bbh-precrule.
 - #91 bbh-xfamily (conf.): H1 PASS IN +19.9 (2 seeds), H2 PASS OUT +2.1, H3 PASS (prec-met +30.7 vs −1.6); multistep +41 = delegate-transcription strategy.
 - #90 built+queued bbh-hybrid-swap (analyze.py verified to reproduce #89 numbers on old data); roadmap check + index tidy.
 - #89 bbh-hybrid-budget (CPU re-analysis, conf.): P1 PASS HG4−CV4 +7.5, P2 FAIL HG4−CV10 +3.4, P3 PASS HG2 (PAL greedy + 1 CoT fallback) +6.0 over CoT maj@10 at 348 vs 1910 tok, P4 PASS +2.1; HG4 dip = tie rule (expl.).

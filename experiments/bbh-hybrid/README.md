@@ -63,7 +63,7 @@ a weaker seed). Full table: `analysis.txt`.
 | NEW-10 | 36.4 | 39.8 | 40.9 | 42.6 | 44.9 | 43.2 | 44.1 |
 | OUT+NEW-16 | 41.4 | 44.8 | 45.9 | 47.6 | 49.2 | 48.0 | 48.6 |
 
-- **H1 PASS:** HG − CV10 = **+8.9** on ALL-22 (≥+5; guess was +9). Both seeds pass alone (+10.0, +7.8). Pooled items HG1 vs CV10 452/186.
+- **H1 PASS:** HG − CV10 = **+8.9** on ALL-22 (≥+5; guess was +9). Both seeds pass alone (+10.0, +7.8). Pooled items HG1 vs CV10 452/186. *(Review 2026-12-20: overstated as a headline — ~7.0 of the 8.9 comes from IN-6, selected on these items; never-trained 16 tasks +2.7. PAL weight was tuned in exploratory analysis on the same items.)*
 - **H2 PASS:** HG − HB = **+4.0** (≥+3). Most of it is IN-6 (+11.9); OUT+NEW only +1.0. Mixing alone (HB − CV10) is +4.9.
 - **H3 PASS:** NEW-10 HG1 − CV10 +4.1, HG2 +2.4 (both ≥ −1).
 - **H4 PASS (narrowly):** OUT+NEW-16 HG − CV10 = **+2.7** (≥+2). Mostly from mixing (HB +1.7); training adds +1.0 there.

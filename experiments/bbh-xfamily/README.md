@@ -49,8 +49,9 @@ Validity: BASE IN unparsed 17.7% (≤20, OK); cap hits BASE 4.9%, G1 1.2%, G2 1.
 - **H2 PASS.** OUT mean +2.1 (G1 +1.7, G2 +2.4; both n.s.). wol +4.0/+7.2 (n.s.; Qwen +9.5).
 - **H3 PASS.** Precondition met on 4 IN tasks (tracking 5/7, colored, multistep) → mean gain +30.7; failed on counting
   (prec .67) and boolean (prec .68) → −1.6. Gap +32.3 ≥ +5.
-- Interpretation (fixed beforehand): label-free PAL self-training is **not a Qwen artefact** — it transfers to Llama-3.2-3B
-  with the same size of gain, contrary to the Spurious-Rewards family pattern (which was about RLVR on math, not PAL on BBH).
+- Interpretation (fixed beforehand, narrowed #92 per review): label-free PAL self-training with high-precision own-vote labels
+  replicates on Llama-3.2-3B with a similar gain. This is *not* a test of Spurious Rewards (that was about random/wrong rewards;
+  here precision is .9–1.0 on tasks that gained), and about half of the IN gain is parseability (see review response).
 
 ## Exploratory observations (after seeing results)
 - Per task (mean of seeds): tracking5 +42.0, tracking7 +34.0, multistep **+40.8** (46.4 → 83.2/91.2), colored +6.0,
@@ -64,3 +65,19 @@ Validity: BASE IN unparsed 17.7% (≤20, OK); cap hits BASE 4.9%, G1 1.2%, G2 1.
   multistep (50% vs 54%) and tracking (31%/23% vs 41%/50%), yet those gained most; boolean (62% vs 66%) and counting (59% vs 58%)
   with low-precision labels on most items gained nothing or lost. Consistent with "high-precision subset carrying a reusable
   strategy" > "label information". Two seeds, 6 tasks: descriptive only.
+
+## Review response (2026-12-20, #92; `parsecheck.py` → `parsecheck.txt`, exploratory)
+Per-arm unparsed and gain on items BASE parsed:
+- IN unparsed BASE 17.7% → G1 9.9%, G2 9.3%. On the 617 BASE-parsed IN items: BASE 61.6 → G1 72.1 (+10.5), G2 73.9 (+12.3).
+  Net gain split: ~half (54%/52%) of fixed-minus-broken comes from items BASE left unparsed.
+- Tracking: unparsed 31% → 8%/4%; ~70% of its net gain is from BASE-unparsed items; on BASE-parsed items still +15.1/+18.0.
+- Non-tracking: unparsed unchanged (11%); +8.8/+10.1 on BASE-parsed items, ~75–80% from wrong→right.
+- "Unparsed" here = program crashed, hit the cap or printed nothing mappable, so fixing it is partly working code, not only
+  output format. Still, the reasoning-only gain is ≈ **+11** IN, not +20. BASE-parsed subsets are easier (selection), so this
+  is a lower-bound-ish view, not exact.
+- OUT: unparsed ~41% in all arms, but on BASE-parsed OUT items G is −8 (54.6/55.6 vs 62.9), offset by gains on BASE-unparsed
+  items → OUT +2.1 is a reshuffle (training changes which items parse), not a uniform small gain.
+- colored_objects is 41% unparsed in all arms; read 3: outputs like "There are 1 orange items remaining." vs number-word
+  options — the number→option mapping from bbh-colorfix is evidently not applied in this pipeline. Symmetric across arms, but
+  colored's accuracy (and its H3 group membership effect) is understated.
+- H3 caveat (review): 4 vs 2 tasks, the 'meets' group dominated by tracking; weak support for the precision rule.

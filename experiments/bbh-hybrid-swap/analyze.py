@@ -14,7 +14,8 @@ SEEDS = [s for s in ("G1", "G2") if PALS[s]]
 uids = [u for u in COTV if all(u in PALS[a] for a in ["BASE"] + SEEDS)]
 task = {u: COTV[u]["task"] for u in uids}; gold = {u: COTV[u]["gold"] for u in uids}
 tasks = [t for t in IN + OUT + NEW if any(task[u] == t for u in uids)]
-SETS = {"ALL22": tasks, "IN6": [t for t in IN if t in tasks], "OUTNEW16": [t for t in OUT + NEW if t in tasks]}
+SETS = {"ALL22": tasks, "IN6": [t for t in IN if t in tasks], "OUTNEW16": [t for t in OUT + NEW if t in tasks],
+        "IN4x": [t for t in IN if t in tasks and t not in ("boolean_expressions", "multistep_arithmetic_two")]}  # review 12-20: drop tasks votepred picked on these items
 
 def vote(cot, pal, w=2.0):
     c = Counter()
@@ -64,5 +65,6 @@ V = [("P1 HG2-CV10 ALL22", A, "HG2", "CV10", 3.0), ("P2 HG4p-CV10 ALL22", A, "HG
 for name, S, h, b, thr in V:
     x = S[h] - S[b]; sd = "/".join(f"{S[f'{h}_{s}'] - S[b]:+.1f}" for s in SEEDS)
     out.append(f"{name} = {x:+.1f} (>= {thr:+.1f}): {'PASS' if x >= thr else 'FAIL'}  [seeds {sd}]")
+X = M["IN4x"]; out.append(f"P4b (secondary, added #92 before results) G-BASE PAL greedy IN4x (no boolean/multistep) = {X['PAL'] - X['PAL_BASE']:+.1f} (>= +10.0): {'PASS' if X['PAL'] - X['PAL_BASE'] >= 10 else 'FAIL'}")
 print("\n".join(out))
 if len(sys.argv) == 1: open(os.path.join(HERE, "results.txt"), "w").write("\n".join(out) + "\n")

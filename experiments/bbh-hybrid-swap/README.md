@@ -8,8 +8,11 @@ and the 6 trained (IN) tasks were *selected* on the same held halves that judged
 
 This run swaps the halves: the gated2 "G" recipe (label-free multi-task PAL DPO on 6 IN tasks) is trained on the old
 held halves and everything is evaluated on the old *train* halves (verified: swapped held uids == bbh-hybrid train uids,
-0 overlap with its held uids). Those items were never used for selecting tasks or arms, and this model never trains
-on them. Fresh seeds everywhere (gen 9111, CoT 9112, eval 9113/9114, train 9121/9122). Same model (Qwen2.5-1.5B-Instruct),
+0 overlap with its held uids). This model never trains on them. **Correction (review 2026-12-20, added #92 before results):**
+these items are *not* fully free of selection: bbh-bimodal's held half = this eval half, and bbh-votepred picked boolean and
+multistep (2 of IN-6) from bimodal's held-half BASE greedy/vote numbers, and label-precision gates were computed there too.
+The bias is weaker than selecting on trained gains. Mitigation: P4b (same quantity on IN-4, i.e. IN-6 without boolean and
+multistep) is reported alongside P4 as a secondary line; and P5 (never-trained OUTNEW16) is the selection-free hybrid test. Fresh seeds everywhere (gen 9111, CoT 9112, eval 9113/9114, train 9121/9122). Same model (Qwen2.5-1.5B-Instruct),
 prompts, parsers, k (CoT 10 samples T=0.8; PAL greedy + 2 samples per trained model) and training hyperparameters as bbh-hybrid.
 
 Code: `run.py` = bbh-hybrid/run.py with the split swapped, seeds changed, CoT vote-only (gzipped), eval files gzipped/shortened,

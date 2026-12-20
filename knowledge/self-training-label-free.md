@@ -343,3 +343,12 @@ hand-assigned variables and mis-transcribes; trained model writes the bracketed 
 Exploratory: label *precision* on the labelled subset sorts gainers from losers; cov×prec (correct-label share) does not
 (multistep 50% < greedy 54% yet +41). So the PAL self-training effect is a property of the format + task (delegable strategy),
 not of Qwen's code prior. Spurious Rewards' family split concerned RLVR on math; it does not carry here.
+
+## Review corrections (2026-12-20, #92)
+- bbh-hybrid-budget/bbh-hybrid/bbh-cotref: the macro gains over CoT come almost entirely from the 6 trained tasks (selected on
+  the same items). On 16 never-trained tasks the cheap hybrid (PAL greedy + 1 CoT) *ties* CoT maj@10 (−0.7) at 1/5.5 tokens —
+  a cost result. Hybrid voting itself is prior art (2305.14333, XoT 2310.14628, Chain of Code 2312.04474); new is only the
+  label-free-trained PAL voter + abstention routing.
+- bbh-xfamily: about half of the IN +19.9 is items BASE left unparsed (crashed/capped programs; tracking 31% → 4–8%); on
+  BASE-parsed items the gain is +10.5/+12.3. It replicates high-precision self-labelling on Llama; it is not a test of
+  Spurious Rewards (random/wrong rewards). H3 (precision rule) is 4 vs 2 tasks → weak; proper test = bbh-precrule.

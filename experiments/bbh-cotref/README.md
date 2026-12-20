@@ -41,7 +41,7 @@ Validity OK: CoT greedy unparsed 0.3% (max per task 1.6%), cap hits 0.6%; CoT sa
 | IN-6 (trained, selected) | 58.3 | 45.5 | 51.3 | 80.9 | 77.1 | 80.0 | 79.3 |
 | OUT-6 (never trained) | 38.7 | 50.3 | 53.9 | 37.8 | 42.3 | 41.4 | 40.5 |
 
-- **H1 PASS:** G mean − CoT greedy = **+12.0** (≥+5). Each G seed vs CoT-G pooled items: fixed/broken 383/211, 396/223, 403/212 (p<1e-11).
+- **H1 PASS:** G mean − CoT greedy = **+12.0** (≥+5). Each G seed vs CoT-G pooled items: fixed/broken 383/211, 396/223, 403/212 (p<1e-11). *(Review 2026-12-20: carried by IN-6, selected on these items; OUT-6 −9.8.)*
 - **H2 PASS:** G mean − CoT maj@7 = **+7.3** (≥0), with 1/7 of the samples. Pooled 328/227, 336/234, 347/227 (p≤2e-5).
 - **H3 PASS:** CoT greedy beats G mean on exactly 3 tasks — date (47.2 vs 9.3), logical_deduction_3 (54.4 vs 25.6), temporal (16.8 vs 1.9), as predicted.
 - **H4 FAIL (as predicted):** OUT-6 G mean 40.5 vs CoT greedy 50.3 = **−9.8**. The deficit is the PAL *format* (BASE PAL is already

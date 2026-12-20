@@ -1,0 +1,18 @@
+IN       n=750 unparsed BASE 17.7% G1 9.9% G2 9.3% | BASE-parsed n=617 BASE 61.6 G1 72.1 (Δ+10.5) G2 73.9 (Δ+12.3)
+   G1: fixed from BASE-unparsed 76, fixed from BASE-wrong-parsed 129, broken 64; net share from unparsed 54%
+   G2: fixed from BASE-unparsed 82, fixed from BASE-wrong-parsed 130, broken 54; net share from unparsed 52%
+TRACK    n=250 unparsed BASE 31.2% G1 7.6% G2 4.4% | BASE-parsed n=172 BASE 73.8 G1 89.0 (Δ+15.1) G2 91.9 (Δ+18.0)
+   G1: fixed from BASE-unparsed 63, fixed from BASE-wrong-parsed 40, broken 14; net share from unparsed 71%
+   G2: fixed from BASE-unparsed 70, fixed from BASE-wrong-parsed 38, broken 7; net share from unparsed 69%
+NONTRACK n=500 unparsed BASE 11.0% G1 11.0% G2 11.8% | BASE-parsed n=445 BASE 56.9 G1 65.6 (Δ+8.8) G2 67.0 (Δ+10.1)
+   G1: fixed from BASE-unparsed 13, fixed from BASE-wrong-parsed 89, broken 50; net share from unparsed 25%
+   G2: fixed from BASE-unparsed 12, fixed from BASE-wrong-parsed 92, broken 47; net share from unparsed 21%
+OUT      n=698 unparsed BASE 41.0% G1 41.7% G2 41.5% | BASE-parsed n=412 BASE 62.9 G1 54.6 (Δ-8.3) G2 55.6 (Δ-7.3)
+   G1: fixed from BASE-unparsed 46, fixed from BASE-wrong-parsed 65, broken 99; net share from unparsed 383%
+   G2: fixed from BASE-unparsed 47, fixed from BASE-wrong-parsed 65, broken 95; net share from unparsed 276%
+  tracking_shuffled_object unparsed BASE 31% G1 5% G2 3%
+  tracking_shuffled_object unparsed BASE 31% G1 10% G2 6%
+  object_counting          unparsed BASE 0% G1 0% G2 0%
+  reasoning_about_colored_ unparsed BASE 41% G1 42% G2 41%
+  boolean_expressions      unparsed BASE 3% G1 2% G2 6%
+  multistep_arithmetic_two unparsed BASE 0% G1 0% G2 0%

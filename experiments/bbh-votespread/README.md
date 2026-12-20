@@ -31,7 +31,7 @@ Caveat known in advance: with-replacement bootstrap from a finite pool understat
 
 - **P1 FAIL:** navigate maj@8 bootstrap sd = 2.65 (needed ≥3.0). Validity OK: per-sample accuracy bimodal 54.6 vs votepred 55.6.
 - **P2 PASS:** median held maj@8 sd over 12 tasks = 2.69 (range 2.15 multistep – 3.52 web_of_lies).
-- **P3 PASS (re-based to the same items, see above):** on identical items navigate maj@8 (bimodal) 72.0 vs maj@12 (votepred) 74.4,
+- **P3 NOT TESTABLE as written (relabelled #92; the re-based check below is exploratory):** on identical items navigate maj@8 (bimodal) 72.0 vs maj@12 (votepred) 74.4,
   gap −2.4, inside the bootstrap 95% [−8.0, +6.4]. The literal −10.4 of the prediction is a different-item comparison and
   can't be tested against a same-item noise distribution; what it reflects is a split difference (navigate's two halves differ
   by ~5–8 vote points), not vote instability.
@@ -47,3 +47,8 @@ approximate (±~0.5). n=125 per task, one model (Qwen2.5-1.5B), PAL format.
 to one vote draw: sd(diff) ≈ 3.5–4.4, so a ±5 window is only ±1.1–1.4 sd (~75–85% coverage under the null) — too tight, as the
 review said, but for seed noise more than vote noise. Navigate's +10.4 over its train-half vote (69.6) in votepred is ≈2.4–3 sd
 and stays a real counterexample to "trained ≈ own vote"; the "vote flipped on sampling noise" part of the review is not supported.
+
+## Review response (2026-12-20, #92)
+Accepted: P3 as written (the −10.4 gap) was not testable because the two runs used different items; the same-item
+re-basing (−2.4) was chosen after seeing the data, so **P3 = not testable as written; the same-item check is exploratory.**
+The split-mismatch finding stands.

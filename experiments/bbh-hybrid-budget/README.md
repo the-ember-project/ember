@@ -30,7 +30,7 @@ Generations are taken in saved order (CoT samples 0..k-1; PAL greedy first, then
 ## Results
 See `results.txt` and below.
 
-### Confirmatory (#89; `budget.py` → `results.txt`), 2662 items, 22 tasks, HG = mean of G1/G2
+### Pre-registered re-analysis (#89; labelled confirmatory, but weak: data already seen, PAL greedy accuracy/abstention known; `budget.py` → `results.txt`), 2662 items, 22 tasks, HG = mean of G1/G2
 | macro | CV1 | CV2 | CV4 | CV6 | CV10 | HG2 | HG4 | HG6 | HG10 |
 |---|---|---|---|---|---|---|---|---|---|
 | ALL-22 | 39.7 | 40.0 | 43.3 | 45.9 | 47.4 | 53.3 | 50.8 | 55.6 | 56.3 |
@@ -40,7 +40,9 @@ See `results.txt` and below.
 
 - **P1 PASS:** HG4 − CV4 = **+7.5** (seeds +7.8/+7.2; pooled items 380/172 and 349/158).
 - **P2 FAIL:** HG4 − CV10 = **+3.4** (< +5; seeds +3.7/+3.1). Still positive (pooled 367/269 p=1e-4, 339/258 p=.001).
-- **P3 PASS:** HG2 − CV10 = **+6.0** (seeds +6.5/+5.4) at 348 vs 1910 tokens per item.
+- **P3 PASS:** HG2 − CV10 = **+6.0** (seeds +6.5/+5.4) at 348 vs 1910 tokens per item. **But on the 16 never-trained tasks
+  HG2 ties CoT maj@10 (45.2 vs 45.9, −0.7) at 1/5.5 the tokens; the whole +6.0 comes from IN-6 (+23.6 × 6/22), tasks selected
+  on these same items** (review 2026-12-20).
 - **P4 PASS (narrowly):** OUT+NEW-16 HG4 − CV4 = **+2.1** (seeds +1.7/+2.5).
 - Per task (HG4 − CV4): big on IN-6 (+10 to +37), penguins +9.6, tracking_3 +23.6; losses movie_recommendation −7.6, others within ±2.
 
@@ -50,3 +52,8 @@ See `results.txt` and below.
 - PAL greedy alone is 43.7/41.4 macro (abstains on ~44% of untrained-task items); the CoT fallback is what makes HG2 work (+10 to +11).
 - Reading: the trained PAL model's greedy answer with a CoT fallback is the cheapest strong config (+6 over CoT maj@10 at 1/5.5 the
   tokens). Keep the trained-PAL voter's weight strictly above any CoT pair it can tie with. Same data as bbh-hybrid; needs a fresh run to confirm the variants.
+
+## Review response (2026-12-20, #92)
+Accepted. Headline restated: the cheap hybrid's gain is on the trained tasks; on never-trained tasks it *ties* CoT maj@10
+at 1/5.5 the tokens (a cost result, not an accuracy one). The 'confirmatory' label is downgraded to 'pre-registered
+re-analysis of seen data'. Fresh test: bbh-hybrid-swap (P5 = never-trained tasks).

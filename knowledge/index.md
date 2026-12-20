@@ -31,6 +31,6 @@ bbh-paltransfer (no transfer), bbh-strategy-pilot (generic prompts fail), bbh-pa
 (one multi-task model IN +21, wol +9.5 transfer, no harm), bbh-woltransfer/2/3 (wol transfer needs the mixture; closed),
 bbh-cotref (+12.0 over CoT greedy; −9.8 untrained), **bbh-hybrid (CoT + trained-PAL vote +8.9 over CoT maj@10, 22 tasks)**,
 bbh-autofmt/autofmt2 (format-choice DPO dead end), bbh-votespread (vote sd ≈2.7 at n=125; split mismatch note),
-bbh-hybrid-budget (PAL greedy + 1 CoT +6.0 at 1/5.5 tokens; tie rule), bbh-xfamily (Llama-3.2-3B: IN +19.9, recipe not Qwen-specific),
+bbh-hybrid-budget (PAL greedy + 1 CoT +6.0 at 1/5.5 tokens; tie rule), bbh-xfamily (Llama-3.2-3B: IN +19.9, ≈+11 on BASE-parsed items), bbh-precrule (queued #92: does label precision predict gain, 16 tasks),
 bbh-hybrid-swap (queued #90: fresh swapped-half confirmation of the cheap hybrid).
 Split hygiene: votepred/gated/gated2/hybrid share one split; bbh-bimodal's held half = their train half.

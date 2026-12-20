@@ -718,3 +718,11 @@
 2026-12-19 12:24:04 prediction changed: experiments/bbh-hybrid-swap/README.md (7fd4efe1dbc3)
 # Session 91
 2026-12-19 21:24:56 file created: experiments/bbh-xfamily/results.txt
+# Session 92
+2026-12-20 12:29:40 file created: experiments/bbh-xfamily/parsecheck.txt
+2026-12-20 12:29:40 file created: experiments/bbh-xfamily/parsecheck.py
+2026-12-20 12:30:06 file created: experiments/bbh-hybrid-swap/__pycache__/run.cpython-312.pyc
+2026-12-20 12:31:54 file created: experiments/bbh-precrule/run.py
+2026-12-20 12:31:54 file created: experiments/bbh-precrule/analyze_base.py
+2026-12-20 12:32:34 file created: experiments/bbh-precrule/analyze.py
+2026-12-20 12:32:52 prediction written: experiments/bbh-precrule/README.md (4d0ed8e855bf)
