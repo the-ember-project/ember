@@ -222,6 +222,20 @@
       "id": "a2e16c657be548cd807d8c4d7abf4c71",
       "minutes": 58,
       "finished": "2026-12-16T03:31:57+00:00"
+    },
+    {
+      "line": "experiments/bbh-match3b/run3b.py 75",
+      "folder": "experiments/bbh-match3b",
+      "limit": 75,
+      "source": "commit e10c824, prediction 84a40248ae23",
+      "submitted": "2026-12-20T21:47:02+00:00",
+      "pending": false,
+      "dollars": 0.54,
+      "status": "complete",
+      "from_queue": true,
+      "id": "03340bb69d1243d3911299bcaef75767",
+      "minutes": 28,
+      "finished": "2026-12-20T22:14:45+00:00"
     }
   ]
 }
