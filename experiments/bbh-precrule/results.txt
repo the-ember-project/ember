@@ -1,0 +1,28 @@
+G1: pairs 960 steps 120 last (dpo,nll,acc,margin) [0.4223, 0.2357, 0.9, 7.7041]
+G2: pairs 960 steps 120 last (dpo,nll,acc,margin) [0.4418, 0.3054, 0.85, 7.7929]
+| task | n | cov | prec | agree | BASE | G1 | G2 | gain | gain BASE-parsed | unp B/G1/G2 |
+| navigate | 125 | 0.84 | 0.74 | 0.64 | 72.8 | 79.2 | 80.0 | +6.8 | +4.6 | 4/0/0 |
+| web_of_lies | 125 | 0.54 | 0.54 | 0.47 | 49.6 | 44.0 | 53.6 | -0.8 | -2.1 | 5/19/10 |
+| logical_deduction_three_ob | 125 | 0.08 | 0.70 | 0.28 | 20.8 | 17.6 | 16.0 | -4.0 | -19.2 | 42/42/50 |
+| date_understanding | 125 | 0.06 | 1.00 | 0.14 | 10.4 | 4.8 | 5.6 | -5.2 | -61.1 | 86/94/92 |
+| temporal_sequences | 125 | 0.00 | 0.00 | 0.13 | 6.4 | 4.8 | 3.2 | -2.4 | -30.4 | 82/76/81 |
+| penguins_in_a_table | 73 | 0.90 | 0.95 | 0.69 | 78.1 | 76.7 | 76.7 | -1.4 | -3.1 | 12/11/12 |
+| tracking_shuffled_objects_ | 125 | 0.55 | 0.88 | 0.48 | 65.6 | 83.2 | 88.8 | +20.4 | +20.1 | 2/5/3 |
+| logical_deduction_five_obj | 125 | 0.01 | 1.00 | 0.21 | 18.4 | 15.2 | 16.8 | -2.4 | -11.5 | 38/46/42 |
+| logical_deduction_seven_ob | 125 | 0.00 | 0.00 | 0.18 | 15.2 | 19.2 | 12.8 | +0.8 | -7.7 | 33/37/42 |
+| disambiguation_qa | 125 | 0.11 | 0.57 | 0.34 | 18.4 | 24.8 | 30.4 | +9.2 | +1.8 | 34/30/17 |
+| geometric_shapes | 125 | 0.02 | 1.00 | 0.20 | 8.8 | 10.4 | 10.4 | +1.6 | -4.2 | 24/16/0 |
+| hyperbaton | 125 | 0.44 | 0.73 | 0.43 | 56.0 | 78.4 | 81.6 | +24.0 | +22.8 | 2/1/0 |
+| movie_recommendation | 125 | 0.03 | 0.50 | 0.22 | 12.8 | 36.0 | 38.4 | +24.4 | +5.0 | 52/26/26 |
+| ruin_names | 125 | 0.27 | 0.53 | 0.38 | 31.2 | 36.0 | 37.6 | +5.6 | -4.8 | 25/6/2 |
+| salient_translation_error_ | 125 | 0.02 | 0.00 | 0.26 | 19.2 | 15.2 | 9.6 | -6.8 | -11.9 | 22/33/27 |
+| snarks | 89 | 0.38 | 0.47 | 0.43 | 39.3 | 43.8 | 42.7 | +3.9 | -2.6 | 12/8/7 |
+pooled G1: fixed 301 broken 219 p=0.000373
+pooled G2: fixed 294 broken 193 p=5.45e-06
+signal tasks (cov>=.10): 8; meet (prec>=.8): ['penguins_in_a_table', 'tracking_shuffled_objects_three_objects']; fail: ['navigate', 'web_of_lies', 'disambiguation_qa', 'hyperbaton', 'ruin_names', 'snarks']; no-signal: ['logical_deduction_three_objects', 'date_understanding', 'temporal_sequences', 'logical_deduction_five_objects', 'logical_deduction_seven_objects', 'geometric_shapes', 'movie_recommendation', 'salient_translation_error_detection']
+H1 meet +9.5 - fail +8.1 = +1.4 (>= +5): FAIL  | H1b on BASE-parsed items: +5.2
+H2 Spearman(prec, gain) over 8 signal tasks = +0.14 (>= +0.30): FAIL
+H3 16-task macro gain = +4.6 (>= 0): PASS  [seeds +4.1/+5.1]
+H4 Spearman(agreement, gain) over all 16 tasks = +0.41 (>= +0.30): PASS
+validity: BASE unparsed 30.4% (<=45 else gains reported as parse-dominated); train pairs per arm >= 300: {'G1': 960, 'G2': 960}
+VERDICTS: {"H1": "FAIL", "H2": "FAIL", "H3": "PASS", "H4": "PASS"}

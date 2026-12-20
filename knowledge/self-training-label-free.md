@@ -352,3 +352,17 @@ not of Qwen's code prior. Spurious Rewards' family split concerned RLVR on math;
 - bbh-xfamily: about half of the IN +19.9 is items BASE left unparsed (crashed/capped programs; tracking 31% → 4–8%); on
   BASE-parsed items the gain is +10.5/+12.3. It replicates high-precision self-labelling on Llama; it is not a test of
   Spurious Rewards (random/wrong rewards). H3 (precision rule) is 4 vs 2 tasks → weak; proper test = bbh-precrule.
+
+## #93 results: precision rule fails to replicate; hybrid confirmed on swapped halves
+- **bbh-precrule (conf.)**: Qwen 1.5B, label-free multi-task PAL DPO on the 16 never-trained BBH tasks, 2 seeds.
+  H1 FAIL (precision ≥.8 group +9.5 vs rest +8.1), H2 FAIL (ρ(prec, gain) +0.14), H3 PASS (16-task macro +4.6, both seeds,
+  no screening needed), H4 PASS (ρ(agreement, gain) +0.41, but −0.40 within the 8 signal tasks → it only separates
+  tasks with/without usable labels; train PAL greedy accuracy predicts equally well). → The xfamily H3 "precision ≥.8"
+  rule was a small-sample coincidence. Drop it; the defensible precondition is just "model already partly solves the task
+  in the trained format" (base competence / coverage).
+- New mechanism (expl.): hyperbaton +24 = abandoning a vacuous pseudo-program that always printed (A) for a 2-line program
+  hard-coding the model's *direct* judgement. So label-free PAL DPO sharpens whatever format the vote favours — tool use
+  (tracking, multistep) or bypassing the tool (hyperbaton). Parse fixes account for movie/disambiguation gains.
+- **bbh-hybrid-swap (conf., all P1–P5 PASS)**: on swapped halves with fresh seeds, PAL greedy + 1 CoT beats CoT maj@10 by
+  +7.0 (ALL22) at 1/5.5 tokens; trained-task PAL greedy +18.6 (+22.9 excluding the 2 votepred-picked tasks); never-trained
+  tasks −1.0 (tie). Training is where the gain lives; the hybrid is a cheap way to keep it without losing elsewhere.

@@ -45,5 +45,25 @@ Note (added #90 after testing analyze.py on bbh-hybrid's *old* data, before this
 (seeds +18.7/+8.8; margins ~22), so my +18 predicted value is optimistic; the pass threshold (+10) is unchanged.
 analyze.py reproduces budget.py/explore.py numbers exactly on the old data (P1 +6.0, HG4p +7.6, P3 +2.7, P5 −0.7).
 
-## Results
-(pending)
+## Results (Kaggle run 2026-12-20, 134 GPU min; analysed #93; **confirmatory**)
+Validity OK: 2662 items, CoT unparsed 0.6%, BASE PAL unparsed on IN 9.6%; final log-ratio margins 18.5 / 21.6 (<25).
+
+| # | Measured (mean; seeds) | Threshold | Verdict |
+|---|---|---|---|
+| P1 | HG2 − CV10 ALL22 = **+7.0** (+7.3/+6.6); pooled sign tests p=5e-10 / 1e-8 | ≥ +3 | PASS |
+| P2 | HG4p − CV10 ALL22 = **+8.1** (+8.4/+7.8); p=7e-15 / 6e-13 | ≥ +4 | PASS |
+| P3 | HG4w25 − HG4w2 = **+3.4** (+3.4/+3.3) | ≥ +1.5 | PASS |
+| P4 | G − BASE PAL greedy IN6 = **+18.6** (+17.6/+19.6) | ≥ +10 | PASS |
+| P4b | same, IN6 minus boolean/multistep = **+22.9** | ≥ +10 (secondary) | PASS |
+| P5 | HG2 − CV10 OUTNEW16 = **−1.0** (+0.0/−1.9) | ≥ −2 | PASS |
+
+Tokens/item: HG2 ~345 vs CV10 1907 (1/5.5). HG2 macro: IN6 81.5 vs CV10 53.3; OUTNEW16 45.5 vs 46.5.
+
+Reading: on items that were not used to *train or pick by trained gain*, the cheap hybrid (trained-PAL greedy + 1 CoT)
+beats CoT maj@10 by +7.0 at 1/5.5 the tokens, but, as on the old split, the whole gain sits on the 6 trained tasks
+(IN6 +28); on the 16 never-trained tasks it ties (−1.0). P4b (+22.9 without the two tasks votepred picked on these items)
+shows the training gain is not driven by that residual selection. BASE PAL unparsed on IN is only 9.6%, so parse fixes
+cannot account for most of the +18.6. Honest headline: **label-free PAL training on a task + PAL-greedy/1-CoT hybrid gives a
+large cheap gain on trained tasks and costs nothing (−1) on untrained ones**; the hybrid itself is not a gain on untrained
+tasks. P3 confirms the tie-rule diagnosis from #89 (w=2.5 avoids CoT 3-way ties overruling PAL).
+

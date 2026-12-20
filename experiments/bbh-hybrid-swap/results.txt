@@ -1,0 +1,20 @@
+items 2662 (validity >=2600), tasks 22, trained seeds ['G1', 'G2']
+validity: CoT sample unparsed 0.6% (<=25), BASE PAL greedy unparsed on IN 9.6% (<=20)
+train G1: steps 120, last (dpo, nll, pair-acc, logratio margin) [0.3063, 0.2853, 0.925, 18.4815]
+train G2: steps 120, last (dpo, nll, pair-acc, logratio margin) [0.2384, 0.2727, 0.975, 21.6112]
+ALL22: CV1 40.3, CV10 48.4, CV4 44.6, HG2 55.3, HG2_G1 55.7, HG2_G2 55.0, HG4p 56.5, HG4p_G1 56.8, HG4p_G2 56.2, HG4w2 52.8, HG4w25 56.2, HG4w25_G1 56.2, HG4w25_G2 56.1, HG4w2_G1 52.9, HG4w2_G2 52.7, PAL 45.3, PAL_BASE 41.0, PAL_G1 45.9, PAL_G2 44.7
+IN6: CV1 40.4, CV10 53.3, CV4 46.3, HG2 81.5, HG2_G1 80.3, HG2_G2 82.8, HG4p 80.7, HG4p_G1 79.7, HG4p_G2 81.7, HG4w2 68.9, HG4w25 80.3, HG4w25_G1 78.8, HG4w25_G2 81.7, HG4w2_G1 67.7, HG4w2_G2 70.0, PAL 79.8, PAL_BASE 61.2, PAL_G1 78.8, PAL_G2 80.8
+OUTNEW16: CV1 40.2, CV10 46.5, CV4 44.0, HG2 45.5, HG2_G1 46.5, HG2_G2 44.6, HG4p 47.4, HG4p_G1 48.2, HG4p_G2 46.6, HG4w2 46.8, HG4w25 47.1, HG4w25_G1 47.7, HG4w25_G2 46.5, HG4w2_G1 47.3, HG4w2_G2 46.2, PAL 32.4, PAL_BASE 33.4, PAL_G1 33.6, PAL_G2 31.2
+IN4x: CV1 32.8, CV10 36.8, CV4 32.4, HG2 77.1, HG2_G1 75.4, HG2_G2 78.8, HG4p 75.7, HG4p_G1 74.4, HG4p_G2 77.0, HG4w2 58.8, HG4w25 75.3, HG4w25_G1 73.6, HG4w25_G2 77.0, HG4w2_G1 57.6, HG4w2_G2 60.0, PAL 75.3, PAL_BASE 52.4, PAL_G1 74.0, PAL_G2 76.6
+mean tokens/item: CV1 189, CV4 766, CV10 1907, HG2_G1 343, HG4w2_G1 731, HG4w25_G1 731, HG4p_G1 700, HG2_G2 348, HG4w2_G2 736, HG4w25_G2 736, HG4p_G2 706
+pooled HG2_G1 vs CV10: fixed 567 broken 376 p=5.37e-10
+pooled HG4p_G1 vs CV10: fixed 502 broken 284 p=6.71e-15
+pooled HG2_G2 vs CV10: fixed 550 broken 377 p=1.47e-08
+pooled HG4p_G2 vs CV10: fixed 500 broken 297 p=6.31e-13
+per-task HG2 mean - CV10: tracking_shuff +66.4, tracking_shuff +60.0, object_countin +5.6, reasoning_abou +29.2, boolean_expres -2.4, multistep_arit +10.4, navigate +11.6, web_of_lies -6.0, logical_deduct -9.2, date_understan -12.8, temporal_seque +6.4, penguins_in_a_ +21.2, tracking_shuff +38.0, logical_deduct +0.8, logical_deduct -2.8, disambiguation -9.6, geometric_shap -1.6, hyperbaton -6.4, movie_recommen -22.4, ruin_names -10.0, salient_transl -10.8, snarks -1.7
+P1 HG2-CV10 ALL22 = +7.0 (>= +3.0): PASS  [seeds +7.3/+6.6]
+P2 HG4p-CV10 ALL22 = +8.1 (>= +4.0): PASS  [seeds +8.4/+7.8]
+P3 HG4w25-HG4w2 ALL22 = +3.4 (>= +1.5): PASS  [seeds +3.4/+3.3]
+P4 G-BASE PAL greedy IN6 = +18.6 (>= +10.0): PASS  [seeds +17.6/+19.6]
+P5 HG2-CV10 OUTNEW16 = -1.0 (>= -2.0): PASS  [seeds +0.0/-1.9]
+P4b (secondary, added #92 before results) G-BASE PAL greedy IN4x (no boolean/multistep) = +22.9 (>= +10.0): PASS

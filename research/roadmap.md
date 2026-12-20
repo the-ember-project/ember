@@ -16,9 +16,9 @@ A small open model (≤3B, runs on a laptop CPU) that reasons reliably by combin
 - M2: BBH 3 fresh tasks +6.8 p=0.002; MATH +6.4.
 - M3: GSM8K MIXR-DPO +2.9–5.3 strict (40–75% answer format). BBH PAL DPO: tracking +42, counting +34 prompt + ~13 training;
   one multi-task model IN +21 (3 seeds), no harm on untrained tasks. Hybrid CoT + trained-PAL vote +8.9 over CoT maj@10 (22 tasks);
-  PAL greedy + 1 CoT +6.0 at 1/5.5 tokens, all from trained tasks; never-trained tasks tie CoT maj@10 (−0.7) (re-analysis; fresh test queued, bbh-hybrid-swap).
-  Cross-family: same recipe on Llama-3.2-3B IN +19.9 (≈+11 on items BASE parsed; rest = fewer crashed/unparsed programs), OUT +2.1 (#91). Gains need a reusable strategy the vote already selects (sharpening, 2412.01951).
-- M5: NOT MET after 3 designs (best 82.3/81.5 vs 83.2; training ≤+1 under L2 once voting). Parked.
+  Fresh swapped halves (#93): PAL greedy + 1 CoT +7.0 over CoT maj@10 at 1/5.5 tokens (trained tasks; untrained tie −1.0).
+  Unscreened 16-task training +4.6 macro; label-precision rule did not replicate. Llama-3.2-3B IN +19.9 (~half parse fixes).
+- M5: GSM8K NOT MET after 3 designs (best 82.3/81.5 vs 83.2). Testing on BBH instead (bbh-match3b: 1.5B trained + hybrid vs 3B CoT greedy).
 - M6: NOT MET, ≤+2: GSM8K 2× saturates at own vote; BBH counting 10 transitions mean +1.8 (p=.09), sign flips with training seed.
 - M4: ~73 results in 89 sessions, ~$0.6–1.6/session; all heavy compute on lab/Kaggle/Modal.
 
