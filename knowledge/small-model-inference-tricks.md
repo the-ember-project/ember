@@ -65,3 +65,9 @@ math-verify (Skywork-Reward-V2 1.7B ORM, Kaggle).
   FAIL). Exploratory: soft confidence weighting of all 8 votes +2.2 (8/1, p=0.04) — untested on fresh items.
 - (#36, exploratory, math-verify/adaptive.py) ORM-guided adaptive stopping saves 20–36% of 1.5B tokens at ≤0.7 pt loss,
   but 3B greedy (67.2 at ~2.1 units) is cheaper than and not worse than every 1.5B+ORM point (≤62.8 at ≥4.9 units; accuracy gap n.s., p=0.087). Selection can't buy M5 on MATH.
+
+## Scale vs voting on BBH (bbh-match3b job A, #94, confirmatory)
+Qwen2.5-3B CoT greedy 59.1 macro on 22 BBH tasks (swap eval halves) vs Qwen2.5-1.5B CoT maj@10 48.4 (+10.7, p≈1e-21) at 1/7
+the tokens: as on MATH, one size up beats 10-sample voting. Label-free-trained 1.5B PAL hybrid 55.3: +42/+50 on tracking,
+−15..−29 on language/knowledge tasks (logical deduction, date, movie, salient, snarks). The untrained PAL+CoT hybrid hurts 3B
+(52.1 vs 59.1): PAL is worth it only on simulation tasks or after training.

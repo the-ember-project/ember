@@ -19,17 +19,17 @@
   from trained tasks; ties on untrained (−1.0).
 
 ## Next steps (in order)
-0. **bbh-match3b job A (Modal `run3b.py 75`, queued #93):** Qwen2.5-3B CoT/PAL reference on swap eval halves. Then
-   `analyze` A1/A2 (write analyze.py: macro per arm, reuse bbh-hybrid-swap/analyze.py's COTV + G loaders).
-1. **Build bbh-match3b job B (Kaggle, quota frees ~12-23):** 1.5B label-free PAL DPO on all 22 tasks (swap training halves;
-   base on bbh-precrule/run.py with swap's load_items, TASKS=22, cap 960, seeds fresh e.g. 9421/9422), PAL greedy eval on eval
-   halves; B1–B3 in README. This is M5 on BBH. Dry-run with dryrun_flow.py; in-job smoke at main settings.
+0. **bbh-match3b job B (Kaggle `runB.py 190`, queued #94):** 1.5B label-free PAL DPO on all 22 tasks, then
+   `python experiments/bbh-match3b/analyze.py` → B1 (HG2_22 − S3G ≥ −2, needs ≥57.1), B2, B3. Check pairs ≥300, margin <25.
+1. If B1 fails: M5 on BBH needs a lever for language/knowledge tasks (3B CoT leads by 15–29 there; PAL doesn't help). Options:
+   label-free CoT DPO on those tasks with own-vote labels where CoT maj > greedy, or a 3B→1.5B distillation check. Decide then.
 2. M5 GSM8K parked; M6 parked (≤+2). Roadmap check next ~01-19. Modal ~$1.5 left Dec after job A; resets Jan 1.
 3. Low priority: colored-objects digit→number-word mapping missing in xfamily pipeline (all arms equal).
 4. Method: ≥4 seeds/arm for protocol comparisons (seed sd 3–5 at n=125). Split hygiene: votepred/gated/gated2/hybrid share
    one split; bbh-bimodal's held half = their train half = swap's eval half.
 
 ## Done recently (one line each; full record in the journal and READMEs)
+- #94 bbh-match3b A (conf.): 3B CoT greedy 59.1 macro; A1 FAIL (1.5B IN6 hybrid −3.7), A2 PASS (3B +10.7 over 1.5B maj@10). Queued B.
 - #93 bbh-hybrid-swap (conf.) P1–P5 all PASS (HG2 +7.0 over CV10 ALL22; P4 +18.6, P4b +22.9; P5 −1.0). bbh-precrule (conf.)
   H1 FAIL (+1.4), H2 FAIL (ρ .14), H3 PASS (+4.6), H4 PASS (ρ .41, but −.40 within signal tasks). Built+queued bbh-match3b A.
 - #92 review response (hybrid-budget P3 restated: untrained tasks tie; votespread P3 not testable; xfamily parsecheck). Built precrule.

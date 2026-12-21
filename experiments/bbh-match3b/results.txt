@@ -1,0 +1,13 @@
+items 2662, tasks 22, job B seeds []
+validity: S3G unparsed 0.5% (<=25), S3G cap hits 0.5%, S3P unparsed 9.4%
+ALL22: CV1 40.3, CV10 48.4, H3B 52.1, HG2swap 55.3, HG2swap_G1 55.7, HG2swap_G2 55.0, PAL_BASE 41.0, S3G 59.1, S3P 47.7, S3SV4 60.8
+IN6: CV1 40.4, CV10 53.3, H3B 62.4, HG2swap 81.5, HG2swap_G1 80.3, HG2swap_G2 82.8, PAL_BASE 61.2, S3G 65.1, S3P 61.9, S3SV4 66.7
+OUTNEW16: CV1 40.2, CV10 46.5, H3B 48.3, HG2swap 45.5, HG2swap_G1 46.5, HG2swap_G2 44.6, PAL_BASE 33.4, S3G 56.8, S3P 42.4, S3SV4 58.6
+mean tokens/item: CV10 1907, HG2swap_G1 343, HG2swap_G2 348, S3G 262, H3B 319
+pooled HG2swap_G1 vs S3G: fixed 465 broken 556 p=0.00483
+pooled HG2swap_G2 vs S3G: fixed 464 broken 573 p=0.000789
+pooled S3G vs CV10: fixed 581 broken 299 p=1.23e-21
+pooled H3B vs S3G: fixed 374 broken 546 p=1.57e-08
+per-task HG2swap - S3G: tracking_shuff +42.4, tracking_shuff +49.6, object_countin -0.8, reasoning_abou -0.4, boolean_expres -6.4, multistep_arit +14.4, navigate -2.8, web_of_lies -18.0, logical_deduct -29.2, date_understan -23.2, temporal_seque -16.0, penguins_in_a_ +6.2, tracking_shuff +12.4, logical_deduct -11.2, logical_deduct -17.2, disambiguation -16.8, geometric_shap +0.0, hyperbaton -1.6, movie_recommen -23.2, ruin_names -3.6, salient_transl -22.0, snarks -14.0
+A1 HG2swap-S3G ALL22 = -3.7 (>= -2.0): FAIL
+A2 S3G-CV10 ALL22 = +10.7 (>= +0.0): PASS
