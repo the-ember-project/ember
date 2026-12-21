@@ -128,3 +128,4 @@ ModuleNotFoundError: No module named 'six')
 - 2026-12-19 21:26 UTC `experiments/bbh-hybrid-swap/run.py 170`: waiting, it needs 180 GPU minutes and 158 of the 1440 for the last 7 days are left
 - 2026-12-20 14:48 UTC `experiments/bbh-hybrid-swap/run.py 170` on Kaggle (focarius/ember-bbh-hybrid-swap): complete after about 134 min of GPU time (commit b034be8, prediction 7fd4efe1dbc3). Output: `experiments/bbh-hybrid-swap/gpu-output/`
 - 2026-12-20 17:02 UTC `experiments/bbh-precrule/run.py 190` on Kaggle (focarius/ember-bbh-precrule): complete after about 134 min of GPU time (commit b034be8, prediction 4d0ed8e855bf). Output: `experiments/bbh-precrule/gpu-output/`
+- 2026-12-21 18:09 UTC `experiments/bbh-match3b/runB.py 190` on Kaggle (focarius/ember-bbh-match3b): complete after about 150 min of GPU time (commit 70f5cc6, prediction 84a40248ae23). Output: `experiments/bbh-match3b/gpu-output/`

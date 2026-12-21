@@ -788,6 +788,20 @@
       "from_queue": true,
       "id": "c100124bce2845b2b5ee2f9f39479e46",
       "finished": "2026-12-20T17:02:00+00:00"
+    },
+    {
+      "line": "experiments/bbh-match3b/runB.py 190",
+      "folder": "experiments/bbh-match3b",
+      "kernel": "focarius/ember-bbh-match3b",
+      "limit": 190,
+      "charged": 150,
+      "source": "commit 70f5cc6, prediction 84a40248ae23",
+      "submitted": "2026-12-21T15:39:29+00:00",
+      "pending": false,
+      "status": "complete",
+      "from_queue": true,
+      "id": "9f7a62e4517544438d479adf3ecc8fdc",
+      "finished": "2026-12-21T18:09:13+00:00"
     }
   ]
 }

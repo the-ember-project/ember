@@ -54,3 +54,4 @@
 - 2026-12-19 15:03 UTC Kaggle: ran `experiments/bbh-xfamily/run.py 200`, used about 158 GPU minutes (1282 of 1440 in the last 7 days), result: complete. (Logged automatically by the GPU workflow.)
 - 2026-12-20 14:48 UTC Kaggle: ran `experiments/bbh-hybrid-swap/run.py 170`, used about 134 GPU minutes (1238 of 1440 in the last 7 days), result: complete. (Logged automatically by the GPU workflow.)
 - 2026-12-20 17:02 UTC Kaggle: ran `experiments/bbh-precrule/run.py 190`, used about 134 GPU minutes (1372 of 1440 in the last 7 days), result: complete. (Logged automatically by the GPU workflow.)
+- 2026-12-21 18:09 UTC Kaggle: ran `experiments/bbh-match3b/runB.py 190`, used about 150 GPU minutes (1331 of 1440 in the last 7 days), result: complete. (Logged automatically by the GPU workflow.)
