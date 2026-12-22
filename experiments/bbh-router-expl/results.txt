@@ -1,0 +1,30 @@
+tracking_shuffled_objects_fi agreeCoT 0.25 agreePAL 0.54 -> PAL | acc HG2_22 72.8 CV10 20.0 S3G 44.0
+tracking_shuffled_objects_se agreeCoT 0.21 agreePAL 0.45 -> PAL | acc HG2_22 57.6 CV10 19.2 S3G 29.6
+object_counting              agreeCoT 0.50 agreePAL 0.82 -> PAL | acc HG2_22 71.6 CV10 68.8 S3G 75.2
+reasoning_about_colored_obje agreeCoT 0.33 agreePAL 0.66 -> PAL | acc HG2_22 72.0 CV10 39.2 S3G 68.8
+boolean_expressions          agreeCoT 0.68 agreePAL 0.80 -> PAL | acc HG2_22 81.2 CV10 84.8 S3G 88.8
+multistep_arithmetic_two     agreeCoT 0.27 agreePAL 0.99 -> PAL | acc HG2_22 99.6 CV10 88.0 S3G 84.0
+navigate                     agreeCoT 0.61 agreePAL 0.86 -> PAL | acc HG2_22 76.4 CV10 61.6 S3G 76.0
+web_of_lies                  agreeCoT 0.50 agreePAL 0.39 -> COT | acc HG2_22 54.4 CV10 57.6 S3G 69.6
+logical_deduction_three_obje agreeCoT 0.44 agreePAL 0.06 -> COT | acc HG2_22 41.6 CV10 48.0 S3G 68.0
+date_understanding           agreeCoT 0.37 agreePAL 0.02 -> COT | acc HG2_22 41.2 CV10 54.4 S3G 64.8
+temporal_sequences           agreeCoT 0.30 agreePAL 0.00 -> COT | acc HG2_22 22.0 CV10 16.8 S3G 39.2
+penguins_in_a_table          agreeCoT 0.53 agreePAL 0.84 -> PAL | acc HG2_22 91.8 CV10 71.2 S3G 86.3
+tracking_shuffled_objects_th agreeCoT 0.41 agreePAL 0.82 -> PAL | acc HG2_22 89.2 CV10 42.4 S3G 68.0
+logical_deduction_five_objec agreeCoT 0.27 agreePAL 0.09 -> COT | acc HG2_22 32.0 CV10 35.2 S3G 47.2
+logical_deduction_seven_obje agreeCoT 0.22 agreePAL 0.10 -> COT | acc HG2_22 21.2 CV10 28.0 S3G 42.4
+disambiguation_qa            agreeCoT 0.48 agreePAL 0.26 -> COT | acc HG2_22 46.0 CV10 53.6 S3G 60.8
+geometric_shapes             agreeCoT 0.20 agreePAL 0.50 -> PAL | acc HG2_22 14.4 CV10 21.6 S3G 20.0
+hyperbaton                   agreeCoT 0.54 agreePAL 0.90 -> PAL | acc HG2_22 73.2 CV10 65.6 S3G 60.8
+movie_recommendation         agreeCoT 0.33 agreePAL 0.31 -> COT | acc HG2_22 46.8 CV10 56.8 S3G 57.6
+ruin_names                   agreeCoT 0.35 agreePAL 0.58 -> PAL | acc HG2_22 43.2 CV10 43.2 S3G 36.8
+salient_translation_error_de agreeCoT 0.37 agreePAL 0.18 -> COT | acc HG2_22 22.8 CV10 30.4 S3G 41.6
+snarks                       agreeCoT 0.79 agreePAL 0.57 -> COT | acc HG2_22 55.6 CV10 57.3 S3G 69.7
+router(PAL vs CV10) ALL22 macro 58.2 (bar 57.1); S3G 59.1; HG2_22 55.8; CV10 48.4
+  pooled R_CV10_H1 vs S3G: fixed 416 broken 445 p=0.34
+  pooled R_CV10_H2 vs S3G: fixed 437 broken 450 p=0.687
+router(PAL vs CV5) ALL22 macro 56.8 (bar 57.1); S3G 59.1; HG2_22 55.8; CV5 45.9
+  pooled R_CV5_H1 vs S3G: fixed 411 broken 479 p=0.0247
+  pooled R_CV5_H2 vs S3G: fixed 432 broken 484 p=0.0919
+tokens/item: router(CV10) 1096 vs S3G 262 = 4.2x (routing probe on both PAL seeds not counted)
+tokens/item: router(CV5) 626 vs S3G 262 = 2.4x (routing probe on both PAL seeds not counted)

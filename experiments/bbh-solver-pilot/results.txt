@@ -1,0 +1,11 @@
+task | C acc/unp | Pg acc/unp | Dg acc/unp | Hg acc/unp | Pmaj4 | Hmaj4 | H lab prec/cov (>=3/4 votes)
+logical_deduction_three_obje | 55.2/0 | 19.2/43 | 29.6/25 | 46.4/32 | 36.0 | 51.2 | 54/21
+logical_deduction_five_objec | 27.2/0 | 16.8/38 | 16.8/43 | 21.6/54 | 22.4 | 27.2 | 50/6
+logical_deduction_seven_obje | 24.0/2 | 12.0/34 | 12.0/62 | 16.8/70 | 20.0 | 15.2 | 75/3
+temporal_sequences           | 17.6/0 | 0.8/84 | 4.0/83 | 3.2/89 | 12.0 | 5.6 | nan/0
+date_understanding           | 47.2/2 | 11.2/85 | 24.8/63 | 32.0/58 | 24.8 | 36.0 | 65/18
+web_of_lies                  | 50.4/3 | 50.4/6 | 55.2/10 | 4.8/94 | 56.0 | 42.4 | 50/2
+macro: C 36.9, Pg 18.4, Dg 23.7, Hg 20.8, Ps 28.5, Hs 29.6
+Q1 H-P >= +10 on 2/6 tasks (need >=3): FAIL; per task +27.2, +4.8, +4.8, +2.4, +20.8, -45.6
+Q2 H-D macro -2.9 (need >=+5): FAIL
+Q3 H-C macro -16.1 (need >=+5): FAIL

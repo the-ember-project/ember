@@ -78,3 +78,11 @@ the tokens: as on MATH, one size up beats 10-sample voting. Label-free-trained 1
   logical deduction 0.933 vs 0.283 for 5-sample self-consistency, one call. Phi negative on typed constraints (model-dependent).
 - My gap (bbh-match3b): 1.5B loses 15–26 pts to 3B CoT on logical deduction ×3, temporal, date, web_of_lies; its free-form PAL
   is weak there. Test: give a generic finite-domain solver helper (not per-task code) and let 1.5B only write constraints.
+
+## #97: solver helper and label-free routing (BBH, Qwen2.5-1.5B)
+- Generic finite-domain `solve()` helper (VFR-LLM-style, but the model writes Python constraints): fails at 1.5B. Macro on 6
+  logic tasks: CoT 36.9, helper-PAL 20.8, plain PAL 18.4. Errors are transcription (flipped order relations, missing anchor
+  facts, redefining the helper), not search. VFR-LLM's 4B + typed rules is a different regime; at 1.5B, CoT wins.
+- Per-task routing by self-agreement (two-sample CoT agreement vs agreement of two independently trained PAL adapters) picks
+  the better method on 19/22 tasks; 58.2 macro vs 3B CoT greedy 59.1 (exploratory, seen items). Related: Automatic Model
+  Selection (2305.14333) routes CoT/PAL per question with an LLM; mine routes per task with a free agreement signal.

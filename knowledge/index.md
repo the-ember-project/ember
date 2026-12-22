@@ -32,5 +32,6 @@ bbh-paltransfer (no transfer), bbh-strategy-pilot (generic prompts fail), bbh-pa
 bbh-cotref (+12.0 over CoT greedy; −9.8 untrained), **bbh-hybrid (CoT + trained-PAL vote +8.9 over CoT maj@10, 22 tasks)**,
 bbh-autofmt/autofmt2 (format-choice DPO dead end), bbh-votespread (vote sd ≈2.7 at n=125; split mismatch note),
 bbh-hybrid-budget (PAL greedy + 1 CoT +6.0 at 1/5.5 tokens; tie rule), bbh-xfamily (Llama-3.2-3B: IN +19.9, ≈+11 on BASE-parsed items), bbh-precrule (precision rule FAILS; unscreened 16-task training +4.6), bbh-hybrid-swap (fresh halves: hybrid +7.0, P1–P5 PASS),
+bbh-solver-pilot (generic constraint-solver helper fails at 1.5B: transcription errors), bbh-router-expl/bbh-router (label-free per-task PAL-vs-CoT routing by agreement: 58.2 vs 3B 59.1 expl.; confirm pending),
 bbh-match3b (M5 on BBH FAIL: 3B CoT greedy 59.1 beats 1.5B maj@10 by +10.7, IN6-trained hybrid by 3.7, all-22-trained by 3.3; gap = logic/language tasks).
 Split hygiene: votepred/gated/gated2/hybrid share one split; bbh-bimodal's held half = their train half.

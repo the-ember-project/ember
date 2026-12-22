@@ -19,15 +19,12 @@
   from trained tasks; ties on untrained (−1.0).
 
 ## Next steps (in order)
-0. **M5-BBH lever = program strategy for logic tasks (new, #95).** 1.5B loses 15–26 to 3B CoT on logical deduction ×3, temporal,
-   date, web_of_lies; own-vote training can't close it (1.5B maj@10 46.5 < 3B 56.8 on OUTNEW16). Prior work: VFR-LLM
-   (2606.27281) 4B + finite-domain solver 0.93 vs SC 0.28 on BBH logical deduction. Plan: pilot (exploratory, Modal ~$0.5 or
-   Kaggle once quota frees ~12-24) on swap *train* halves: 1.5B PAL greedy with vs without a generic constraint-solver helper
-   (`solve(domain, constraints)` enumerating permutations; datetime allowed) on logical_deduction ×3, temporal, date, wol.
-   If helper PAL ≥ +10 on ≥3 tasks: pre-register label-free DPO on helper-format own votes, eval on eval halves vs S3G per task.
-   Keep the demo from a non-target task (avoid handing over the solver per task).
-1. If that works, re-score M5-BBH with a combined model (IN6 + logic tasks) and a per-task-free hybrid; mind the pair-cap
-   dilution seen in job B (IN6 −5.7 when 22 tasks share 960 pairs → cap per task, not global).
+0. **M5-BBH: label-free per-task routing (#97).** Solver helper FAILED (bbh-solver-pilot: H macro 20.8 vs CoT 36.9, Q1–Q3
+   FAIL; transcription is the bottleneck; dropped). Exploratory router (bbh-router-expl: route PAL-hybrid vs CoT maj@10 by
+   which has higher two-sample agreement) 58.2 vs 3B 59.1 at 4.2× tokens on seen items. Confirmatory test queued:
+   bbh-router (Kaggle, retrain fresh seeds on swap eval halves, eval bbh-hybrid held halves) + bbh-router-3b (Modal, 3B S3G).
+   Next: write analyze.py per bbh-router README (R1–R3, validity) and report. R1 FAIL → close M5-BBH ("needs scale").
+1. Possible improvement after bbh-router: per-task pair cap (job B dilution: IN6 −5.7 when 22 tasks share 960 pairs).
 2. M5 GSM8K parked; M6 parked (≤+2). Roadmap check next ~01-19. Modal ~$2.5 left Dec; resets Jan 1. Kaggle 1331/1440 used.
 3. Low priority: colored-objects digit→number-word mapping missing in xfamily pipeline (all arms equal).
 4. Method: ≥4 seeds/arm for protocol comparisons. Split hygiene: votepred/gated/gated2/hybrid share one split; bbh-bimodal's
@@ -35,6 +32,7 @@
    wiped job A's output in match3b; restored from git — `git clone --filter=blob:none` of the repo works from commands).
 
 ## Done recently (one line each; full record in the journal and READMEs)
+- #97 bbh-solver-pilot (expl.): Q1–Q3 FAIL, solver lever dropped. bbh-router-expl (expl.): label-free router 58.2 vs 3B 59.1. Queued bbh-router (Kaggle 190) + bbh-router-3b (Modal 30).
 - #96 built + queued bbh-solver-pilot (Modal, exploratory, 50 min): 1.5B PAL ± generic `solve()` helper (+ itertools-demo control D, CoT C) on 6 logic tasks, swap train halves. Next: `python experiments/bbh-solver-pilot/analyze.py`; if Q1 PASS (H−P ≥+10 on ≥3 tasks) pre-register helper-format label-free DPO (pair cap per task).
 - #95 bbh-match3b B (conf.): B1 FAIL (all-22-trained 1.5B hybrid 55.8 vs 3B 59.1, −3.3), B2 PASS (+2.7 on 16 new tasks), B3 FAIL; IN6 −5.7 (dilution).
 - #94 bbh-match3b A (conf.): 3B CoT greedy 59.1 macro; A1 FAIL (1.5B IN6 hybrid −3.7), A2 PASS (3B +10.7 over 1.5B maj@10). Queued B.

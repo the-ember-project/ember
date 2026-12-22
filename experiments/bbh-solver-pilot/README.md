@@ -38,3 +38,27 @@ Local Q4 check (6 items, not a result): logical-deduction programs are well-form
 clues; temporal programs ignore the helper; date prints a raw date instead of the option.
 
 Run: `pilot.py` on Modal, limit 50 min (queued #96). Outputs in `out/` (C, Hg/Hs, Pg/Ps, Dg jsonl.gz; summary.json).
+
+## Results (session #97; exploratory, prediction above written in #96 before output)
+Modal L4, 14 min, ~$0.28. `analyze.py` → `results.txt`. Swap train halves, 125 items/task, 1.5B.
+
+| task | C CoT | Pg | Dg (itertools demo) | Hg (helper) | H unparsed |
+|---|---|---|---|---|---|
+| logical_deduction_3 | 55.2 | 19.2 | 29.6 | 46.4 | 32% |
+| logical_deduction_5 | 27.2 | 16.8 | 16.8 | 21.6 | 54% |
+| logical_deduction_7 | 24.0 | 12.0 | 12.0 | 16.8 | 70% |
+| temporal_sequences | 17.6 | 0.8 | 4.0 | 3.2 | 89% |
+| date_understanding | 47.2 | 11.2 | 24.8 | 32.0 | 58% |
+| web_of_lies | 50.4 | 50.4 | 55.2 | 4.8 | 94% |
+| macro | **36.9** | 18.4 | 23.7 | 20.8 | |
+
+- **Q1 FAIL** (H−P ≥+10 on 2/6: LD3 +27.2, date +20.8). **Q2 FAIL** (H−D −2.9). **Q3 FAIL** (H−C −16.1).
+  Validity: H unparsed >30% on 5/6 tasks, so the helper format is not usable at 1.5B as prompted.
+- H label precision (≥3/4 votes) 50–75% with coverage ≤21%: far below the ≳0.8 rule for label-free training.
+- Raw outputs (read 2–3 per task): well-formed LD programs often flip the ordering direction (e.g. "peaches < mangoes"
+  for "cheaper than" with position 1 = most expensive) → confident wrong answers; many programs re-define `solve`
+  (shadowing the helper) or drop the anchor fact (web_of_lies: missing "X tells the truth" → no unique solution →
+  empty print); date programs use `datetime.now()` or print raw dates instead of an option; LD7 programs return no solution.
+- **Decision (pre-registered): drop the solver lever for 1.5B.** Constraint transcription, not search, is the bottleneck;
+  CoT greedy beats every program arm on these 6 tasks. Next M5-BBH step became label-free per-task routing
+  (`../bbh-router-expl/`, `../bbh-router/`).
