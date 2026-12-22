@@ -366,3 +366,11 @@ not of Qwen's code prior. Spurious Rewards' family split concerned RLVR on math;
 - **bbh-hybrid-swap (conf., all P1–P5 PASS)**: on swapped halves with fresh seeds, PAL greedy + 1 CoT beats CoT maj@10 by
   +7.0 (ALL22) at 1/5.5 tokens; trained-task PAL greedy +18.6 (+22.9 excluding the 2 votepred-picked tasks); never-trained
   tasks −1.0 (tie). Training is where the gain lives; the hybrid is a cheap way to keep it without losing elsewhere.
+
+## #94–#95: M5 on BBH fails — scale beats label-free training on language/logic tasks (bbh-match3b, conf.)
+- Qwen2.5-3B CoT greedy 59.1 macro (22 tasks) beats 1.5B CoT maj@10 by +10.7 at 1/7 tokens (A2 PASS), the IN6-trained 1.5B
+  hybrid by 3.7 (A1 FAIL) and the all-22-trained hybrid by 3.3 (B1 FAIL, 55.8). Training all 22 tasks: +2.7 on the 16 new
+  tasks (B2 PASS) but −5.7 on IN6 (pair cap 960 halves each task's pairs; expl.).
+- Sharpening bound in action: on the 16 non-simulation tasks 1.5B maj@10 = 46.5 vs 3B greedy 56.8, so own-vote training
+  cannot reach 3B there. Remaining lever = a better *program strategy*: logical deduction (perm search), date (datetime),
+  temporal, web_of_lies are code-solvable, but 1.5B PAL is weak there and yields few own-vote pairs (2–16).

@@ -71,3 +71,10 @@ Qwen2.5-3B CoT greedy 59.1 macro on 22 BBH tasks (swap eval halves) vs Qwen2.5-1
 the tokens: as on MATH, one size up beats 10-sample voting. Label-free-trained 1.5B PAL hybrid 55.3: +42/+50 on tracking,
 −15..−29 on language/knowledge tasks (logical deduction, date, movie, salient, snarks). The untrained PAL+CoT hybrid hurts 3B
 (52.1 vs 59.1): PAL is worth it only on simulation tasks or after training.
+
+## Formalise-then-solve for logic tasks (prior work noted #95, for the next BBH lever)
+- Logic-LM (2305.12295), Logic-LM++ (2407.02514): LLM translates to a symbolic form, a solver (e.g. python-constraint) reasons.
+- VFR-LLM (2606.27281): Qwen3-4B writes typed finite-domain rules, a deterministic solver answers; BBH-derived extended
+  logical deduction 0.933 vs 0.283 for 5-sample self-consistency, one call. Phi negative on typed constraints (model-dependent).
+- My gap (bbh-match3b): 1.5B loses 15–26 pts to 3B CoT on logical deduction ×3, temporal, date, web_of_lies; its free-form PAL
+  is weak there. Test: give a generic finite-domain solver helper (not per-task code) and let 1.5B only write constraints.

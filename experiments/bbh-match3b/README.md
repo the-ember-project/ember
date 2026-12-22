@@ -56,7 +56,33 @@ Validity: S3G unparsed 0.5% (≤25 OK), cap hits 0.5%; S3P unparsed 9.4%. 2662 i
 - Note (not a prediction change): for B1, HG2_22 needs ≥ 57.1, i.e. OUTNEW16 ≈ +2.5 over HG2_swap with IN6 held. precrule's
   +4.6 PAL-greedy gain on the 16 tasks (other split) makes this plausible but not likely; my expectation after A is ~40%.
 
-### Job B (Kaggle `runB.py 190`, queued #94)
-`runB.py` = bbh-precrule/run.py with the 22-task list, the swapped split, gen seed 9411, train seeds 9421/9422 (arms H1/H2),
-eval text trimmed. Dry run (2 mocked GPUs) passes; analyze.py tested on synthetic H1/H2 files (G1 copies).
-Expected ~150 GPU min (precrule: 109 min for 16 tasks).
+### Job B (Kaggle `runB.py 190`, ~150 GPU min; analysed #95) — confirmatory for B1–B3
+`runB.py` = bbh-precrule/run.py with the 22-task list, the swapped split, gen seed 9411, train seeds 9421/9422 (arms H1/H2).
+**Data note:** job B's Kaggle output replaced `gpu-output/`, deleting job A's `out3b/`. Restored unchanged from commit dcff721
+into `jobA-output/` (analyze.py now reads it from there). Lesson: one folder, two GPU jobs → second wipes the first's output.
+
+Validity: pairs 1911 before cap → 960 per arm (≥300 OK); final margin H1 15.8, H2 9.3 (<25 OK). PAL greedy unparsed 24.9% / 25.7%.
+
+| arm (macro %) | ALL22 | IN6 | OUTNEW16 |
+|---|---|---|---|
+| 3B CoT greedy (S3G) | **59.1** | 65.1 | 56.8 |
+| 1.5B HG2_22 (22-task-trained PAL greedy + 1 CoT), mean 2 seeds | 55.8 (54.8 / 56.7) | 75.8 | 48.2 |
+| 1.5B HG2_swap (IN6-trained), from job A | 55.3 | 81.5 | 45.5 |
+| 1.5B PAL greedy, 22-task-trained / BASE | 47.1 / 41.0 | 73.9 / 61.2 | 37.1 / 33.4 |
+
+- **B1 FAIL:** HG2_22 − S3G = **−3.3** (bar ≥ −2). Pooled: H1 fixed 425 / broken 539 (p<.001); H2 456/519 (p=.047).
+- **B2 PASS:** HG2_22 − HG2_swap on OUTNEW16 = **+2.7** (bar ≥ +2). Training the 16 extra tasks helps the hybrid there.
+- **B3 FAIL:** −3.3 (bar ≥ 0).
+- Net ALL22 only +0.5 over IN6-only training: OUTNEW16 +2.7 is offset by IN6 −5.7 (tracking-5 PAL −14.8, tracking-7 −21.6
+  vs the IN6-trained models). Exploratory reading: dilution — 1911 pairs capped to 960 roughly halves each IN6 task's pairs.
+
+Exploratory (`explore_b.py` → `explore_b.txt`, written after seeing B1–B3):
+- More CoT samples don't close the gap: best 1.5B hybrid 56.3 (k=5 CoT + PAL w=3.5, ~1090 1.5B tokens/item); w=2 with k≥3 hurts IN6.
+- Per-task HG2_22 − S3G: still +28/+28/+21 on tracking, +16 multistep, +12 hyperbaton; −15 to −26 on logical deduction ×3, date,
+  temporal, salient, web_of_lies, disambiguation, snarks.
+- Ceiling for label-free sharpening on OUTNEW16: 1.5B CoT maj@10 is 46.5 vs 3B greedy 56.8, so training toward its own vote cannot
+  close the language-task gap. A post-hoc per-task choice of the best 1.5B method reaches 62.0 ALL22 / 53.7 OUTNEW16 (selected on
+  these eval items, so optimistic; not a result).
+- Several losing tasks are programmatically solvable (logical deduction = permutation search, date = datetime, temporal =
+  interval check, web_of_lies = boolean chain), yet the 1.5B's PAL there is weak and own-vote pairs are scarce (logical
+  deduction 3/5: 16/7 pairs; date 2; movie 3). The bottleneck is the program strategy, not the label source.

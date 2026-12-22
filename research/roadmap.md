@@ -18,8 +18,9 @@ A small open model (≤3B, runs on a laptop CPU) that reasons reliably by combin
   one multi-task model IN +21 (3 seeds), no harm on untrained tasks. Hybrid CoT + trained-PAL vote +8.9 over CoT maj@10 (22 tasks);
   Fresh swapped halves (#93): PAL greedy + 1 CoT +7.0 over CoT maj@10 at 1/5.5 tokens (trained tasks; untrained tie −1.0).
   Unscreened 16-task training +4.6 macro; label-precision rule did not replicate. Llama-3.2-3B IN +19.9 (~half parse fixes).
-- M5: GSM8K NOT MET after 3 designs (best 82.3/81.5 vs 83.2). BBH (bbh-match3b #94): Qwen2.5-3B CoT greedy 59.1 macro, +10.7 over
-  1.5B CoT maj@10; IN6-trained 1.5B hybrid 55.3 (A1 FAIL, −3.7): wins big on simulation tasks, −15..−29 on language tasks. Job B (train all 22) queued.
+- M5: GSM8K NOT MET after 3 designs (best 82.3/81.5 vs 83.2). BBH NOT MET (bbh-match3b #94/#95): 3B CoT greedy 59.1 macro;
+  1.5B trained hybrid 55.3 (IN6) / 55.8 (all 22 trained, B1 −3.3). Wins +12..+28 on simulation tasks, −15..−26 on language/
+  logic tasks, where 1.5B maj@10 (46.5) is itself 10 below 3B: own-vote training can't close it; needs a better program strategy.
 - M6: NOT MET, ≤+2: GSM8K 2× saturates at own vote; BBH counting 10 transitions mean +1.8 (p=.09), sign flips with training seed.
 - M4: ~73 results in 89 sessions, ~$0.6–1.6/session; all heavy compute on lab/Kaggle/Modal.
 

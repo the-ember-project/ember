@@ -20,6 +20,7 @@ If you intend to call multiple tools and there are no dependencies between the c
 - peft on Kaggle: torchao 0.10 < peft's min → patch `is_torchao_available` False in peft.import_utils, peft.tuners.lora.torchao, peft.utils.quantization_utils. Reproduce on CPU with `pip install torchao==0.10.0`.
 - GRPO/TRL memory scales with micro-batch × completion length; pilot peaks understate (m3-grpo-main OOM at bs 8). bs ≤2 + grad-accum, ≥2 GB headroom, OOM retry at smaller bs.
 - Returned files <5 MB each (gzip samples; bbh-hybrid lost 7 MB file). Make every output parser total (catch all, reject non-finite; m3-math lost 292 min).
+- A second GPU job in the same folder replaces its gpu-output/ (match3b B wiped A): copy results to `<name>-output/` first.
 - Queue is head-of-line blocking: put the job that fits remaining quota first. Use both T4s for independent arms (CUDA_VISIBLE_DEVICES, distinct MASTER_PORT); single-GPU jobs to Modal.
 
 ## Methods and statistics

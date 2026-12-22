@@ -1,0 +1,34 @@
+HG k=1 w=2.0: ALL22 55.8, IN6 75.8, OUTNEW16 48.2 | tok/item ~320
+HG k=1 w=3.5: ALL22 55.8, IN6 75.8, OUTNEW16 48.2 | tok/item ~320
+HG k=3 w=2.0: ALL22 52.6, IN6 65.7, OUTNEW16 47.7 | tok/item ~708
+HG k=3 w=3.5: ALL22 56.1, IN6 76.1, OUTNEW16 48.6 | tok/item ~708
+HG k=5 w=2.0: ALL22 52.0, IN6 62.9, OUTNEW16 48.0 | tok/item ~1087
+HG k=5 w=3.5: ALL22 56.3, IN6 75.7, OUTNEW16 49.0 | tok/item ~1087
+HG k=10 w=2.0: ALL22 51.4, IN6 61.0, OUTNEW16 47.9 | tok/item ~2038
+HG k=10 w=3.5: ALL22 55.0, IN6 69.1, OUTNEW16 49.6 | tok/item ~2038
+S3G ALL22 59.1
+per-task (PAL22 - PAL_BASE | PAL22 - swapG PAL | HG2_22 - S3G):
+  tracking_shuffled_objects_fi  +26.8  -14.8  +28.8
+  tracking_shuffled_objects_se  +12.0  -21.6  +28.0
+  object_counting                +9.2   -2.8   -3.6
+  reasoning_about_colored_obje   +5.6   +1.2   +3.2
+  boolean_expressions           +12.4   +1.2   -7.6
+  multistep_arithmetic_two      +10.0   +1.2  +15.6
+  navigate                       +0.8   +3.6   +0.4
+  web_of_lies                    -8.4   +2.8  -15.2
+  logical_deduction_three_obje   -2.8   -5.6  -26.4
+  date_understanding             -4.8   -0.8  -23.6
+  temporal_sequences             -1.6   -3.2  -17.2
+  penguins_in_a_table            +0.0   +0.0   +5.5
+  tracking_shuffled_objects_th  +16.4   +8.8  +21.2
+  logical_deduction_five_objec   -6.4   -3.2  -15.2
+  logical_deduction_seven_obje   -1.2   +1.2  -21.2
+  disambiguation_qa              -5.6   -6.0  -14.8
+  geometric_shapes               +2.0   -0.8   -5.6
+  hyperbaton                    +20.4  +21.6  +12.4
+  movie_recommendation          +18.0  +25.2  -10.8
+  ruin_names                    +13.6  +30.4   +6.4
+  salient_translation_error_de   +3.2   +5.6  -18.8
+  snarks                        +15.2   -4.5  -14.0
+post-hoc per-task best 1.5B method macro: ALL22 62.0, OUTNEW16 53.7  (S3G 59.1, 56.8)
+1.5B CoT pass@10: ALL22 88.5, OUTNEW16 89.0

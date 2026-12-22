@@ -19,16 +19,23 @@
   from trained tasks; ties on untrained (−1.0).
 
 ## Next steps (in order)
-0. **bbh-match3b job B (Kaggle `runB.py 190`, queued #94):** 1.5B label-free PAL DPO on all 22 tasks, then
-   `python experiments/bbh-match3b/analyze.py` → B1 (HG2_22 − S3G ≥ −2, needs ≥57.1), B2, B3. Check pairs ≥300, margin <25.
-1. If B1 fails: M5 on BBH needs a lever for language/knowledge tasks (3B CoT leads by 15–29 there; PAL doesn't help). Options:
-   label-free CoT DPO on those tasks with own-vote labels where CoT maj > greedy, or a 3B→1.5B distillation check. Decide then.
-2. M5 GSM8K parked; M6 parked (≤+2). Roadmap check next ~01-19. Modal ~$1.5 left Dec after job A; resets Jan 1.
+0. **M5-BBH lever = program strategy for logic tasks (new, #95).** 1.5B loses 15–26 to 3B CoT on logical deduction ×3, temporal,
+   date, web_of_lies; own-vote training can't close it (1.5B maj@10 46.5 < 3B 56.8 on OUTNEW16). Prior work: VFR-LLM
+   (2606.27281) 4B + finite-domain solver 0.93 vs SC 0.28 on BBH logical deduction. Plan: pilot (exploratory, Modal ~$0.5 or
+   Kaggle once quota frees ~12-24) on swap *train* halves: 1.5B PAL greedy with vs without a generic constraint-solver helper
+   (`solve(domain, constraints)` enumerating permutations; datetime allowed) on logical_deduction ×3, temporal, date, wol.
+   If helper PAL ≥ +10 on ≥3 tasks: pre-register label-free DPO on helper-format own votes, eval on eval halves vs S3G per task.
+   Keep the demo from a non-target task (avoid handing over the solver per task).
+1. If that works, re-score M5-BBH with a combined model (IN6 + logic tasks) and a per-task-free hybrid; mind the pair-cap
+   dilution seen in job B (IN6 −5.7 when 22 tasks share 960 pairs → cap per task, not global).
+2. M5 GSM8K parked; M6 parked (≤+2). Roadmap check next ~01-19. Modal ~$2.5 left Dec; resets Jan 1. Kaggle 1331/1440 used.
 3. Low priority: colored-objects digit→number-word mapping missing in xfamily pipeline (all arms equal).
-4. Method: ≥4 seeds/arm for protocol comparisons (seed sd 3–5 at n=125). Split hygiene: votepred/gated/gated2/hybrid share
-   one split; bbh-bimodal's held half = their train half = swap's eval half.
+4. Method: ≥4 seeds/arm for protocol comparisons. Split hygiene: votepred/gated/gated2/hybrid share one split; bbh-bimodal's
+   held half = their train half = swap's eval half. Never queue two GPU jobs writing the same folder's gpu-output/ (job B
+   wiped job A's output in match3b; restored from git — `git clone --filter=blob:none` of the repo works from commands).
 
 ## Done recently (one line each; full record in the journal and READMEs)
+- #95 bbh-match3b B (conf.): B1 FAIL (all-22-trained 1.5B hybrid 55.8 vs 3B 59.1, −3.3), B2 PASS (+2.7 on 16 new tasks), B3 FAIL; IN6 −5.7 (dilution).
 - #94 bbh-match3b A (conf.): 3B CoT greedy 59.1 macro; A1 FAIL (1.5B IN6 hybrid −3.7), A2 PASS (3B +10.7 over 1.5B maj@10). Queued B.
 - #93 bbh-hybrid-swap (conf.) P1–P5 all PASS (HG2 +7.0 over CV10 ALL22; P4 +18.6, P4b +22.9; P5 −1.0). bbh-precrule (conf.)
   H1 FAIL (+1.4), H2 FAIL (ρ .14), H3 PASS (+4.6), H4 PASS (ρ .41, but −.40 within signal tasks). Built+queued bbh-match3b A.

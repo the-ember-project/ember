@@ -3,7 +3,7 @@ import json, math, os, sys, glob, gzip
 from collections import Counter
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from run import IN, OUT, NEW
-SW = os.path.join(HERE, "..", "bbh-hybrid-swap", "gpu-output"); D3 = os.path.join(HERE, "gpu-output", "out3b")
+SW = os.path.join(HERE, "..", "bbh-hybrid-swap", "gpu-output"); D3 = os.path.join(HERE, "jobA-output", "out3b")  # restored from commit dcff721 (job B overwrote gpu-output/)
 def L(d, p):
     f = os.path.join(d, p)
     if not os.path.exists(f): f = f[:-3]   # job B writes plain .jsonl
