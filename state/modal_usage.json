@@ -236,6 +236,20 @@
       "id": "03340bb69d1243d3911299bcaef75767",
       "minutes": 28,
       "finished": "2026-12-20T22:14:45+00:00"
+    },
+    {
+      "line": "experiments/bbh-solver-pilot/pilot.py 50",
+      "folder": "experiments/bbh-solver-pilot",
+      "limit": 50,
+      "source": "commit f0ab90d, prediction 6abfbe00b6bd",
+      "submitted": "2026-12-22T14:21:03+00:00",
+      "pending": false,
+      "dollars": 0.28,
+      "status": "complete",
+      "from_queue": true,
+      "id": "1987e74db511430da300c0ab73b93cc6",
+      "minutes": 14,
+      "finished": "2026-12-22T14:35:06+00:00"
     }
   ]
 }

@@ -1,0 +1,98 @@
+{
+ "C:logical_deduction_three_objects": [
+  55.2,
+  0.0
+ ],
+ "C:logical_deduction_five_objects": [
+  27.2,
+  0.0
+ ],
+ "C:logical_deduction_seven_objects": [
+  24.0,
+  1.6
+ ],
+ "C:temporal_sequences": [
+  17.6,
+  0.0
+ ],
+ "C:date_understanding": [
+  47.2,
+  2.4
+ ],
+ "C:web_of_lies": [
+  50.4,
+  3.2
+ ],
+ "Hg:logical_deduction_three_objects": [
+  46.4,
+  32.0
+ ],
+ "Hg:logical_deduction_five_objects": [
+  21.6,
+  54.4
+ ],
+ "Hg:logical_deduction_seven_objects": [
+  16.8,
+  70.4
+ ],
+ "Hg:temporal_sequences": [
+  3.2,
+  88.8
+ ],
+ "Hg:date_understanding": [
+  32.0,
+  57.6
+ ],
+ "Hg:web_of_lies": [
+  4.8,
+  93.6
+ ],
+ "Pg:logical_deduction_three_objects": [
+  19.2,
+  43.2
+ ],
+ "Pg:logical_deduction_five_objects": [
+  16.8,
+  38.4
+ ],
+ "Pg:logical_deduction_seven_objects": [
+  12.0,
+  34.4
+ ],
+ "Pg:temporal_sequences": [
+  0.8,
+  84.0
+ ],
+ "Pg:date_understanding": [
+  11.2,
+  84.8
+ ],
+ "Pg:web_of_lies": [
+  50.4,
+  6.4
+ ],
+ "Dg:logical_deduction_three_objects": [
+  29.6,
+  24.8
+ ],
+ "Dg:logical_deduction_five_objects": [
+  16.8,
+  43.2
+ ],
+ "Dg:logical_deduction_seven_objects": [
+  12.0,
+  61.6
+ ],
+ "Dg:temporal_sequences": [
+  4.0,
+  83.2
+ ],
+ "Dg:date_understanding": [
+  24.8,
+  63.2
+ ],
+ "Dg:web_of_lies": [
+  55.2,
+  10.4
+ ]
+}
