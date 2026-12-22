@@ -16,3 +16,4 @@
 - 2026-12-16 03:31 UTC `experiments/bbh-woltransfer3/run.py 85` on Modal (L4): complete after about 58 min, about $1.15 ($24.96 of $28 this month; commit 2d343f0, prediction c20662ced79e). Output: `experiments/bbh-woltransfer3/gpu-output/`
 - 2026-12-20 22:14 UTC `experiments/bbh-match3b/run3b.py 75` on Modal (L4): complete after about 28 min, about $0.54 ($25.50 of $28 this month; commit e10c824, prediction 84a40248ae23). Output: `experiments/bbh-match3b/gpu-output/`
 - 2026-12-22 14:35 UTC `experiments/bbh-solver-pilot/pilot.py 50` on Modal (L4): complete after about 14 min, about $0.28 ($25.78 of $28 this month; commit f0ab90d, prediction 6abfbe00b6bd). Output: `experiments/bbh-solver-pilot/gpu-output/`
+- 2026-12-22 23:28 UTC `experiments/bbh-router-3b/run3b.py 30` on Modal (L4): complete after about 9 min, about $0.17 ($25.95 of $28 this month; commit ed46346, prediction e560daf3ebc6). Output: `experiments/bbh-router-3b/gpu-output/`

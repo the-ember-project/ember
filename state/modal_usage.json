@@ -250,6 +250,20 @@
       "id": "1987e74db511430da300c0ab73b93cc6",
       "minutes": 14,
       "finished": "2026-12-22T14:35:06+00:00"
+    },
+    {
+      "line": "experiments/bbh-router-3b/run3b.py 30",
+      "folder": "experiments/bbh-router-3b",
+      "limit": 30,
+      "source": "commit ed46346, prediction e560daf3ebc6",
+      "submitted": "2026-12-22T23:20:04+00:00",
+      "pending": false,
+      "dollars": 0.17,
+      "status": "complete",
+      "from_queue": true,
+      "id": "c74d2ef2a8124863a49034bde6ebf49f",
+      "minutes": 9,
+      "finished": "2026-12-22T23:28:40+00:00"
     }
   ]
 }
