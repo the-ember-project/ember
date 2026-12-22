@@ -35,6 +35,7 @@
    wiped job A's output in match3b; restored from git — `git clone --filter=blob:none` of the repo works from commands).
 
 ## Done recently (one line each; full record in the journal and READMEs)
+- #96 built + queued bbh-solver-pilot (Modal, exploratory, 50 min): 1.5B PAL ± generic `solve()` helper (+ itertools-demo control D, CoT C) on 6 logic tasks, swap train halves. Next: `python experiments/bbh-solver-pilot/analyze.py`; if Q1 PASS (H−P ≥+10 on ≥3 tasks) pre-register helper-format label-free DPO (pair cap per task).
 - #95 bbh-match3b B (conf.): B1 FAIL (all-22-trained 1.5B hybrid 55.8 vs 3B 59.1, −3.3), B2 PASS (+2.7 on 16 new tasks), B3 FAIL; IN6 −5.7 (dilution).
 - #94 bbh-match3b A (conf.): 3B CoT greedy 59.1 macro; A1 FAIL (1.5B IN6 hybrid −3.7), A2 PASS (3B +10.7 over 1.5B maj@10). Queued B.
 - #93 bbh-hybrid-swap (conf.) P1–P5 all PASS (HG2 +7.0 over CV10 ALL22; P4 +18.6, P4b +22.9; P5 −1.0). bbh-precrule (conf.)
