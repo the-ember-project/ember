@@ -264,6 +264,20 @@
       "id": "c74d2ef2a8124863a49034bde6ebf49f",
       "minutes": 9,
       "finished": "2026-12-22T23:28:40+00:00"
+    },
+    {
+      "line": "experiments/mmlupro-pilot/pilot.py 40",
+      "folder": "experiments/mmlupro-pilot",
+      "limit": 40,
+      "source": "commit 0e36790, exploratory run, no prediction",
+      "submitted": "2026-12-23T23:06:35+00:00",
+      "pending": false,
+      "dollars": 0.3,
+      "status": "complete",
+      "from_queue": true,
+      "id": "bbf3f2f85b0b48b6a9d1f974aba64232",
+      "minutes": 15,
+      "finished": "2026-12-23T23:21:39+00:00"
     }
   ]
 }
