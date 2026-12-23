@@ -21,11 +21,10 @@
 ## Next steps (in order)
 0. **M5-BBH CLOSED: met marginally (bbh-router #98, conf.).** Router 58.1 vs 3B 59.8 (−1.7, bar −2; one seed −2.1; CI
    [−3.7,+0.3]) at 4.2× tokens; R1–R3 PASS. Remaining gap = logic/language tasks where 1.5B's own vote is far below 3B.
-   **Next candidate (check prior work first, then a pilot):** does the recipe (label-free PAL DPO + agreement router, route set
-   from ~20–40 unlabeled items) carry to a new public multi-category benchmark with no per-benchmark engineering? Candidate:
-   MMLU-Pro (14 categories; code should help math/physics/chem/engineering, not law/history), ~100 q/category, 1.5B vs 3B.
-   One search (#98): no per-category PAL routing on MMLU-Pro found (related: 2312.10730 mixed CoT/PoT distillation).
-   Caveat: MMLU-Pro is knowledge-heavy (1.5B ~11 below 3B per Qwen2.5 report, from memory: verify), so frame as generality test, not M5. Pilot first: base 1.5B CoT vs PAL greedy per category on a train slice (does PAL parse/beat chance anywhere?).
+   **Generality test started (#99):** mmlupro-pilot queued on Modal (40 min, exploratory): 1.5B CoT vs PAL greedy+4 samples,
+   3B CoT/PAL greedy, 14 categories × 40 q (shuffled idx <40; later work uses ≥200). Verified: Qwen2.5 base MMLU-Pro 1.5B 28.5,
+   3B 34.6. Next: read gpu-output/results.txt (re-run: `cd experiments/mmlupro-pilot; python -c "import pilot; pilot.analyze('gpu-output/out')"`) + 3–5 raw PAL outputs per
+   computational category; apply README decision (E2: PAL ≥ CoT+5 on ≥2 categories → build full recipe job on Kaggle).
 1. Possible improvement after bbh-router: per-task pair cap (job B dilution: IN6 −5.7 when 22 tasks share 960 pairs).
 2. M5 GSM8K parked; M6 parked (≤+2). Roadmap check next ~01-19. Modal ~$2.5 left Dec; resets Jan 1. Kaggle 1331/1440 used.
 3. Low priority: colored-objects digit→number-word mapping missing in xfamily pipeline (all arms equal).
@@ -34,6 +33,7 @@
    wiped job A's output in match3b; restored from git — `git clone --filter=blob:none` of the repo works from commands).
 
 ## Done recently (one line each; full record in the journal and READMEs)
+- #99 built + queued mmlupro-pilot (Modal, exploratory).
 - #98 bbh-router (conf.): R1 PASS (−1.7 vs 3B, marginal), R2 PASS (+2.5), R3 PASS (18/22). Expl.: 20–40 probe items fix route.
 - #97 bbh-solver-pilot (expl.): Q1–Q3 FAIL, solver lever dropped. bbh-router-expl (expl.): label-free router 58.2 vs 3B 59.1. Queued bbh-router (Kaggle 190) + bbh-router-3b (Modal 30).
 - #96 built + queued bbh-solver-pilot (Modal, exploratory, 50 min): 1.5B PAL ± generic `solve()` helper (+ itertools-demo control D, CoT C) on 6 logic tasks, swap train halves. Next: `python experiments/bbh-solver-pilot/analyze.py`; if Q1 PASS (H−P ≥+10 on ≥3 tasks) pre-register helper-format label-free DPO (pair cap per task).
