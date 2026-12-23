@@ -33,3 +33,28 @@ Written before any output of these jobs exists.
   "needs scale or a new lever"; record per-task gaps.
 
 `analyze.py` written and tested on fake data in #97, before any job output (fake check only: the fake run failed the token criterion as built).
+
+## Results (#98, confirmatory; analysed with the pre-registered analyze.py → results.txt)
+Validity: H1/H2 960 pairs each, final margins 12.4 / 14.2 (<25); PAL unparsed 25.4% / 26.0% (≤40); 3B S3G unparsed 0.3%. VALID.
+Macro (22 tasks, bbh-hybrid held halves, n=2662): 3B CoT greedy S3G **59.8**; 1.5B CoT maj@10 47.4; trained hybrid HG2_22
+55.1 / 56.2; **router 57.7 / 58.5 (mean 58.1)**. Tokens/item: router 1105 = 4.22× S3G (4.68× counting the second-adapter probe).
+- **R1 PASS** (marginal): router − S3G = −1.7 (bar ≥ −2.0), tokens 4.22× (≤5). Per seed −2.1 (H1, would fail alone) and −1.3 (H2).
+- **R2 PASS:** router − best fixed method (HG2_22 55.6) = +2.5 (bar +1.0).
+- **R3 PASS:** right pick on 18/22 tasks (misses: boolean, temporal, LD7, geometric — all small differences except temporal).
+- Pooled sign tests vs S3G (descriptive): H1 fixed 437 / broken 492, p=.076; H2 443 / 474, p=.32.
+- Exploratory (boot.py, added after seeing R1–R3): stratified bootstrap 95% CI of router − S3G = [−3.7, +0.3] (seed mean);
+  P(gap ≥ −2) ≈ 0.63. So the pass is at the point estimate; non-inferiority at −2 is **not** statistically established.
+- Per task: router beats 3B by +19..+40 on tracking ×3, +15 multistep, +6 hyperbaton, +7 ruin_names; loses −8..−26 on
+  LD5/LD7, salient, date, temporal, disambiguation, snarks, web_of_lies (the CoT-routed language/logic tasks).
+Caveats: routing needs two independently trained adapters plus base model and a Python interpreter; HG2's PAL-wins-ties weight
+was chosen in exploratory analysis on these held halves (bbh-hybrid); router rule was devised on the other halves (#97).
+Decision (pre-registered): M5-BBH met at this bar, marginally. The remaining gap sits on tasks where 1.5B's own vote is far below
+3B, which own-vote training cannot fix.
+
+### Exploratory follow-ups (#98, same items, after R1–R3; scripts perq.py → perq.txt, probek.py → probek.txt, boot.py → boot.txt)
+- Per-question routing, no task labels: C "PAL greedy if it parses, else CoT maj@10" 56.5 / 57.2 (−3.3/−2.6 vs 3B) at only
+  2.75× tokens; A "both adapters agree → PAL, else CoT maj@10" 57.6 at 5.5×; B "PAL == CoT sample 1 → it, else maj@10" 48.7
+  (bad: on PAL-strong tasks CoT rarely agrees). D per-task route + maj@10 fallback when PAL abstains 58.2 / 58.6 (+0.3 over R).
+- Probe size: routing from k random unlabeled items per task gives macro 56.5 (k=5), 57.2 (10), 57.7 (20), 58.0 (40) vs 58.1 with
+  all ~121; same route as full on 18.6 / 19.7 / 20.9 / 21.6 of 22 tasks. ~20–40 unlabeled items per task fix the route, so the
+  router is a cheap per-task memory of "which method works here".

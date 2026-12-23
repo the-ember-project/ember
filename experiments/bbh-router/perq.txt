@@ -1,0 +1,8 @@
+A: H1==H2 -> PAL else CoT maj@10           macro 57.6 (vs S3G -2.2) tokens 1452 (5.54x)
+   share routed to PAL: 0.441
+B_H1: PAL==CoT1 -> it, else CoT maj@10     macro 48.8 (vs S3G -11.0) tokens 1589 (6.06x)
+B_H2: PAL==CoT1 -> it, else CoT maj@10     macro 48.5 (vs S3G -11.3) tokens 1628 (6.21x)
+C_H1: PAL parsed -> PAL else CoT maj@10    macro 56.5 (vs S3G -3.3) tokens 716 (2.73x)
+C_H2: PAL parsed -> PAL else CoT maj@10    macro 57.2 (vs S3G -2.6) tokens 726 (2.77x)
+D_H1: task route, PAL-abstain -> CoT maj@10 macro 58.2 (vs S3G -1.6) tokens 1135 (4.33x)
+D_H2: task route, PAL-abstain -> CoT maj@10 macro 58.6 (vs S3G -1.2) tokens 1088 (4.15x)

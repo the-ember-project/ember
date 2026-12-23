@@ -1,0 +1,4 @@
+k= 5: mean macro 56.5 [5%,95%] [54.2,58.2] (full-route 58.1, S3G 59.8); same route as full on 18.6/22 tasks
+k=10: mean macro 57.2 [5%,95%] [55.0,58.3] (full-route 58.1, S3G 59.8); same route as full on 19.7/22 tasks
+k=20: mean macro 57.7 [5%,95%] [55.9,58.3] (full-route 58.1, S3G 59.8); same route as full on 20.9/22 tasks
+k=40: mean macro 58.0 [5%,95%] [57.9,58.3] (full-route 58.1, S3G 59.8); same route as full on 21.6/22 tasks

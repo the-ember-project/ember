@@ -86,3 +86,11 @@ the tokens: as on MATH, one size up beats 10-sample voting. Label-free-trained 1
 - Per-task routing by self-agreement (two-sample CoT agreement vs agreement of two independently trained PAL adapters) picks
   the better method on 19/22 tasks; 58.2 macro vs 3B CoT greedy 59.1 (exploratory, seen items). Related: Automatic Model
   Selection (2305.14333) routes CoT/PAL per question with an LLM; mine routes per task with a free agreement signal.
+
+## #98: label-free router confirmed (bbh-router, confirmatory) — M5 on BBH met, marginally
+- Fresh adapters (seeds 9721/9722, trained label-free on other halves), bbh-hybrid held halves (22 tasks, n=2662): router 58.1
+  macro vs Qwen2.5-3B CoT greedy 59.8 (−1.7; bar −2; seeds −2.1/−1.3; bootstrap CI [−3.7,+0.3]) at 4.2× tokens. R2 +2.5 over best
+  fixed method, R3 18/22 right picks. 1.5B wins big on tracking/multistep, loses 8–26 on logic/language tasks.
+- Expl.: ~20–40 unlabeled items per task suffice to fix the route (k=20 → 57.7). Per-question "PAL if parses else CoT maj@10"
+  57 at 2.75× tokens without task labels. Prior work on agreement-based routing/cascades: MoT cascades (2310.03094), automatic
+  model selection CoT vs PAL (2305.14333); what is new here is routing between a *label-free-trained* PAL model and base CoT votes.
