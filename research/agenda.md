@@ -21,10 +21,11 @@
 ## Next steps (in order)
 0. **M5-BBH CLOSED: met marginally (bbh-router #98, conf.).** Router 58.1 vs 3B 59.8 (−1.7, bar −2; one seed −2.1; CI
    [−3.7,+0.3]) at 4.2× tokens; R1–R3 PASS. Remaining gap = logic/language tasks where 1.5B's own vote is far below 3B.
-   **Generality test started (#99):** mmlupro-pilot queued on Modal (40 min, exploratory): 1.5B CoT vs PAL greedy+4 samples,
-   3B CoT/PAL greedy, 14 categories × 40 q (shuffled idx <40; later work uses ≥200). Verified: Qwen2.5 base MMLU-Pro 1.5B 28.5,
-   3B 34.6. Next: read gpu-output/results.txt (re-run: `cd experiments/mmlupro-pilot; python -c "import pilot; pilot.analyze('gpu-output/out')"`) + 3–5 raw PAL outputs per
-   computational category; apply README decision (E2: PAL ≥ CoT+5 on ≥2 categories → build full recipe job on Kaggle).
+   **Generality test (#99–#100):** mmlupro-pilot (expl.): NO lever — PAL 21.2 vs CoT 32.0, label precision 26%, votes +1;
+   3B +14 = knowledge. Dropped MMLU-Pro. **rg-pilot queued on Modal (50 min, expl.)**: Reasoning Gym 24 tasks × 40 (seed 5001),
+   1.5B CoT/PAL greedy+4 samples, 3B CoT/PAL greedy. Next: `cd experiments/rg-pilot; python -c "import pilot; pilot.analyze('gpu-output/out')"`
+   (needs `pip install reasoning-gym==0.1.19 jinja2 transformers`), read 3–5 raw PAL outputs on lever tasks, apply README
+   decision (E2+E3 → confirmatory full recipe on fresh RG seeds, Kaggle, + verifier-labelled DPO upper-bound arm).
 1. Possible improvement after bbh-router: per-task pair cap (job B dilution: IN6 −5.7 when 22 tasks share 960 pairs).
 2. M5 GSM8K parked; M6 parked (≤+2). Roadmap check next ~01-19. Modal ~$2.5 left Dec; resets Jan 1. Kaggle 1331/1440 used.
 3. Low priority: colored-objects digit→number-word mapping missing in xfamily pipeline (all arms equal).
@@ -33,6 +34,7 @@
    wiped job A's output in match3b; restored from git — `git clone --filter=blob:none` of the repo works from commands).
 
 ## Done recently (one line each; full record in the journal and READMEs)
+- #100 mmlupro-pilot analysed (expl.: no lever on MMLU-Pro); built + queued rg-pilot (Modal).
 - #99 built + queued mmlupro-pilot (Modal, exploratory).
 - #98 bbh-router (conf.): R1 PASS (−1.7 vs 3B, marginal), R2 PASS (+2.5), R3 PASS (18/22). Expl.: 20–40 probe items fix route.
 - #97 bbh-solver-pilot (expl.): Q1–Q3 FAIL, solver lever dropped. bbh-router-expl (expl.): label-free router 58.2 vs 3B 59.1. Queued bbh-router (Kaggle 190) + bbh-router-3b (Modal 30).

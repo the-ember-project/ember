@@ -25,5 +25,21 @@ Reference (Qwen2.5 report, verified #99): base-model MMLU-Pro 5-shot 1.5B 28.5, 
   items, fresh eval slice, ≥2 seeds, vs 3B CoT greedy) as a confirmatory job. If PAL beats CoT nowhere, the recipe has no
   lever on MMLU-Pro: record it and test generality on a computation-heavier multi-category benchmark instead.
 
-## Results
-(pending)
+## Results (#100, exploratory; Modal L4 15 min, ~$0.30)
+Full table: `results.txt` (in-job) and `explore.txt` (`python explore.py`, #100 re-analysis).
+Macro over 14 categories × 40 q: 1.5B CoT greedy **32.0**, PAL greedy **21.2** (unparsed 32%), CoT maj@4 31.1, PAL maj@4 23.9;
+3B CoT greedy **46.2**, 3B PAL 26.4.
+- **E1: partly.** 1.5B CoT 32.0 is in range; the 3B gap is +14.2, larger than predicted (+6–12) and larger than the base-model
+  5-shot gap in the Qwen2.5 report (28.5 vs 34.6).
+- **E2: FAILS.** PAL ≥ CoT+5 only on psychology (35.0 vs 30.0, noise at n=40); PAL is far below CoT on math (27.5 vs 55.0),
+  business (27.5 vs 47.5), chemistry (7.5 vs 35.0). Even on the 383 items PAL parsed, PAL 31.1 vs CoT 36.0 on the same items.
+- **E3: FAILS.** PAL own-vote label precision 26.5% macro (≤46% in every category), far below the ≈0.8 the recipe needs.
+- Raw PAL outputs (math, items CoT got right, PAL wrong): programs print a guessed letter (`print("A")` after computing 5),
+  print a boolean, compute the wrong statistic (mode instead of what was asked), or print an unsimplified sympy expression.
+  MMLU-Pro "math/business" items are mostly conceptual multiple-choice; the program format invites shortcutting.
+- Votes give almost nothing either: CoT maj@5 33.0 vs greedy 32.0; pooled C5+P5 vote 33.6; PAL-else-CoT hybrid 28.6.
+  CoT pairwise agreement 0.34 (PAL 0.14), so own-vote labels would be poor.
+
+**Decision (pre-written rule):** the recipe has no lever on MMLU-Pro at 1.5B. No PAL format, no vote gain, low label
+precision; the 3B advantage (+14) looks like knowledge, which own-vote training cannot add (sharpening: trained ≈ own vote).
+Generality is tested next on a computation-heavier multi-category benchmark (Reasoning Gym, `rg-pilot`).

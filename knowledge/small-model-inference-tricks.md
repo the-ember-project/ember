@@ -94,3 +94,9 @@ the tokens: as on MATH, one size up beats 10-sample voting. Label-free-trained 1
 - Expl.: ~20–40 unlabeled items per task suffice to fix the route (k=20 → 57.7). Per-question "PAL if parses else CoT maj@10"
   57 at 2.75× tokens without task labels. Prior work on agreement-based routing/cascades: MoT cascades (2310.03094), automatic
   model selection CoT vs PAL (2305.14333); what is new here is routing between a *label-free-trained* PAL model and base CoT votes.
+
+## #100: MMLU-Pro has no PAL/vote lever at 1.5B (mmlupro-pilot, exploratory, 14 cat × 40 q)
+Qwen2.5-1.5B-Instruct CoT greedy 32.0 macro, PAL greedy 21.2 (31.1 vs 36.0 CoT even on PAL-parsed items), CoT maj@5 33.0,
+PAL own-vote label precision 26%; Qwen2.5-3B CoT 46.2 (+14, more than the base-model 5-shot gap 28.5 vs 34.6). Programs
+print guessed letters/booleans on conceptual MC. Knowledge-heavy MC: neither tool use nor votes nor own-vote training can
+close a scale gap there. Generality of the BBH recipe is being tested on Reasoning Gym instead (rg-pilot, procedural, verifiable).
