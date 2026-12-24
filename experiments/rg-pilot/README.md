@@ -27,5 +27,18 @@ verifier (RLVR, e.g. ProRL 2505.24864, MoT-G 2509.21482 fine-tunes Qwen2.5-1.5B 
   probe items, fresh-seed eval, ≥2 training seeds, vs 3B CoT greedy; add a verifier-labelled DPO arm as an upper bound,
   since RG has verifiers). If not, record that the recipe's lever is narrow (BBH-specific) and rethink the generality line.
 
-## Results
-(pending)
+## Results (#101, exploratory; table = results.txt, strict CoT parser; lenient re-parse = lenient.txt)
+Macro over 24 tasks × 40 (seed 5001). 1.5B: CoT greedy 12.4, PAL greedy 47.8 (14% unparsed), CoT maj@4 20.4, PAL maj@4 45.9.
+3B: CoT greedy 31.8, PAL greedy 37.3. 3B per-task oracle max(CoT, PAL) ≈ 47.3.
+- **E1 PASS** (3B CoT +19.4 over 1.5B CoT). **E2 PASS** (PAL ≥ CoT+10 with ≤30% unparsed on ~16 tasks). **E3 PASS**
+  (vote precision ≥ 0.8 at ≥ 70% coverage on 7 tasks: basic_arithmetic, gcd, count_bits, letter_counting, spell_backward,
+  word_sorting, count_primes). **E4 PASS** (basic_arith, gcd, calendar, time_intervals, letter_counting, syllogism, leg_counting, polynomial).
+- **Caveat (asymmetric artefact):** results.txt does not show CoT unparsed: 1.5B CoT greedy is 50% unparsed (mostly no
+  `<answer>` tags, not cap hits; 3B 17%). A lenient fallback (boxed / short text / bold / "answer is"; lenient.py) lifts
+  1.5B CoT only to 15.0 and 3B CoT stays 31.8, so the PAL lever survives (+32.8 over lenient CoT). PAL lost simple_equations
+  (0%) to "74.0" vs "74" formatting.
+- PAL voting does not beat PAL greedy (45.9 vs 47.8): t=0.8 samples are much worse on some tasks (prime_factorization
+  92.5 → 45, game_of_life 50 → 7.5). Own-vote training gains may be limited by this (sharpening ceiling = own vote).
+- **Reproducibility trap:** RG `polynomial_multiplication` items depend on PYTHONHASHSEED (sympy); local re-scoring
+  without `PYTHONHASHSEED=0` gave wrong golds. Fixed in rg-recipe.
+- Decision per rule: E2+E3 hold → confirmatory full recipe built as `experiments/rg-recipe` (Kaggle).

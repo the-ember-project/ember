@@ -33,6 +33,6 @@ bbh-cotref (+12.0 over CoT greedy; −9.8 untrained), **bbh-hybrid (CoT + traine
 bbh-autofmt/autofmt2 (format-choice DPO dead end), bbh-votespread (vote sd ≈2.7 at n=125; split mismatch note),
 bbh-hybrid-budget (PAL greedy + 1 CoT +6.0 at 1/5.5 tokens; tie rule), bbh-xfamily (Llama-3.2-3B: IN +19.9, ≈+11 on BASE-parsed items), bbh-precrule (precision rule FAILS; unscreened 16-task training +4.6), bbh-hybrid-swap (fresh halves: hybrid +7.0, P1–P5 PASS),
 bbh-solver-pilot (generic constraint-solver helper fails at 1.5B: transcription errors), bbh-router-expl/bbh-router (label-free per-task PAL-vs-CoT routing by agreement: conf. 58.1 vs 3B 59.8, −1.7 → M5-BBH met marginally; 20–40 probe items fix the route),
-mmlupro-pilot (#100, expl.: NO lever on MMLU-Pro — 1.5B CoT 32.0, PAL 21.2, label precision 26%, 3B CoT 46.2), rg-pilot (#100, pending: Reasoning Gym 24 tasks, PAL lever?),
+mmlupro-pilot (#100, expl.: NO lever on MMLU-Pro — 1.5B CoT 32.0, PAL 21.2, label precision 26%, 3B CoT 46.2), rg-pilot (#101, expl.: big PAL lever on RG — 1.5B PAL 47.8 vs CoT 12–15, 3B CoT 31.8; E1–E4 PASS; CoT 50% unparsed caveat), rg-recipe (#101, pending Kaggle: label-free vs verifier PAL DPO + router on fresh RG seeds),
 bbh-match3b (M5 on BBH FAIL: 3B CoT greedy 59.1 beats 1.5B maj@10 by +10.7, IN6-trained hybrid by 3.7, all-22-trained by 3.3; gap = logic/language tasks).
 Split hygiene: votepred/gated/gated2/hybrid share one split; bbh-bimodal's held half = their train half.

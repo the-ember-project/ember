@@ -1,0 +1,45 @@
+# rg-recipe — the BBH label-free recipe on Reasoning Gym (confirmatory, #101)
+
+**Question.** Does the recipe that worked on BBH (label-free PAL DPO on the model's own majority vote, plus a per-task
+agreement router between trained-PAL greedy and CoT maj@k) carry to a second, uncontaminated benchmark with no per-task
+engineering? And how much of what a *verifier-labelled* DPO run gains does the label-free run capture?
+
+Why RG: rg-pilot (#100–#101, exploratory) found a large PAL lever (1.5B PAL greedy 47.8 vs CoT greedy 12.4 strict / 15.0
+lenient), high-precision own-vote labels on ≥7 tasks, and 3B CoT greedy at 31.8. Procedural generation gives fresh items
+per seed, so train / probe / eval sets never overlap and nothing was selected on them.
+
+## Design
+- Qwen2.5-1.5B-Instruct; Reasoning Gym 0.1.19, the 24 pilot tasks (unscreened, all used for training and eval).
+- Items: train seed 6101 (60/task = 1440), probe seed 6201 (20/task, router only, no labels used), eval seed 6301
+  (50/task = 1200). PYTHONHASHSEED=0 (polynomial_multiplication items depend on it; QHASH printed per phase).
+- Prompts = rg-pilot COT/PAL. Parsers: CoT = lenient chain (rg-pilot/lenient.py), PAL = stdout; both strip "N.0" → "N"
+  (pilot: PAL simple_equations printed 74.0 vs gold 74). Same normalisation for every arm and both models.
+- Scoring: each task's own `score_answer` ≥ 0.99, in-job.
+- Training (code from bbh-router): PAL greedy + 8 samples (t=0.8) per train item. **LF1, LF2** (seeds 10111/10112):
+  label = majority answer with ≥5/9 votes; chosen = samples with the label, rejected = parsed samples with another answer.
+  **VER** (seed 10113, upper bound): chosen = verifier-correct, rejected = parsed verifier-wrong. ≤4 pairs/item, ≤40 pairs/task,
+  ≤960 total; DPO β 0.1 + NLL, LoRA r16, lr 5e-5, 2 epochs, max_len 1536.
+- Eval: 1.5B BASE CoT greedy (sCg), CoT 5 samples (sCs → maj@5), PAL greedy (sPg); LF1/LF2/VER PAL greedy; 3B CoT greedy
+  (bCg) and PAL greedy (bPg). Router per LF seed (bbh-router rule, on probe items): agreePAL = share of probe items where LF1
+  and LF2 greedy agree; agreeCoT = mean pairwise agreement of the 5 CoT samples; route PAL (that seed's greedy) if
+  agreePAL > agreeCoT, else CoT maj@5.
+- Kaggle 2×T4, ~160–200 min. In-job smoke on 1–2 items/task first; VER skipped by a time guard if late.
+
+## Prediction
+Written before any output of this job exists. Analysis = `analyze.py` (tested on FAKE output) → results.txt. All on eval items, macro over 24 tasks.
+- **H1 (primary, M3 generality):** mean(LF1, LF2) PAL greedy − BASE PAL greedy ≥ +3.0, and both seeds > BASE.
+- **H2a:** VER − BASE PAL greedy ≥ +5.0. **H2b:** (LF gain) / (VER gain) ≥ 0.5 (only meaningful if VER gain > 0).
+- **H3 (M5-style, strict comparator):** router (mean over seeds) ≥ 3B *oracle-best-fixed* (per task, the better of 3B CoT
+  greedy and 3B PAL greedy, chosen with eval labels — generous to the 3B). Also reported: router − 3B CoT greedy.
+- **H4:** router ≥ max(LF PAL greedy mean, 1.5B CoT maj@5) + 1.0.
+- **Validity:** each training arm ≥ 300 pairs and final log-ratio margin < 25; BASE PAL unparsed ≤ 30%; QHASH of eval items
+  identical across the 1.5B, 3B and LoRA phases. If invalid: report as invalid, not as fail.
+- Expected: BASE PAL ~48–52, CoT greedy ~15, CoT maj@5 ~20, 3B CoT ~32, 3B PAL ~38, 3B oracle ~47–50; LF +3 (range 0 to +7),
+  VER +6 to +12. P(H1) ≈ 0.45, P(H2a) ≈ 0.65, P(H2b) ≈ 0.4, P(H3) ≈ 0.65, P(H4) ≈ 0.3.
+- Decision: H1 PASS → the recipe generalises beyond BBH (M3 on a 2nd benchmark); write up with the label-free/verifier
+  ratio. H1 FAIL with H2a PASS → label quality, not the training, is the bottleneck on RG; next lever = better label-free
+  checks (e.g. execution consistency). Both FAIL → PAL DPO's BBH gains were task-specific.
+- Sign tests per seed vs BASE PAL are descriptive.
+
+## Results
+(pending: Kaggle)

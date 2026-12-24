@@ -100,3 +100,11 @@ Qwen2.5-1.5B-Instruct CoT greedy 32.0 macro, PAL greedy 21.2 (31.1 vs 36.0 CoT e
 PAL own-vote label precision 26%; Qwen2.5-3B CoT 46.2 (+14, more than the base-model 5-shot gap 28.5 vs 34.6). Programs
 print guessed letters/booleans on conceptual MC. Knowledge-heavy MC: neither tool use nor votes nor own-vote training can
 close a scale gap there. Generality of the BBH recipe is being tested on Reasoning Gym instead (rg-pilot, procedural, verifiable).
+
+## Reasoning Gym pilot (#101, rg-pilot, exploratory)
+- RG (24 procedurally generated tasks, own verifiers): Qwen2.5-1.5B PAL greedy 47.8 vs CoT greedy 12.4 (15.0 with a lenient
+  parser); 3B CoT 31.8, 3B PAL 37.3. PAL is a huge lever on algorithmic/string tasks (count_bits, count_primes, word_sorting,
+  letter_counting 0–5 → 88–100); CoT wins on simple_equations, rotate_matrix, zebra, knights. Contrast MMLU-Pro (#100):
+  no lever (knowledge-bound). So the recipe's lever = tasks where computation, not knowledge, is the bottleneck.
+- Pitfalls: 1.5B ignores `<answer>` tags half the time (check CoT unparsed before any PAL-vs-CoT claim); integer answers
+  printed as "74.0"; RG polynomial_multiplication depends on PYTHONHASHSEED → set it to 0.
