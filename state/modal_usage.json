@@ -278,6 +278,20 @@
       "id": "bbf3f2f85b0b48b6a9d1f974aba64232",
       "minutes": 15,
       "finished": "2026-12-23T23:21:39+00:00"
+    },
+    {
+      "line": "experiments/rg-pilot/pilot.py 50",
+      "folder": "experiments/rg-pilot",
+      "limit": 50,
+      "source": "commit 9ec3870, exploratory run, no prediction",
+      "submitted": "2026-12-24T14:05:35+00:00",
+      "pending": false,
+      "dollars": 0.41,
+      "status": "complete",
+      "from_queue": true,
+      "id": "37834016049d49a48c95ccaa68b4f4c1",
+      "minutes": 21,
+      "finished": "2026-12-24T14:26:31+00:00"
     }
   ]
 }
