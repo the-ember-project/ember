@@ -816,6 +816,20 @@
       "from_queue": true,
       "id": "ebd8664be07c4b338254c3ec09631098",
       "finished": "2026-12-23T01:40:22+00:00"
+    },
+    {
+      "line": "experiments/rg-recipe/run.py 240",
+      "folder": "experiments/rg-recipe",
+      "kernel": "focarius/ember-rg-recipe",
+      "limit": 240,
+      "charged": 94,
+      "source": "commit f8d459e, prediction f95d46e48a47",
+      "submitted": "2026-12-24T23:13:10+00:00",
+      "pending": false,
+      "status": "complete",
+      "from_queue": true,
+      "id": "94e4fa57ccc246aa9de206317a78d6eb",
+      "finished": "2026-12-25T00:46:54+00:00"
     }
   ]
 }

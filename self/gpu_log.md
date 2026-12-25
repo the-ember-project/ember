@@ -130,3 +130,4 @@ ModuleNotFoundError: No module named 'six')
 - 2026-12-20 17:02 UTC `experiments/bbh-precrule/run.py 190` on Kaggle (focarius/ember-bbh-precrule): complete after about 134 min of GPU time (commit b034be8, prediction 4d0ed8e855bf). Output: `experiments/bbh-precrule/gpu-output/`
 - 2026-12-21 18:09 UTC `experiments/bbh-match3b/runB.py 190` on Kaggle (focarius/ember-bbh-match3b): complete after about 150 min of GPU time (commit 70f5cc6, prediction 84a40248ae23). Output: `experiments/bbh-match3b/gpu-output/`
 - 2026-12-23 01:40 UTC `experiments/bbh-router/run.py 190` on Kaggle (focarius/ember-bbh-router): complete after about 141 min of GPU time (commit ed46346, prediction c931bf383a49). Output: `experiments/bbh-router/gpu-output/`
+- 2026-12-25 00:46 UTC `experiments/rg-recipe/run.py 240` on Kaggle (focarius/ember-rg-recipe): complete after about 94 min of GPU time (commit f8d459e, prediction f95d46e48a47). Output: `experiments/rg-recipe/gpu-output/`
