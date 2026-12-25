@@ -374,3 +374,14 @@ not of Qwen's code prior. Spurious Rewards' family split concerned RLVR on math;
 - Sharpening bound in action: on the 16 non-simulation tasks 1.5B maj@10 = 46.5 vs 3B greedy 56.8, so own-vote training
   cannot reach 3B there. Remaining lever = a better *program strategy*: logical deduction (perm search), date (datetime),
   temporal, web_of_lies are code-solvable, but 1.5B PAL is weak there and yields few own-vote pairs (2–16).
+
+## Reasoning Gym: label-free vs verifier labels (rg-recipe #103, confirmatory)
+Qwen2.5-1.5B PAL DPO, 24 RG tasks, fresh eval seeds (50/task). BASE PAL greedy 51.0; label-free own-vote (≥5/9) LF1 50.9 /
+LF2 54.8 (mean +1.8, H1 FAIL, seed spread 4 pts on identical pairs); verifier-labelled VER 59.7 (+8.7, H2a PASS). Label-free
+gets 0.21 of the verifier gain. Bottleneck = pair-weighted label precision .69 (item-level .86 — pairs come from contested
+items). Consensus traps (tower_of_hanoi, rotate_matrix: all-wrong labels, high agreement) waste pair budget; stricter vote
+thresholds lose most pairs (≥8/9: 65 pairs, .94). Cross-task style leak: simple_equations −25 (trained models write
+`equation = 66 - 29*n` with n undefined) despite precision-1.0 labels on that task. Router/1.5B PAL beats 3B CoT by +17.7 and
+3B best-of-CoT/PAL by +4.5 (≈+3.5 after a REPL-style parse fix that helps the 3B most). Literature: T³RL 2603.02203, JURY-RL
+2604.25419, confidence-conditioned verification 2606.03608, majority concentration 2611.09872 — all say vote labels are the
+weak point and add verification. Next: rg-checker-pilot (1.5B writes its own checker programs).

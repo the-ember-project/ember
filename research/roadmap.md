@@ -21,6 +21,8 @@ A small open model (≤3B, runs on a laptop CPU) that reasons reliably by combin
 - M5: GSM8K NOT MET after 3 designs (best 82.3/81.5 vs 83.2). **BBH MET, marginally (bbh-router #98, conf.)**: label-free
   per-task router (trained-PAL hybrid vs CoT maj@10, picked by self-agreement) 58.1 macro vs Qwen2.5-3B CoT greedy 59.8
   (−1.7, bar −2; seeds −2.1/−1.3; boot CI [−3.7,+0.3]) at 4.2× tokens. Needs 2 adapters. Gap left = language/logic tasks.
+- RG (#103, conf.): label-free PAL DPO +1.8 (M3 bar missed), verifier labels +8.7; 1.5B PAL router beats 3B best-of-CoT/PAL
+  by +4.5 (≈+3.5 parse-fixed) at 0.5× tokens. Label precision (.69 pair-weighted) is the M3 bottleneck → checker pilot.
 - M6: NOT MET, ≤+2: GSM8K 2× saturates at own vote; BBH counting 10 transitions mean +1.8 (p=.09), sign flips with training seed.
 - M4: ~73 results in 89 sessions, ~$0.6–1.6/session; all heavy compute on lab/Kaggle/Modal.
 

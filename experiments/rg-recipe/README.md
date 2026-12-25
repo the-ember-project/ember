@@ -66,3 +66,41 @@ Written before any output of this job exists. Analysis = `analyze.py` (tested on
   GPU memory logged after each phase (`GPUMEM`); any failed smoke phase now stops the job.
 - Analysis: merge `run1-output/out` (LF1, VER) with run 2's `gpu-output/out` (BASE, 3B, LF2); QHASH of eval items must equal
   run 1's lora QHASH 7735cf22f6. Prediction unchanged.
+
+### Run 2 (Kaggle 12-25, 80 min): complete. Combined analysis (#103) — CONFIRMATORY
+Merged `run1-output/out` (LF1, VER) + run-2 `gpu-output/out` (BASE, 3B, LF2) → `results.txt`. Eval QHASH 7735cf22f6 in both
+runs' LoRA phases and run 2's base phases. Run-2 gen_stats identical to run 1's (regenerated gen deterministic), so LF1 and LF2
+differ only in training seed. Validity: LF1 507 pairs / margin 16.6, LF2 502 / 19.2, VER 644 / 19.5; BASE PAL unparsed 13.2%.
+All valid. Macro over 24 tasks × 50 eval items:
+
+| arm | macro | unparsed % |
+|---|---|---|
+| 1.5B CoT greedy / CoT maj@5 | 18.6 / 24.1 | 26.6 / – |
+| 1.5B BASE PAL greedy | 51.0 | 13.2 |
+| LF1 / LF2 (label-free PAL DPO) | 50.9 / 54.8 | 18.6 / 14.6 |
+| VER (verifier-labelled PAL DPO) | 59.7 | 14.2 |
+| 3B CoT greedy / PAL greedy | 35.4 / 38.2 | 8.8 / 24.5 |
+| 3B oracle-best-fixed | 48.6 | – |
+| router LF1 / LF2 | 51.3 / 54.8 | – |
+
+- **H1 FAIL:** LF mean − BASE = +1.8 (bar +3); seeds −0.1 and +3.8 (LF1 fixed 89/broke 90; LF2 101/56, p=.0004 descriptive).
+- **H2a PASS:** VER − BASE = +8.7 (bar +5); fixed 170 / broke 66.
+- **H2b FAIL:** label-free gain is 0.21 of the verifier gain (bar 0.5).
+- **H3 PASS:** router 53.1 vs 3B oracle-best-fixed 48.6 (+4.5; seeds +2.8/+6.2); vs 3B CoT greedy +17.7; router uses 0.48× the
+  3B CoT tokens. The router picked PAL on 22/24 tasks, so this is mostly "1.5B PAL beats 3B".
+- **H4 FAIL:** router 53.1 vs LF PAL greedy 52.8 (+0.3, bar +1).
+- Per the decision rule: H1 FAIL + H2a PASS → label quality, not training, is the bottleneck on RG.
+
+Exploratory follow-ups (#103, after seeing results):
+- **3B PAL parse artefact:** 3B programs often end with a bare expression (notebook style) instead of `print`, or emit two
+  code fences. `repl_rescore.py` (same rule for all arms: join all code blocks, print the last bare expression) lifts 3B PAL
+  38.2 → 41.7, BASE 51.0 → 51.9, LF1 50.9 → 51.5, LF2 54.8 → 55.3, VER 59.7 → 60.0 (`repl_rescore.txt`). 3B best-fixed would
+  rise to ≈49.9, so the H3 margin shrinks to ≈+3.5. It still holds, but part of the 3B deficit is format.
+- **Where label-free training helped or hurt** (LF mean − BASE): base_conversion +35, spell_backward +37, polynomial_mult
+  +23 (pair precision 1.0/1.0/.84); simple_equations −25 (precision 1.0, but trained models write `equation = 66 - 29*n`
+  with `n` undefined → NameError, 14/50 unparsed in LF1 — a style imported from other tasks), shortest_path −16 (prec .32),
+  game_of_life −11, maze −9, leg_counting −6 (.57), calendar −6 (.65). tower_of_hanoi (94 pairs, prec 0) and rotate_matrix
+  (42, prec 0) took up pair budget with all-wrong labels.
+- **Stricter thresholds don't fix it cheaply** (from gen answers, pairs with dissent, cap 40/task): ≥5/9 511 pairs, pair-weighted
+  precision .69; ≥6/9 323, .81; ≥7/9 174, .75; ≥8/9 65, .94. Higher precision costs most of the pairs.
+- Probe-set agreement can't screen out the consensus trap: tower_of_hanoi PAL agreement on probe 1.0 at 0% accuracy.

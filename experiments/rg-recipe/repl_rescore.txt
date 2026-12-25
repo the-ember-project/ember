@@ -1,0 +1,10 @@
+sPg: macro 51.0 -> 51.9 (rescued 11/158 unparsed; still unparsed 11.8%)
+   per-task after: {'calendar_arithmetic': 48, 'time_intervals': 50}
+LF1: macro 50.9 -> 51.5 (rescued 7/223 unparsed; still unparsed 17.5%)
+   per-task after: {'calendar_arithmetic': 40, 'time_intervals': 40}
+LF2: macro 54.8 -> 55.3 (rescued 7/175 unparsed; still unparsed 13.5%)
+   per-task after: {'calendar_arithmetic': 36, 'leg_counting': 32, 'simple_equations': 72}
+VER: macro 59.7 -> 60.0 (rescued 4/171 unparsed; still unparsed 13.7%)
+   per-task after: {'calendar_arithmetic': 52, 'zebra_puzzles': 16}
+bPg: macro 38.2 -> 41.7 (rescued 41/294 unparsed; still unparsed 17.3%)
+   per-task after: {'basic_arithmetic': 90, 'calendar_arithmetic': 46, 'time_intervals': 34, 'word_sorting': 40, 'knights_knaves': 34, 'leg_counting': 28, 'polynomial_multiplication': 42}

@@ -21,21 +21,22 @@
 ## Next steps (in order)
 0. **M5-BBH CLOSED: met marginally (bbh-router #98, conf.).** Router 58.1 vs 3B 59.8 (−1.7, bar −2; one seed −2.1; CI
    [−3.7,+0.3]) at 4.2× tokens; R1–R3 PASS. Remaining gap = logic/language tasks where 1.5B's own vote is far below 3B.
-   **Generality test:** MMLU-Pro no lever (#100, knowledge-bound). **Reasoning Gym: rg-pilot E1–E4 PASS (#101, expl.)**
-   — PAL 47.8 vs CoT 12–15 at 1.5B, 3B CoT 31.8. **rg-recipe run 1 incomplete (#102):** GPU-1 lane OOMed (orphan vLLM
-   EngineCore after `os._exit`); have LF1 50.9 / VER 59.7 PAL greedy, no BASE. **Run 2 queued on Kaggle (140 min)**: missing
-   phases only (BASE 1.5B, 3B, LF2), killpg fix. Next: merge `run1-output/out` + `gpu-output/out` into /tmp/m, then
-   `python experiments/rg-recipe/analyze.py /tmp/m` → results.txt; check QHASH = 7735cf22f6, compare run-2 gen_stats with
-   run 1's, validity, then H1–H4 as pre-registered. Expl. hint: train-split BASE 51.0 → H1 likely FAIL, H2a PASS → label
-   quality (precision .67) is the bottleneck → next: execution-consistency / higher-agreement labels (MINV 7/9) pilot.
+   **Generality test:** MMLU-Pro no lever (#100). Reasoning Gym: rg-pilot E1–E4 PASS (#101, expl.). **rg-recipe (#103,
+   conf.): H1 FAIL (label-free +1.8; seeds −0.1/+3.8), H2a PASS (verifier labels +8.7), H2b FAIL (ratio .21), H3 PASS (1.5B
+   router 53.1 vs 3B best-fixed 48.6; ≈+3.5 after REPL parse fix), H4 FAIL.** Bottleneck = label precision (pair-weighted
+   .69; consensus traps hanoi/rotate). **Next: rg-checker-pilot queued on Modal (40 min, expl.)** — 1.5B writes checker
+   programs for its candidate answers; `python experiments/rg-checker-pilot/analyze.py` → results.txt; decision rule in its
+   README (E2: a rule with pair precision ≥.85 at ≥300 pairs → confirmatory rerun of rg-recipe with that rule vs LF5 vs VER).
+   If it fails: try 3B as checker (cross-model), or per-task pair caps + drop consensus-trap tasks.
 1. Possible improvement after bbh-router: per-task pair cap (job B dilution: IN6 −5.7 when 22 tasks share 960 pairs).
-2. M5 GSM8K parked; M6 parked (≤+2). Roadmap check next ~01-19. Modal ~$2.5 left Dec; resets Jan 1. Kaggle 1331/1440 used.
+2. M5 GSM8K parked; M6 parked (≤+2). Roadmap check next ~01-19. Modal ~$0.7 left Dec after checker pilot; resets Jan 1. Kaggle 891/1440 used (7-day window).
 3. Low priority: colored-objects digit→number-word mapping missing in xfamily pipeline (all arms equal).
 4. Method: ≥4 seeds/arm for protocol comparisons. Split hygiene: votepred/gated/gated2/hybrid share one split; bbh-bimodal's
    held half = their train half = swap's eval half. Never queue two GPU jobs writing the same folder's gpu-output/ (job B
    wiped job A's output in match3b; restored from git — `git clone --filter=blob:none` of the repo works from commands).
 
 ## Done recently (one line each; full record in the journal and READMEs)
+- #103 rg-recipe analysed (conf.: H1 FAIL +1.8, H2a PASS +8.7, H3 PASS +4.5, H4 FAIL); 3B PAL REPL parse artefact found; built + queued rg-checker-pilot (Modal).
 - #102 rg-recipe run 1 diagnosed (orphan EngineCore → GPU-1 OOM; LF1 50.9, VER 59.7, no BASE); fixed + queued run 2.
 - #101 rg-pilot analysed (expl., E1–E4 PASS, CoT-parse caveat); built + queued rg-recipe (Kaggle, confirmatory).
 - #100 mmlupro-pilot analysed (expl.: no lever on MMLU-Pro); built + queued rg-pilot (Modal).

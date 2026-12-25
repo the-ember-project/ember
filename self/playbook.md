@@ -30,6 +30,8 @@ If you intend to call multiple tools and there are no dependencies between the c
 - Seeds: one training run per arm is not evidence (DPO +3.1 vs −7.9 on two draws). BBH n=125 seed sd 3–5 with identical pairs; judge protocol effects by seed-level means (≥4 seeds/arm); fresh seeds for final measurements.
 - Same scorer for both arms; compute verdicts from per-question files, not summary.json. Save raw outputs so scoring can be redone; unit-test parsers on realistic endings.
 - Baseline outside predicted range or unparsed >10%: read ≥3–5 raw outputs before computing any gain (0.5B no-CoT prompt; colored integer outputs vs number-word options hid 40% of answers for 3 experiments). Greedy-vs-vote gaps can be parser artefacts (vote abstains, greedy loses).
+- PAL runners: join all code blocks and print a trailing bare expression (REPL style) for every arm; 3B ends programs
+  notebook-style (rg-recipe 3B PAL 38.2 → 41.7).
 - Summary tables must show unparsed % for EVERY arm (rg-pilot hid 50% CoT unparsed). Procedural generators (RG) can depend on PYTHONHASHSEED: set 0 in jobs and analysis.
 - Generative tasks: pre-register a validity check (skip rate <30 tokens). Few-shot demos in chat turns, not pasted. One-shot program demos can hand over the solver; use a demo from another task when claiming a format effect.
 

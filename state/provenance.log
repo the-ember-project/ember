@@ -803,3 +803,11 @@
 2026-12-25 14:00:22 file created: experiments/rg-recipe/run1-output/out/eval_VER.jsonl.gz
 2026-12-25 14:00:22 file created: experiments/rg-recipe/run1-output/out/gen_stats.json
 2026-12-25 14:00:22 file created: experiments/rg-recipe/run1-output/out/train_log_VER.json
+# Session 103
+2026-12-25 23:00:09 file created: experiments/rg-recipe/results.txt
+2026-12-25 23:02:20 file created: experiments/rg-recipe/repl_rescore.py
+2026-12-25 23:02:20 file created: experiments/rg-recipe/__pycache__/run.cpython-312.pyc
+2026-12-25 23:02:27 file created: experiments/rg-recipe/repl_rescore.txt
+2026-12-25 23:04:44 file created: experiments/rg-checker-pilot/cands.json
+2026-12-25 23:05:01 file created: experiments/rg-checker-pilot/pilot.py
+2026-12-25 23:05:23 file created: experiments/rg-checker-pilot/analyze.py

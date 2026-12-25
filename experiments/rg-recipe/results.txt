@@ -1,0 +1,41 @@
+eval items 1200 (24 tasks), probe 480
+task           sCg  sCs5  sPg | LF1  LF2  VER | bCg  bPg | route (aPAL aCoT)
+basic_arithme  58.0  58.0  96.0 |  98.0  98.0  98.0 |  70.0  88.0 | ('PAL', 1.0, 0.49)
+gcd            52.0  76.0 100.0 | 100.0 100.0 100.0 |  80.0  90.0 | ('PAL', 1.0, 0.27)
+prime_factori  72.0  80.0  98.0 | 100.0  98.0 100.0 |  80.0  30.0 | ('PAL', 1.0, 0.2)
+count_bits      0.0   4.0 100.0 | 100.0 100.0  76.0 |   2.0  56.0 | ('PAL', 1.0, 0.01)
+base_conversi  42.0  52.0  30.0 |  64.0  66.0  76.0 |  72.0  36.0 | ('PAL', 0.6, 0.1)
+calendar_arit  16.0  26.0  34.0 |  28.0  28.0  46.0 |  48.0  32.0 | ('PAL', 0.7, 0.1)
+time_interval  30.0  20.0  42.0 |  38.0  54.0  34.0 |  62.0  28.0 | ('PAL', 0.25, 0.01)
+letter_counti   4.0  20.0  92.0 |  92.0  92.0  94.0 |  22.0  74.0 | ('PAL', 1.0, 0.1)
+spell_backwar   2.0   0.0  60.0 |  96.0  98.0  96.0 |   8.0   2.0 | ('PAL', 0.95, 0.04)
+word_sorting    2.0   2.0  88.0 |  88.0  90.0  90.0 |  12.0  20.0 | ('PAL', 1.0, 0.23)
+family_relati  34.0  30.0  32.0 |  22.0  36.0  44.0 |  50.0  50.0 | ('PAL', 0.75, 0.28)
+knights_knave  20.0  10.0  10.0 |  10.0  16.0  16.0 |  38.0  30.0 | ('CoT', 0.1, 0.11)
+syllogism      32.0  68.0  70.0 |  80.0  74.0  80.0 |  70.0  64.0 | ('PAL', 0.85, 0.15)
+zebra_puzzles  24.0  20.0   6.0 |  10.0  12.0  14.0 |  34.0   6.0 | ('CoT', 0.05, 0.24)
+shortest_path   0.0   0.0  38.0 |   8.0  36.0  36.0 |   2.0  14.0 | ('PAL', 0.35, 0.0)
+maze            0.0   8.0  10.0 |   2.0   0.0  10.0 |   6.0   4.0 | ('PAL', 0.1, 0.02)
+count_primes    4.0   0.0 100.0 | 100.0 100.0 100.0 |   2.0 100.0 | ('PAL', 1.0, 0.01)
+dice            0.0   0.0   0.0 |   4.0   0.0   6.0 |   0.0  40.0 | ('PAL', 0.05, 0.04)
+rotate_matrix   0.0   4.0   0.0 |   0.0   0.0  28.0 |  18.0  16.0 | ('PAL', 0.2, 0.0)
+leg_counting    2.0   6.0  38.0 |  36.0  28.0  42.0 |  44.0   0.0 | ('PAL', 0.65, 0.03)
+simple_equati  36.0  86.0  94.0 |  68.0  70.0  88.0 |  96.0  80.0 | ('PAL', 0.6, 0.3)
+polynomial_mu  16.0   8.0  46.0 |  62.0  76.0 100.0 |  30.0  34.0 | ('PAL', 0.65, 0.11)
+tower_of_hano   0.0   0.0   0.0 |   0.0   0.0   0.0 |   4.0   8.0 | ('PAL', 1.0, 0.0)
+game_of_life    0.0   0.0  40.0 |  16.0  42.0  58.0 |   0.0  16.0 | ('PAL', 0.65, 0.0)
+MACRO sCg 18.6 sPg 51.0 bCg 35.4 bPg 38.2 LF1 50.9 LF2 54.8 VER 59.7 sCs5 24.1 R_LF1 51.3 R_LF2 54.8 | 3B oracle-best-fixed 48.6
+unparsed % (eval): sCg 26.6 LF2 14.6 LF1 18.6 sPg 13.2 bPg 24.5 bCg 8.8 VER 14.2
+H1 LF mean 52.8 - BASE PAL 51.0 = +1.8 (bar +3.0, each seed > 0: [-0.1, 3.8]) -> FAIL
+  LF1 vs BASE PAL: fixed 89 broken 90 sign p=1.0000 (descriptive)
+  LF2 vs BASE PAL: fixed 101 broken 56 sign p=0.0004 (descriptive)
+  VER vs BASE PAL: fixed 170 broken 66 sign p=0.0000 (descriptive)
+H2a VER - BASE PAL = +8.7 (bar +5) -> PASS
+H2b LF gain / VER gain = 0.21 (bar >= 0.5) -> FAIL
+H3 router mean 53.1 vs 3B oracle-best-fixed 48.6: +4.5 (bar >= 0) -> PASS; per seed [2.8, 6.2]; vs 3B CoT greedy +17.7
+H4 router 53.1 vs max(LF PAL 52.8, CoT maj@5 24.1) + 1 -> FAIL (+0.3)
+tokens/item LF1 router 230 = 0.49x 3B CoT greedy (467); LF PAL greedy 159
+tokens/item LF2 router 226 = 0.48x 3B CoT greedy (467); LF PAL greedy 152
+train_log_LF1.json: pairs 507 chosen_correct 0.69 steps 64 last [0.2829, 0.1512, 0.975, 16.5881] (margin<25 valid: True)
+train_log_LF2.json: pairs 502 chosen_correct 0.691 steps 64 last [0.2588, 0.2079, 0.95, 19.2323] (margin<25 valid: True)
+train_log_VER.json: pairs 644 chosen_correct 1.0 steps 82 last [0.2848, 0.1731, 0.975, 19.4756] (margin<25 valid: True)
