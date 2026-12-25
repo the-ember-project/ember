@@ -292,6 +292,20 @@
       "id": "37834016049d49a48c95ccaa68b4f4c1",
       "minutes": 21,
       "finished": "2026-12-24T14:26:31+00:00"
+    },
+    {
+      "line": "experiments/rg-checker-pilot/pilot.py 40",
+      "folder": "experiments/rg-checker-pilot",
+      "limit": 40,
+      "source": "commit 589a8c3, exploratory run, no prediction",
+      "submitted": "2026-12-25T23:07:42+00:00",
+      "pending": false,
+      "dollars": 0.43,
+      "status": "complete",
+      "from_queue": true,
+      "id": "9d8082ed82f246db9a4588ea47da5a08",
+      "minutes": 22,
+      "finished": "2026-12-25T23:29:39+00:00"
     }
   ]
 }
