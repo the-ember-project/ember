@@ -1,0 +1,170 @@
+{
+ "basic_arithmetic": {
+  "n": 60,
+  "greedy": 0.9666666666666667,
+  "cov": 0.95,
+  "prec": 1.0,
+  "unparsed": 0.007407407407407408
+ },
+ "gcd": {
+  "n": 60,
+  "greedy": 1.0,
+  "cov": 1.0,
+  "prec": 1.0,
+  "unparsed": 0.027777777777777776
+ },
+ "prime_factorization": {
+  "n": 60,
+  "greedy": 0.9666666666666667,
+  "cov": 0.6833333333333333,
+  "prec": 1.0,
+  "unparsed": 0.1537037037037037
+ },
+ "count_bits": {
+  "n": 60,
+  "greedy": 1.0,
+  "cov": 1.0,
+  "prec": 1.0,
+  "unparsed": 0.020370370370370372
+ },
+ "base_conversion": {
+  "n": 60,
+  "greedy": 0.4166666666666667,
+  "cov": 0.35,
+  "prec": 1.0,
+  "unparsed": 0.1648148148148148
+ },
+ "calendar_arithmetic": {
+  "n": 60,
+  "greedy": 0.55,
+  "cov": 0.35,
+  "prec": 0.8095238095238095,
+  "unparsed": 0.3037037037037037
+ },
+ "time_intervals": {
+  "n": 60,
+  "greedy": 0.25,
+  "cov": 0.05,
+  "prec": 1.0,
+  "unparsed": 0.5740740740740741
+ },
+ "letter_counting": {
+  "n": 60,
+  "greedy": 0.9333333333333333,
+  "cov": 1.0,
+  "prec": 0.9333333333333333,
+  "unparsed": 0.016666666666666666
+ },
+ "spell_backward": {
+  "n": 60,
+  "greedy": 0.5833333333333334,
+  "cov": 0.6166666666666667,
+  "prec": 1.0,
+  "unparsed": 0.1037037037037037
+ },
+ "word_sorting": {
+  "n": 60,
+  "greedy": 0.9166666666666666,
+  "cov": 0.9,
+  "prec": 0.9444444444444444,
+  "unparsed": 0.05
+ },
+ "family_relationships": {
+  "n": 60,
+  "greedy": 0.35,
+  "cov": 0.23333333333333334,
+  "prec": 0.7142857142857143,
+  "unparsed": 0.21296296296296297
+ },
+ "knights_knaves": {
+  "n": 60,
+  "greedy": 0.06666666666666667,
+  "cov": 0.0,
+  "prec": 0.0,
+  "unparsed": 0.37962962962962965
+ },
+ "syllogism": {
+  "n": 60,
+  "greedy": 0.7333333333333333,
+  "cov": 0.6833333333333333,
+  "prec": 0.7560975609756098,
+  "unparsed": 0.15925925925925927
+ },
+ "zebra_puzzles": {
+  "n": 60,
+  "greedy": 0.05,
+  "cov": 0.0,
+  "prec": 0.0,
+  "unparsed": 0.6333333333333333
+ },
+ "shortest_path": {
+  "n": 60,
+  "greedy": 0.3333333333333333,
+  "cov": 0.5333333333333333,
+  "prec": 0.4375,
+  "unparsed": 0.3277777777777778
+ },
+ "maze": {
+  "n": 60,
+  "greedy": 0.1,
+  "cov": 0.016666666666666666,
+  "prec": 0.0,
+  "unparsed": 0.5962962962962963
+ },
+ "count_primes": {
+  "n": 60,
+  "greedy": 1.0,
+  "cov": 1.0,
+  "prec": 1.0,
+  "unparsed": 0.0
+ },
+ "dice": {
+  "n": 60,
+  "greedy": 0.016666666666666666,
+  "cov": 0.0,
+  "prec": 0.0,
+  "unparsed": 0.2796296296296296
+ },
+ "rotate_matrix": {
+  "n": 60,
+  "greedy": 0.0,
+  "cov": 0.21666666666666667,
+  "prec": 0.0,
+  "unparsed": 0.05555555555555555
+ },
+ "leg_counting": {
+  "n": 60,
+  "greedy": 0.25,
+  "cov": 0.4166666666666667,
+  "prec": 0.64,
+  "unparsed": 0.05925925925925926
+ },
+ "simple_equations": {
+  "n": 60,
+  "greedy": 0.95,
+  "cov": 0.9833333333333333,
+  "prec": 1.0,
+  "unparsed": 0.13703703703703704
+ },
+ "polynomial_multiplication": {
+  "n": 60,
+  "greedy": 0.6,
+  "cov": 0.38333333333333336,
+  "prec": 0.9130434782608695,
+  "unparsed": 0.45925925925925926
+ },
+ "tower_of_hanoi": {
+  "n": 60,
+  "greedy": 0.0,
+  "cov": 0.6,
+  "prec": 0.0,
+  "unparsed": 0.005555555555555556
+ },
+ "game_of_life": {
+  "n": 60,
+  "greedy": 0.21666666666666667,
+  "cov": 0.05,
+  "prec": 1.0,
+  "unparsed": 0.18333333333333332
+ }
+}

@@ -131,6 +131,17 @@ def gen_pal(g, items, n, temp, lora_id=0):
     with ThreadPoolExecutor(16) as ex: runs = list(ex.map(lambda x: run_code(x, 10 if temp == 0 else 5), flat))
     return texts, nt, [runs[k * n:(k + 1) * n] for k in range(len(items))]
 
+RUN2 = os.environ.get("RUN2", "1") == "1"   # #102 rerun of the phases that OOMed in run 1
+
+def killgroup(p):
+    import signal
+    try: os.killpg(p.pid, signal.SIGKILL)
+    except Exception: pass
+
+def gpumem(gpu):
+    try: print("GPUMEM", subprocess.run(["nvidia-smi", "--query-gpu=index,memory.used", "--format=csv,noheader"], capture_output=True, text=True, timeout=30).stdout.replace("\n", " | "), flush=True)
+    except Exception: pass
+
 def write(path, rows):
     with gzip.open(path + ".tmp", "wt") as f:
         for r in rows: f.write(json.dumps(r) + "\n")
@@ -323,7 +334,7 @@ def main():
         except BaseException:
             import traceback; traceback.print_exc(); rc = 1
         sys.stdout.flush(); sys.stderr.flush(); os._exit(rc)
-    T0 = time.time(); LIMIT = float(os.environ.get("JOB_MIN", "230")) * 60
+    T0 = time.time(); LIMIT = float(os.environ.get("JOB_MIN", "135")) * 60
     if not FAKE:
         try:
             subprocess.run([sys.executable, "-m", "pip", "install", "-q", "reasoning-gym==0.1.19"], timeout=900, check=True)
@@ -331,9 +342,12 @@ def main():
             except ImportError: subprocess.run([sys.executable, "-m", "pip", "install", "-q", "vllm", "peft"], timeout=1200, check=True)
             try: import cutlass
             except Exception: subprocess.run([sys.executable, "-m", "pip", "install", "-q", "nvidia-cutlass-dsl"], timeout=600, check=False)
-            subprocess.run([sys.executable, "-c", "from vllm import LLM, SamplingParams; "
+            _ck = subprocess.Popen([sys.executable, "-c", "from vllm import LLM, SamplingParams; "
                             f"l=LLM('{a.big}', dtype='half', max_model_len=4096, gpu_memory_utilization=0.85, enable_lora=True, max_lora_rank=16, max_loras=1); "
-                            "print('VLLM_OK', l.generate(['2+2='], SamplingParams(max_tokens=8))[0].outputs[0].text)"], timeout=900, check=True)
+                            "print('VLLM_OK', l.generate(['2+2='], SamplingParams(max_tokens=8))[0].outputs[0].text)"], start_new_session=True)
+            try: _rc = _ck.wait(timeout=900)
+            finally: killgroup(_ck)
+            if _rc != 0: raise RuntimeError(f"vLLM check rc={_rc}")
         except Exception as e:
             print("ABORT: setup / vLLM check failed:", repr(e)[:300], flush=True); sys.stdout.flush(); os._exit(1)
     try:
@@ -350,34 +364,40 @@ def main():
         def run(ph, ex, gpu):
             e = dict(env); e["MASTER_PORT"] = str(29500 + gpu)
             if ngpu: e["CUDA_VISIBLE_DEVICES"] = str(gpu if ngpu >= 2 else 0)
-            p = subprocess.Popen(me + ["--phase", ph] + C + ex, env=e)
+            p = subprocess.Popen(me + ["--phase", ph] + C + ex, env=e, start_new_session=True)
             try: rc = p.wait(timeout=1500 if sm else max(600, LIMIT - (time.time() - T0)))
-            except subprocess.TimeoutExpired: p.kill(); rc = -9
+            except subprocess.TimeoutExpired: rc = -9
+            killgroup(p); gpumem(gpu)
             print(f"{'SMOKE ' if sm else ''}PHASE {ph} {' '.join(ex)[:60]} gpu{gpu} rc={rc} (total {(time.time()-T0)/60:.0f} min)", flush=True)
             if rc != 0 and not sm:   # one retry
-                p = subprocess.Popen(me + ["--phase", ph] + C + ex, env=e)
+                p = subprocess.Popen(me + ["--phase", ph] + C + ex, env=e, start_new_session=True)
                 try: rc = p.wait(timeout=max(600, LIMIT - (time.time() - T0)))
-                except subprocess.TimeoutExpired: p.kill(); rc = -9
+                except subprocess.TimeoutExpired: rc = -9
+                killgroup(p); gpumem(gpu)
                 print(f"RETRY PHASE {ph} rc={rc}", flush=True)
             return rc
         gen_done = threading.Event(); res = {}
+        RC = []
         def lane0():
-            res["gen"] = run("gen", ["--seed", str(a.seed)], 0); gen_done.set()
+            res["gen"] = run("gen", ["--seed", str(a.seed)], 0); gen_done.set(); RC.append(res["gen"])
             if res["gen"] != 0: return
+            if RUN2: RC.append(run("train", ["--name", "LF2", "--kind", "LF", "--train_seed", "10112"], 0)); return
             run("train", ["--name", "LF1", "--kind", "LF", "--train_seed", "10111"], 0)
             if sm or (time.time() - T0) < LIMIT - 85 * 60: run("train", ["--name", "VER", "--kind", "VER", "--train_seed", "10113"], 0)
             else: print("time guard: skipping VER", flush=True)
         def lane1():
             g1 = 1 if ngpu >= 2 else 0
             if ngpu < 2: gen_done.wait()   # single GPU: run sequentially after gen
-            run("evalbase", ["--tag", "s", "--seed", str(a.seed + 1)], g1)
-            run("evalbase", ["--tag", "b", "--model", a.big, "--seed", str(a.seed + 2)], g1)
+            RC.append(run("evalbase", ["--tag", "s", "--seed", str(a.seed + 1)], g1))
+            RC.append(run("evalbase", ["--tag", "b", "--model", a.big, "--seed", str(a.seed + 2)], g1))
+            if RUN2: return
             gen_done.wait()
             if res.get("gen") == 0: run("train", ["--name", "LF2", "--kind", "LF", "--train_seed", "10112"], g1)
         th = threading.Thread(target=lane0); th.start(); lane1(); th.join()
         if res.get("gen") != 0: return 1
-        run("evallora", ["--arms", "LF1,LF2,VER", "--seed", str(a.seed + 3)], 0)
-        return 0
+        RC.append(run("evallora", ["--arms", "LF2" if RUN2 else "LF1,LF2,VER", "--seed", str(a.seed + 3)], 0))
+        print("phase rcs", RC, flush=True)
+        return 0 if all(r == 0 for r in RC) else 1   # any failed smoke phase stops the job (run 1 ran on after GPU1 smoke OOM)
 
     if flow(True) != 0: print("smoke failed; stopping before the full run"); sys.stdout.flush(); os._exit(1)
     if os.environ.get("SMOKE_ONLY"): print("SMOKE_ONLY done"); sys.stdout.flush(); os._exit(0)

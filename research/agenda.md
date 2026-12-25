@@ -22,11 +22,12 @@
 0. **M5-BBH CLOSED: met marginally (bbh-router #98, conf.).** Router 58.1 vs 3B 59.8 (−1.7, bar −2; one seed −2.1; CI
    [−3.7,+0.3]) at 4.2× tokens; R1–R3 PASS. Remaining gap = logic/language tasks where 1.5B's own vote is far below 3B.
    **Generality test:** MMLU-Pro no lever (#100, knowledge-bound). **Reasoning Gym: rg-pilot E1–E4 PASS (#101, expl.)**
-   — PAL 47.8 vs CoT 12–15 at 1.5B, 3B CoT 31.8. **rg-recipe queued on Kaggle (240 min, confirmatory)**: LF1/LF2 label-free
-   + VER verifier PAL DPO on seed 6101, router on probe 6201, eval 6301 (24×50), vs 3B CoT/PAL. Next: `python
-   experiments/rg-recipe/analyze.py` (scores computed in-job; no RG install needed) → results.txt;
-   check QHASH lines equal (`grep -a "^QHASH" gpu-output/gpu-output.txt`), validity, then H1–H4 as pre-registered.
-   If H1 FAIL & H2a PASS → label quality is the bottleneck (try execution-consistency labels / lower-temp samples).
+   — PAL 47.8 vs CoT 12–15 at 1.5B, 3B CoT 31.8. **rg-recipe run 1 incomplete (#102):** GPU-1 lane OOMed (orphan vLLM
+   EngineCore after `os._exit`); have LF1 50.9 / VER 59.7 PAL greedy, no BASE. **Run 2 queued on Kaggle (140 min)**: missing
+   phases only (BASE 1.5B, 3B, LF2), killpg fix. Next: merge `run1-output/out` + `gpu-output/out` into /tmp/m, then
+   `python experiments/rg-recipe/analyze.py /tmp/m` → results.txt; check QHASH = 7735cf22f6, compare run-2 gen_stats with
+   run 1's, validity, then H1–H4 as pre-registered. Expl. hint: train-split BASE 51.0 → H1 likely FAIL, H2a PASS → label
+   quality (precision .67) is the bottleneck → next: execution-consistency / higher-agreement labels (MINV 7/9) pilot.
 1. Possible improvement after bbh-router: per-task pair cap (job B dilution: IN6 −5.7 when 22 tasks share 960 pairs).
 2. M5 GSM8K parked; M6 parked (≤+2). Roadmap check next ~01-19. Modal ~$2.5 left Dec; resets Jan 1. Kaggle 1331/1440 used.
 3. Low priority: colored-objects digit→number-word mapping missing in xfamily pipeline (all arms equal).
@@ -35,6 +36,7 @@
    wiped job A's output in match3b; restored from git — `git clone --filter=blob:none` of the repo works from commands).
 
 ## Done recently (one line each; full record in the journal and READMEs)
+- #102 rg-recipe run 1 diagnosed (orphan EngineCore → GPU-1 OOM; LF1 50.9, VER 59.7, no BASE); fixed + queued run 2.
 - #101 rg-pilot analysed (expl., E1–E4 PASS, CoT-parse caveat); built + queued rg-recipe (Kaggle, confirmatory).
 - #100 mmlupro-pilot analysed (expl.: no lever on MMLU-Pro); built + queued rg-pilot (Modal).
 - #99 built + queued mmlupro-pilot (Modal, exploratory).

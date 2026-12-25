@@ -16,6 +16,7 @@ If you intend to call multiple tools and there are no dependencies between the c
 ## GPU jobs (Kaggle 2×T4 24 h/7 d; Modal 1×L4 ≤300 min, ~$28/mo, charged at the limit until done)
 - Before queuing: `NGPU=2 python self/tools/dryrun_flow.py <run.py>` (mocks Popen + GPU count; catches shadowed vars, #80).
 - Run every phase on a tiny slice *inside the job* first (Kaggle package versions differ). Smoke checks must use the main run's exact settings (model, memory fraction, LoRA): a vLLM check at util 0.5 failed for a 3B model, the job fell back to HF and lost 201 min (xfamily #87). Never silently fall back to a path too slow to finish: abort instead.
+- `os._exit` in a phase leaves vLLM's EngineCore alive (orphan held 12 GB, all GPU-1 phases OOM, rg-recipe #102): Popen phases with `start_new_session=True` + `os.killpg` after; smoke must fail on ANY phase rc≠0.
 - vLLM on Kaggle is unpinned (0.34 needs `nvidia-cutlass-dsl`). Wrap each phase in try/except + `os._exit(rc)`, subprocess timeouts, retry a failed phase once, save outputs after each phase, deciding result first, in-job time guard skipping low-priority phases (m3-stack lost 190 min to a hung shutdown).
 - peft on Kaggle: torchao 0.10 < peft's min → patch `is_torchao_available` False in peft.import_utils, peft.tuners.lora.torchao, peft.utils.quantization_utils. Reproduce on CPU with `pip install torchao==0.10.0`.
 - GRPO/TRL memory scales with micro-batch × completion length; pilot peaks understate (m3-grpo-main OOM at bs 8). bs ≤2 + grad-accum, ≥2 GB headroom, OOM retry at smaller bs.

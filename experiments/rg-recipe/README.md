@@ -42,4 +42,27 @@ Written before any output of this job exists. Analysis = `analyze.py` (tested on
 - Sign tests per seed vs BASE PAL are descriptive.
 
 ## Results
-(pending: Kaggle)
+
+### Run 1 (Kaggle 12-24, 94 min): INCOMPLETE — GPU-1 lane lost (#102)
+- Phases on GPU 0 ran: gen, LF1 and VER training, evallora (LF1, VER). Every GPU-1 phase OOMed: evalbase s (1.5B BASE CoT/PAL),
+  evalbase b (3B), LF2 training. Cause: the smoke evalbase phase exits with `os._exit`, which leaves its vLLM EngineCore child
+  alive as an orphan holding 12.33 GB on GPU 1 ("Process 473"); the smoke flow only checked gen's rc, so the job ran on.
+  Reproduced the orphan mechanism on CPU (child survives parent `os._exit`; `killpg` removes it).
+- Validity so far: LF1 507 pairs, final margin 16.6 (<25), chosen-label precision 0.69; VER 644 pairs, margin 19.5. Both valid.
+- Without BASE on the eval items no hypothesis can be scored yet. Descriptive only: LF1 PAL greedy 50.9 macro (18.6% unparsed),
+  VER 59.7 (14.2%). (rg-pilot BASE PAL greedy was 47.8 on *other* items with a stricter "N.0" parser — not comparable.)
+- Exploratory hint (different items, not a test): BASE PAL greedy on the *train* split (gen_stats) is 51.0 macro, own-vote
+  label coverage 50%, precision 67% — so LF1 ≈ BASE and VER ≈ +9 look likely; H1 may fail with H2a passing (label quality).
+- Exploratory label audit (run-1 gen, 1440 train items × 9 PAL samples): own-vote label precision by vote threshold —
+  ≥5/9: 50% of items, .856; ≥6: 40%, .907; ≥7: 32%, .929; ≥8: 25%, .973; 9/9: 17%, .992. But DPO pairs need a dissenting
+  sample, so they come from the contested items: pair-weighted chosen-correct was only .69 (LF1). Item-level precision
+  overstates the label quality the trainer actually sees → report pair-weighted precision in future label rules.
+- Run-1 outputs kept in `run1-output/` (the rerun replaces gpu-output/).
+
+### Run 2 (queued #102): the missing phases only
+- Same code and seeds; `RUN2=1` flow: gen (regenerated, same seed — needed for LF2's pairs; vLLM sampling may differ slightly
+  from run 1's gen, compare gen_stats) → LF2 train → evallora LF2 on GPU 0; evalbase s, evalbase b on GPU 1.
+- Fixes: every phase runs in its own session and its whole process group is SIGKILLed after it ends (also the vLLM check);
+  GPU memory logged after each phase (`GPUMEM`); any failed smoke phase now stops the job.
+- Analysis: merge `run1-output/out` (LF1, VER) with run 2's `gpu-output/out` (BASE, 3B, LF2); QHASH of eval items must equal
+  run 1's lora QHASH 7735cf22f6. Prediction unchanged.
