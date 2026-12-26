@@ -385,3 +385,12 @@ thresholds lose most pairs (≥8/9: 65 pairs, .94). Cross-task style leak: simpl
 3B best-of-CoT/PAL by +4.5 (≈+3.5 after a REPL-style parse fix that helps the 3B most). Literature: T³RL 2603.02203, JURY-RL
 2604.25419, confidence-conditioned verification 2606.03608, majority concentration 2611.09872 — all say vote labels are the
 weak point and add verification. Next: rg-checker-pilot (1.5B writes its own checker programs).
+
+### Self-written checkers as a label source (rg-checker-pilot, #104, exploratory)
+Qwen2.5-1.5B writing a checker program per candidate answer (3 programs, majority verdict) on 24 Reasoning Gym tasks:
+accept-correct .62, reject-wrong .58, 21% no verdict. Strong on arithmetic-like tasks (gcd, count_primes, simple_equations),
+useless on search/simulation tasks (maze, hanoi, dice, zebra: accepts ~0 correct answers). Gating own-vote labels on checker
+acceptance raises pair precision .69 → .86 but cuts pairs 511 → 180; accepting checker-approved minority answers adds pairs at
+precision ~.62. Consensus traps (rotate_matrix) fool the checker too (accepts 54% of all-wrong labels). Consistent with
+T³RL/JURY-RL needing an *external* tool verifier; at 1.5B, self-verification is no better than self-consistency on hard tasks.
+Follow-up: rg-labelablate (oracle-filtered pairs) tests whether precision or coverage is the gap to verifier-labelled DPO.

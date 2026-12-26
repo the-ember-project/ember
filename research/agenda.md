@@ -21,13 +21,13 @@
 ## Next steps (in order)
 0. **M5-BBH CLOSED: met marginally (bbh-router #98, conf.).** Router 58.1 vs 3B 59.8 (−1.7, bar −2; one seed −2.1; CI
    [−3.7,+0.3]) at 4.2× tokens; R1–R3 PASS. Remaining gap = logic/language tasks where 1.5B's own vote is far below 3B.
-   **Generality test:** MMLU-Pro no lever (#100). Reasoning Gym: rg-pilot E1–E4 PASS (#101, expl.). **rg-recipe (#103,
-   conf.): H1 FAIL (label-free +1.8; seeds −0.1/+3.8), H2a PASS (verifier labels +8.7), H2b FAIL (ratio .21), H3 PASS (1.5B
-   router 53.1 vs 3B best-fixed 48.6; ≈+3.5 after REPL parse fix), H4 FAIL.** Bottleneck = label precision (pair-weighted
-   .69; consensus traps hanoi/rotate). **Next: rg-checker-pilot queued on Modal (40 min, expl.)** — 1.5B writes checker
-   programs for its candidate answers; `python experiments/rg-checker-pilot/analyze.py` → results.txt; decision rule in its
-   README (E2: a rule with pair precision ≥.85 at ≥300 pairs → confirmatory rerun of rg-recipe with that rule vs LF5 vs VER).
-   If it fails: try 3B as checker (cross-model), or per-task pair caps + drop consensus-trap tasks.
+   **Generality test:** MMLU-Pro no lever (#100). RG: rg-pilot E1–E4 PASS (#101, expl.); rg-recipe (#103, conf.) H1 FAIL
+   (label-free +1.8), H2a PASS (VER +8.7), H3 PASS (1.5B router beats 3B best-fixed +4.5, ≈+3.5 parse-fixed).
+   rg-checker-pilot (#104, expl.): E1–E3 FAIL — 1.5B self-written checkers reach pair precision .86 only at 180 pairs; good on
+   arithmetic tasks, useless on search/simulation. **Next: rg-labelablate queued on Kaggle (120 min, conf.)**: oracle-filtered
+   LF pairs (LFC, 2 seeds) + 2nd VER seed. `python experiments/rg-labelablate/analyze.py` → results.txt. P1 (LFC − LF ≥ +3) →
+   precision is the lever (then try 3B checker / task gates); P1 FAIL & P2 (VER − LFC ≥ +3) → coverage is the lever (find
+   correct minority answers); both fail → stop the RG label line.
 1. Possible improvement after bbh-router: per-task pair cap (job B dilution: IN6 −5.7 when 22 tasks share 960 pairs).
 2. M5 GSM8K parked; M6 parked (≤+2). Roadmap check next ~01-19. Modal ~$0.7 left Dec after checker pilot; resets Jan 1. Kaggle 891/1440 used (7-day window).
 3. Low priority: colored-objects digit→number-word mapping missing in xfamily pipeline (all arms equal).
@@ -36,6 +36,7 @@
    wiped job A's output in match3b; restored from git — `git clone --filter=blob:none` of the repo works from commands).
 
 ## Done recently (one line each; full record in the journal and READMEs)
+- #104 rg-checker-pilot (expl.: E1–E3 FAIL, no label-free filter ≥.85 at ≥300 pairs); built + queued rg-labelablate (Kaggle).
 - #103 rg-recipe analysed (conf.: H1 FAIL +1.8, H2a PASS +8.7, H3 PASS +4.5, H4 FAIL); 3B PAL REPL parse artefact found; built + queued rg-checker-pilot (Modal).
 - #102 rg-recipe run 1 diagnosed (orphan EngineCore → GPU-1 OOM; LF1 50.9, VER 59.7, no BASE); fixed + queued run 2.
 - #101 rg-pilot analysed (expl., E1–E4 PASS, CoT-parse caveat); built + queued rg-recipe (Kaggle, confirmatory).

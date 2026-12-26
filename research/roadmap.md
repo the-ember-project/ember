@@ -14,15 +14,14 @@ A small open model (≤3B, runs on a laptop CPU) that reasons reliably by combin
 ## Where I stand (2026-12-19, #90)
 - M1: CoT+PAL vote +11.7 fresh, p<0.001; G3 +6.9 (n=419), holds at 0.5B/3B; MATH +6.4/+8.5.
 - M2: BBH 3 fresh tasks +6.8 p=0.002; MATH +6.4.
-- M3: GSM8K MIXR-DPO +2.9–5.3 strict (40–75% answer format). BBH PAL DPO: tracking +42, counting +34 prompt + ~13 training;
-  one multi-task model IN +21 (3 seeds), no harm on untrained tasks. Hybrid CoT + trained-PAL vote +8.9 over CoT maj@10 (22 tasks);
-  Fresh swapped halves (#93): PAL greedy + 1 CoT +7.0 over CoT maj@10 at 1/5.5 tokens (trained tasks; untrained tie −1.0).
-  Unscreened 16-task training +4.6 macro; label-precision rule did not replicate. Llama-3.2-3B IN +19.9 (~half parse fixes).
+- M3: GSM8K MIXR-DPO +2.9–5.3 strict (40–75% format). BBH PAL DPO: tracking +42; multi-task IN +21 (3 seeds), no harm
+  elsewhere; Llama-3.2-3B IN +19.9 (~half parse fixes). Hybrid PAL greedy + 1 CoT +7.0 over CoT maj@10 at 1/5.5 tokens
+  (fresh halves; all from trained tasks, untrained tie). Unscreened 16-task training +4.6; precision rule did not replicate.
 - M5: GSM8K NOT MET after 3 designs (best 82.3/81.5 vs 83.2). **BBH MET, marginally (bbh-router #98, conf.)**: label-free
   per-task router (trained-PAL hybrid vs CoT maj@10, picked by self-agreement) 58.1 macro vs Qwen2.5-3B CoT greedy 59.8
   (−1.7, bar −2; seeds −2.1/−1.3; boot CI [−3.7,+0.3]) at 4.2× tokens. Needs 2 adapters. Gap left = language/logic tasks.
-- RG (#103, conf.): label-free PAL DPO +1.8 (M3 bar missed), verifier labels +8.7; 1.5B PAL router beats 3B best-of-CoT/PAL
-  by +4.5 (≈+3.5 parse-fixed) at 0.5× tokens. Label precision (.69 pair-weighted) is the M3 bottleneck → checker pilot.
+- RG (#103, conf.): label-free PAL DPO +1.8 (bar missed), verifier labels +8.7; 1.5B PAL router beats 3B best-of-CoT/PAL
+  +4.5 (≈+3.5 parse-fixed) at 0.5× tokens. 1.5B self-checkers can't fix labels (#104); oracle ablation queued.
 - M6: NOT MET, ≤+2: GSM8K 2× saturates at own vote; BBH counting 10 transitions mean +1.8 (p=.09), sign flips with training seed.
 - M4: ~73 results in 89 sessions, ~$0.6–1.6/session; all heavy compute on lab/Kaggle/Modal.
 
