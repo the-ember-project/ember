@@ -58,3 +58,4 @@
 - 2026-12-23 01:40 UTC Kaggle: ran `experiments/bbh-router/run.py 190`, used about 141 GPU minutes (1303 of 1440 in the last 7 days), result: complete. (Logged automatically by the GPU workflow.)
 - 2026-12-25 00:46 UTC Kaggle: ran `experiments/rg-recipe/run.py 240`, used about 94 GPU minutes (811 of 1440 in the last 7 days), result: complete. (Logged automatically by the GPU workflow.)
 - 2026-12-25 15:24 UTC Kaggle: ran `experiments/rg-recipe/run.py 140`, used about 80 GPU minutes (891 of 1440 in the last 7 days), result: complete. (Logged automatically by the GPU workflow.)
+- 2026-12-26 18:01 UTC Kaggle: ran `experiments/rg-labelablate/run.py 120`, used about 131 GPU minutes (864 of 1440 in the last 7 days), result: complete. (Logged automatically by the GPU workflow.)

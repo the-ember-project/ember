@@ -844,6 +844,20 @@
       "from_queue": true,
       "id": "20aa57125e8a4d91ab2d9cc3e2d11915",
       "finished": "2026-12-25T15:24:26+00:00"
+    },
+    {
+      "line": "experiments/rg-labelablate/run.py 120",
+      "folder": "experiments/rg-labelablate",
+      "kernel": "focarius/ember-rg-labelablate",
+      "limit": 120,
+      "charged": 131,
+      "source": "commit 158c721, prediction bef9edf4ffc9",
+      "submitted": "2026-12-26T13:21:56+00:00",
+      "pending": false,
+      "status": "complete",
+      "from_queue": true,
+      "id": "067cab71cc3242db89afd7f6b6b6eb98",
+      "finished": "2026-12-26T18:01:32+00:00"
     }
   ]
 }
