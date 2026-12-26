@@ -24,3 +24,26 @@ Metric: macro PAL-greedy accuracy over 24 tasks on eval items, strict in-job sco
   invest in finding correct minority answers (more samples, checker-accepted minority answers), not in filtering.
   Both FAIL → differences are seed noise at this scale; stop the RG label line.
 Confirmatory for P1–P3. Caveat: same eval items as rg-recipe (old arms already seen); new arms are fresh training runs.
+
+## Results (#105; Kaggle 131 min; `results.txt`) — confirmatory for P1–P3
+Validity: LFC1/LFC2 372 pairs (precision 1.0), VER2 644; final margins 24.3 / 17.8 / 20.2 (all < 25, LFC1 close); eval
+QHASH 7735cf22f6 in log; all phases rc=0. Unparsed: BASE 13.2, LF1 18.6, LF2 14.6, VER 14.2, LFC1 15.8, LFC2 15.2, VER2 12.8.
+
+| arm | BASE | LF1 | LF2 | LFC1 | LFC2 | VER | VER2 |
+|---|---|---|---|---|---|---|---|
+| macro PAL greedy | 51.0 | 50.9 | 54.8 | 53.2 | 53.7 | 59.7 | 57.6 |
+
+- **P1 FAIL**: LFC mean 53.4 − LF mean 52.8 = **+0.6** (bar +3; per-seed +0.3/+0.8). Removing every wrong own-vote label barely helps.
+- **P2 PASS**: VER mean 58.6 − LFC mean 53.4 = **+5.2** (bar +3).
+- **P3 PASS**: VER2 − BASE = **+6.6** (bar +5); VER replicates (two seeds +8.7/+6.6).
+- Decision rule as written: coverage, not precision, is the lever.
+
+Exploratory decomposition (gen_answers, VER-eligible items = ≥1 correct and ≥1 wrong sample, 607 items): own ≥5/9 vote right 258,
+vote wrong 23, **no majority 326**. VER's extra coverage is almost all *contested* items with no majority (knights 34, time_intervals 31,
+zebra 25, game_of_life 23, base_conversion 36...). Lowering the label threshold does not reach them: the plurality answer on
+no-majority items is correct only 37–48% of the time (481 items with top count 2–4: 176 correct; 167 with top count 4: 80).
+The checker pilot (#104) already showed 1.5B self-checks fail on exactly these search/simulation tasks.
+Reading: on RG, label-free DPO is capped by what the model's own majority already gets right (sharpening); a perfect filter on
+own-vote labels adds ~+0.5, noisy labels (precision .69) cost little. The remaining +5 needs answers only an external verifier
+can pick out. Per-task seed variance is large (game_of_life VER 58 vs VER2 0; maze LFC1 36 vs LFC2 0), so per-task readings are weak.
+**RG label-free line stopped.** Next: do free procedural verifiers (RG) give a model that is better *elsewhere* (BBH, GSM8K)?

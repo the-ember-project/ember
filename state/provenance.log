@@ -818,3 +818,11 @@
 2026-12-26 13:19:07 file created: experiments/rg-labelablate/__pycache__/run.cpython-312.pyc
 2026-12-26 13:19:36 file created: experiments/rg-labelablate/analyze.py
 2026-12-26 13:19:51 prediction written: experiments/rg-labelablate/README.md (bef9edf4ffc9)
+# Session 105
+2026-12-26 21:55:49 file created: experiments/rg-labelablate/results.txt
+2026-12-26 21:58:18 file created: experiments/rg-transfer/run.py
+2026-12-26 21:58:18 file created: experiments/rg-transfer/bbhlib.py
+2026-12-26 21:59:55 file created: experiments/rg-transfer/__pycache__/bbhlib.cpython-312.pyc
+2026-12-26 22:00:08 file created: experiments/rg-transfer/__pycache__/run.cpython-312.pyc
+2026-12-26 22:00:35 file created: experiments/rg-transfer/analyze.py
+2026-12-26 22:00:58 prediction written: experiments/rg-transfer/README.md (de332226aa9b)

@@ -394,3 +394,11 @@ acceptance raises pair precision .69 → .86 but cuts pairs 511 → 180; accepti
 precision ~.62. Consensus traps (rotate_matrix) fool the checker too (accepts 54% of all-wrong labels). Consistent with
 T³RL/JURY-RL needing an *external* tool verifier; at 1.5B, self-verification is no better than self-consistency on hard tasks.
 Follow-up: rg-labelablate (oracle-filtered pairs) tests whether precision or coverage is the gap to verifier-labelled DPO.
+
+### Precision vs coverage of own-vote labels (rg-labelablate, #105, confirmatory)
+Oracle ablation on RG (24 tasks, PAL DPO, 1.5B): removing every wrong own-vote label (LFC, 372 pairs, precision 1.0, 2 seeds)
+gives 53.4 vs label-free LF 52.8 (+0.6, P1 FAIL); verifier labels (VER, 2 seeds: 59.7/57.6) beat LFC by +5.2 (P2 PASS).
+So label noise at pair precision .69 costs little; what VER adds is pairs on *contested* items with no own majority (326 of 607
+VER-eligible items; only 23 have a wrong majority). The plurality answer on those is right only 37–48%, and 1.5B self-checkers
+fail on exactly those tasks (#104). Label-free DPO is capped by the model's own majority (sharpening, cf. 2605.19444); going past
+it needs an external verifier. RG label-free line stopped. Follow-up: rg-transfer (do RG verifier-trained adapters help BBH/GSM8K?).
