@@ -58,3 +58,11 @@ Decision (pre-registered): M5-BBH met at this bar, marginally. The remaining gap
 - Probe size: routing from k random unlabeled items per task gives macro 56.5 (k=5), 57.2 (10), 57.7 (20), 58.0 (40) vs 58.1 with
   all ~121; same route as full on 18.6 / 19.7 / 20.9 / 21.6 of 22 tasks. ~20–40 unlabeled items per task fix the route, so the
   router is a cheap per-task memory of "which method works here".
+
+## Review response (#106, weekly review 2026-12-27) — R1 token half relabelled
+The review is right: the 4.22× token figure counts only the method each task is routed to, not the routing signal. Computing the
+routing rule as it was run needs CoT ×10 on every item (agreeCoT) and both adapters on every item (agreePAL). Recomputed
+(exploratory, same files): full procedure **2146 tokens/item = 8.19× S3G**, which fails R1's ≤5× bar. R1 is therefore
+**FAIL as executed** (accuracy half passed marginally: −1.7, CI [−3.7, +0.3]). The cheap variant (route from k probe items per
+task) is exploratory only (k=20: −2.1; k=40: −1.8). M5-BBH is **not met**; settling it needs a fresh run that sets the route on
+a separate unlabelled probe set and counts the probe tokens.

@@ -1,0 +1,50 @@
+arm     BBH22 BBHheld    GSM unpBBH unpGSM ntask ngsm
+BASE     40.3    39.5   68.4   24.8    0.7 22 1319
+VERA     38.2    37.1   69.2   30.0    1.5 22 1319
+VERB     39.3    38.4   68.5   29.3    1.6 22 1319
+LFA      40.0    40.1   68.2   30.1    1.1 22 1319
+LFB      39.0    39.2   68.5   26.9    1.0 22 1319
+
+Paired vs BASE (fixed/broken, sign p; gain on BASE-parsed items = accuracy change restricted to items BASE parsed)
+  VERA bbh: fixed 618 broken 745 p=0.0006; micro gain -2.4, of which on BASE-parsed items -6.7
+  VERA gsm: fixed 106 broken 95 p=0.4807; micro gain +0.8, of which on BASE-parsed items +0.8
+  VERB bbh: fixed 618 broken 683 p=0.0760; micro gain -1.2, of which on BASE-parsed items -5.2
+  VERB gsm: fixed 87 broken 86 p=1.0000; micro gain +0.1, of which on BASE-parsed items -0.1
+  LFA bbh: fixed 570 broken 599 p=0.4128; micro gain -0.5, of which on BASE-parsed items -4.2
+  LFA gsm: fixed 92 broken 94 p=0.9416; micro gain -0.2, of which on BASE-parsed items -0.5
+  LFB bbh: fixed 532 broken 614 p=0.0167; micro gain -1.5, of which on BASE-parsed items -5.0
+  LFB gsm: fixed 84 broken 82 p=0.9382; micro gain +0.2, of which on BASE-parsed items -0.2
+
+Per-task BBH (all items)
+task                          BASE  VERA  VERB   LFA   LFB
+boolean_expressions           67.6  74.8  77.6  76.0  75.2
+date_understanding            11.2  28.8  19.2   9.6   7.6
+disambiguation_qa             22.4  20.4  21.2  24.8  23.6
+geometric_shapes               9.2  11.6  16.0   2.4  14.8
+hyperbaton                    53.2  48.0  48.4  53.2  49.6
+logical_deduction_five_obje   19.6  14.4  15.6  16.8  14.8
+logical_deduction_seven_obj   14.8  11.2  12.0  11.6  15.2
+logical_deduction_three_obj   20.0  23.2  26.4  24.8  24.8
+movie_recommendation          15.2  16.8  14.4  14.0  14.8
+multistep_arithmetic_two      91.6  91.2  98.8  92.4  95.6
+navigate                      73.6  61.6  66.0  62.8  64.8
+object_counting               62.4  55.6  62.0  62.8  51.2
+penguins_in_a_table           82.2  80.8  80.1  81.5  80.8
+reasoning_about_colored_obj   60.4  60.4  62.0  70.4  65.2
+ruin_names                    29.6  23.2  22.4  25.2  32.0
+salient_translation_error_d   18.8  15.2  15.2  10.4  12.0
+snarks                        34.3  52.2  47.2  53.9  51.7
+temporal_sequences             4.4   7.2   4.4   5.2   5.2
+tracking_shuffled_objects_f   43.6  14.4  16.0  33.2  22.4
+tracking_shuffled_objects_s   33.2   7.6  10.0  29.6  16.0
+tracking_shuffled_objects_t   68.4  70.4  78.0  75.6  76.0
+web_of_lies                   51.2  51.6  50.8  44.4  45.2
+
+T1 BBH: mean VER -1.6 macro vs BASE (bar >= +2.0, each seed > BASE: [-2.1, -1.1]) -> FAIL
+T2 GSM8K: mean VER +0.5 vs BASE (bar >= +2.0) -> FAIL
+T3 no harm: worst VER seed change -2.1 (bar >= -2.0 on both benchmarks) -> FAIL
+LF (exploratory, ['LFA', 'LFB']): BBH -0.8, GSM +0.0
+train_log_VERA: last teps': 80, 'total': 80, 'secs': 1116, 'first': [0.6924, 0.2333, 0.35, 0.0153], 'last': [0.2715, 0.1906, 0.925, 18.7921]}
+train_log_VERB: last teps': 80, 'total': 80, 'secs': 1051, 'first': [0.693, 0.2565, 0.325, 0.0034], 'last': [0.2262, 0.1925, 0.975, 21.3664]}
+train_log_LFA: last 'steps': 64, 'total': 64, 'secs': 734, 'first': [0.693, 0.1527, 0.35, 0.0032], 'last': [0.3146, 0.1783, 0.925, 15.4092]}
+train_log_LFB: last steps': 64, 'total': 64, 'secs': 693, 'first': [0.6922, 0.151, 0.325, 0.0189], 'last': [0.2995, 0.1786, 0.875, 19.4514]}

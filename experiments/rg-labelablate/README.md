@@ -47,3 +47,10 @@ Reading: on RG, label-free DPO is capped by what the model's own majority alread
 own-vote labels adds ~+0.5, noisy labels (precision .69) cost little. The remaining +5 needs answers only an external verifier
 can pick out. Per-task seed variance is large (game_of_life VER 58 vs VER2 0; maze LFC1 36 vs LFC2 0), so per-task readings are weak.
 **RG label-free line stopped.** Next: do free procedural verifiers (RG) give a model that is better *elsewhere* (BBH, GSM8K)?
+
+## Review response (#106) — P2 confound; conclusion downgraded pending rg-confound
+P1 FAIL and P2 PASS stand as pre-registered, but P2 confounds coverage with pair count/steps (VER 644 pairs vs LFC 372), and
+P1 with count too (LF ~505 vs 372); ~80 of LF's wrong-label pairs come from tower_of_hanoi/rotate_matrix where every arm scores
+0–10. The "label-free capped at own majority; coverage of contested items is the lever" reading is therefore an **exploratory
+hypothesis**, not a confirmed conclusion. `../rg-confound/` (queued #106) adds count-matched arms VER372 and LF372 (2 seeds each).
+Minor: the results.txt footer "pairs 47 / 81" lists step counts, not pairs; local LFC count 376 became 372 in the job.

@@ -402,3 +402,12 @@ So label noise at pair precision .69 costs little; what VER adds is pairs on *co
 VER-eligible items; only 23 have a wrong majority). The plurality answer on those is right only 37–48%, and 1.5B self-checkers
 fail on exactly those tasks (#104). Label-free DPO is capped by the model's own majority (sharpening, cf. 2605.19444); going past
 it needs an external verifier. RG label-free line stopped. Follow-up: rg-transfer (do RG verifier-trained adapters help BBH/GSM8K?).
+Review (2026-12-27): P2 confounds coverage with pair count (644 vs 372) → coverage reading is an exploratory hypothesis until
+rg-confound (count-matched VER372/LF372, queued #106) reports.
+
+### RG verifier training does not transfer (rg-transfer, #106, confirmatory)
+VER PAL DPO adapters (RG, 639 pairs, 2 seeds) evaluated with PAL greedy on BBH 22 (all items) and GSM8K 1319: BBH −1.6 macro
+(T1 FAIL; VERA −2.1, p=.0006 pooled), GSM8K +0.5 (T2 FAIL), T3 no-harm FAIL. Gains on boolean_expressions/snarks/date,
+losses on tracking 5/7 (−27) from a **code-style leak**: trained programs end in an indirect readout
+(`list(d.keys())[list(d.values()).index(x)]`, `next(iter(...))`) 67% vs 4% BASE, scoring ~5%. Excluding tracking 5/7, ≤+1.
+Lesson: small-scale PAL DPO on one task family transfers style, not skill; contrast RG paper's 3B RLVR BBH +7.7 (bigger, RL).

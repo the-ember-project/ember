@@ -1,0 +1,5 @@
+BASE: tracking5/7 indirect-readout share 0.04 acc 0.05 | direct acc 0.40 | BBH macro w/o tracking5/7 (20 tasks) 40.5
+VERA: tracking5/7 indirect-readout share 0.67 acc 0.05 | direct acc 0.24 | BBH macro w/o tracking5/7 (20 tasks) 40.9
+VERB: tracking5/7 indirect-readout share 0.68 acc 0.06 | direct acc 0.27 | BBH macro w/o tracking5/7 (20 tasks) 41.9
+LFA: tracking5/7 indirect-readout share 0.07 acc 0.06 | direct acc 0.33 | BBH macro w/o tracking5/7 (20 tasks) 40.9
+LFB: tracking5/7 indirect-readout share 0.46 acc 0.04 | direct acc 0.32 | BBH macro w/o tracking5/7 (20 tasks) 41.0

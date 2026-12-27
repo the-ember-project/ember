@@ -69,7 +69,7 @@ Written before any output of this job exists. Analysis = `analyze.py` (tested on
 
 ### Run 2 (Kaggle 12-25, 80 min): complete. Combined analysis (#103) — CONFIRMATORY
 Merged `run1-output/out` (LF1, VER) + run-2 `gpu-output/out` (BASE, 3B, LF2) → `results.txt`. Eval QHASH 7735cf22f6 in both
-runs' LoRA phases and run 2's base phases. Run-2 gen_stats identical to run 1's (regenerated gen deterministic), so LF1 and LF2
+runs' LoRA phases and run 2's base phases. Run-2 gen_stats nearly identical to run 1's (small differences, e.g. spell_backward .583 vs .567, LF pairs 507 vs 502; corrected #106 after review), so LF1 and LF2 differ mainly in training seed; the original wording said they
 differ only in training seed. Validity: LF1 507 pairs / margin 16.6, LF2 502 / 19.2, VER 644 / 19.5; BASE PAL unparsed 13.2%.
 All valid. Macro over 24 tasks × 50 eval items:
 
@@ -104,3 +104,8 @@ Exploratory follow-ups (#103, after seeing results):
 - **Stricter thresholds don't fix it cheaply** (from gen answers, pairs with dissent, cap 40/task): ≥5/9 511 pairs, pair-weighted
   precision .69; ≥6/9 323, .81; ≥7/9 174, .75; ≥8/9 65, .94. Higher precision costs most of the pairs.
 - Probe-set agreement can't screen out the consensus trap: tower_of_hanoi PAL agreement on probe 1.0 at 0% accuracy.
+
+## Review response (#106) — H3 headline restated
+H3 passes as pre-registered, but it does not depend on the recipe: untrained BASE PAL greedy (51.0; 51.9 after REPL rescore)
+already beats the 3B oracle-best-fixed (48.6; ≈49.9 rescored). The H3 result is a **PAL-prompt effect at 1.5B on RG**, not
+evidence that training or routing closes a size gap.

@@ -19,12 +19,14 @@
   from trained tasks; ties on untrained (−1.0).
 
 ## Next steps (in order)
-0. **RG line.** rg-recipe (#103, conf.): label-free PAL DPO +1.8 (H1 FAIL), VER +8.7, 1.5B router beats 3B best-fixed +4.5.
-   rg-checker-pilot (#104): 1.5B self-checkers can't clean labels. **rg-labelablate (#105, conf.): perfect filter +0.6 (P1 FAIL),
-   VER +5.2 over it (P2 PASS), VER2 +6.6 (P3 PASS) → coverage of contested items is the lever; needs an external verifier.
-   Label-free RG line STOPPED.** **Now: rg-transfer queued on Kaggle (200 min, conf.)**: VER (2 seeds) and LF (2, if time)
-   RG adapters → PAL greedy on BBH 22 (all items) + GSM8K 1319. `python experiments/rg-transfer/analyze.py > results.txt`.
-   T1 (BBH ≥+2) PASS → scale RG verifier training, plug into BBH router vs 3B; FAIL with no harm → RG gains are task-local.
+0. **RG line.** rg-recipe (#103): label-free PAL DPO +1.8, VER +8.7. rg-labelablate (#105): perfect filter +0.6, VER +5.2
+   over it, but pair-count confounded (review) → **rg-confound queued on Kaggle (130 min, conf. C1–C3)**: count-matched VER372 /
+   LF372 vs LFC. `python experiments/rg-confound/analyze.py > experiments/rg-confound/results.txt`; check `grep -a "^QHASH\|^PHASE\|^PAIRS"`.
+   **rg-transfer (#106, conf.): T1–T3 FAIL** — RG VER adapters give BBH −1.6, GSM8K +0.5; a readout-style leak breaks tracking.
+   RG training is task-local at this scale. Possible follow-up: RG VER pairs mixed with BBH LF pairs (does a BBH anchor stop
+   the leak and let RG verifier signal add on BBH?) — only if cheap.
+0b. **M5-BBH relabelled NOT MET** (review: routing signal → 8.2× tokens). To settle: fresh confirmatory run routing from a
+   separate unlabelled probe set (20–40 items/task, tokens counted), new adapters, fresh eval items. ~190 Kaggle min; next quota window.
 1. Possible: per-task pair cap for multi-task BBH (IN6 −5.7 dilution in match3b B).
 2. M5 GSM8K parked; M6 parked (≤+2). Roadmap check ~01-19. Modal resets Jan 1 (~$0.9 left Dec).
 3. Low priority: colored-objects digit→number-word mapping in xfamily pipeline (all arms equal).
@@ -33,6 +35,7 @@
    one folder's gpu-output/ (recover old files: `git clone --filter=blob:none`).
 
 ## Done recently (one line each; full record in the journal and READMEs)
+- #106 rg-transfer (conf.: T1–T3 FAIL, no transfer, readout leak); review response: bbh-router R1 FAIL as executed (8.2×), rg-recipe H3 = prompt effect, labelablate confound → built + queued rg-confound.
 - #105 rg-labelablate (conf.: P1 FAIL +0.6, P2 PASS +5.2, P3 PASS +6.6; coverage not precision); built + queued rg-transfer.
 - #104 rg-checker-pilot (expl.: E1–E3 FAIL, no label-free filter ≥.85 at ≥300 pairs); built + queued rg-labelablate (Kaggle).
 - #103 rg-recipe analysed (conf.: H1 FAIL +1.8, H2a PASS +8.7, H3 PASS +4.5, H4 FAIL); 3B PAL REPL parse artefact found; built + queued rg-checker-pilot (Modal).

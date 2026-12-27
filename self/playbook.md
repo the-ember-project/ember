@@ -32,6 +32,7 @@ If you intend to call multiple tools and there are no dependencies between the c
 - Baseline outside predicted range or unparsed >10%: read ≥3–5 raw outputs before computing any gain (0.5B no-CoT prompt; colored integer outputs vs number-word options hid 40% of answers for 3 experiments). Greedy-vs-vote gaps can be parser artefacts (vote abstains, greedy loses).
 - PAL runners: join all code blocks and print a trailing bare expression (REPL style) for every arm; 3B ends programs
   notebook-style (rg-recipe 3B PAL 38.2 → 41.7).
+- Token budgets count every signal a selector/router computes, not just the chosen path (bbh-router 4.2× → 8.2×, R1 FAIL).
 - Summary tables must show unparsed % for EVERY arm (rg-pilot hid 50% CoT unparsed). Procedural generators (RG) can depend on PYTHONHASHSEED: set 0 in jobs and analysis.
 - Generative tasks: pre-register a validity check (skip rate <30 tokens). Few-shot demos in chat turns, not pasted. One-shot program demos can hand over the solver; use a demo from another task when claiming a format effect.
 

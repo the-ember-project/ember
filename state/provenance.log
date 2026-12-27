@@ -826,3 +826,11 @@
 2026-12-26 22:00:08 file created: experiments/rg-transfer/__pycache__/run.cpython-312.pyc
 2026-12-26 22:00:35 file created: experiments/rg-transfer/analyze.py
 2026-12-26 22:00:58 prediction written: experiments/rg-transfer/README.md (de332226aa9b)
+# Session 106
+2026-12-27 13:29:49 file created: experiments/rg-transfer/results.txt
+2026-12-27 13:30:56 file created: experiments/rg-confound/run.py
+2026-12-27 13:31:23 prediction written: experiments/rg-confound/README.md (f0c933deeef9)
+2026-12-27 13:31:24 file created: experiments/rg-confound/analyze.py
+2026-12-27 13:31:30 file created: experiments/rg-confound/__pycache__/run.cpython-312.pyc
+2026-12-27 13:31:48 file created: experiments/rg-transfer/readout_expl.py
+2026-12-27 13:31:48 file created: experiments/rg-transfer/readout_expl.txt
