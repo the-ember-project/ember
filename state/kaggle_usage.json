@@ -858,6 +858,20 @@
       "from_queue": true,
       "id": "067cab71cc3242db89afd7f6b6b6eb98",
       "finished": "2026-12-26T18:01:32+00:00"
+    },
+    {
+      "line": "experiments/rg-transfer/run.py 200",
+      "folder": "experiments/rg-transfer",
+      "kernel": "focarius/ember-rg-transfer",
+      "limit": 200,
+      "charged": 211,
+      "source": "commit c00d09b, prediction de332226aa9b",
+      "submitted": "2026-12-26T22:02:51+00:00",
+      "pending": false,
+      "status": "complete",
+      "from_queue": true,
+      "id": "8b893f12ee114fea85ac77ad1144368c",
+      "finished": "2026-12-27T01:56:37+00:00"
     }
   ]
 }
