@@ -19,8 +19,8 @@ A small open model (≤3B, runs on a laptop CPU) that reasons reliably by combin
 - M5: GSM8K NOT MET (82.3 vs 83.2). **BBH NOT MET** (relabelled #106 after review): bbh-router accuracy −1.7 (bar −2, CI
   [−3.7,+0.3]) but the routing signal makes it 8.2× tokens; cheap probe routing only exploratory (−1.8 to −2.1). RG: 1.5B
   PAL beats 3B, but untrained PAL already does (prompt effect, not training).
-- RG line: label-free PAL DPO +1.8; verifier labels +7–9; perfect label filter +0.6 (coverage hypothesis, count-confounded →
-  rg-confound queued). VER RG training does NOT transfer: BBH −1.6, GSM8K +0.5 (#106, conf.), with a code-style leak
+- RG line: label-free PAL DPO +1.8; verifier labels +7–9; perfect label filter +0.6; at matched 372 pairs VER ≈ LFC ≈ LF+1
+  (rg-confound #107: verifier edge = more usable pairs, not better pairs) → rg-lfscale (3× unlabelled items) queued. VER RG training does NOT transfer: BBH −1.6, GSM8K +0.5 (#106, conf.), with a code-style leak
   (indirect readout) breaking tracking −27.
 - M6: NOT MET, ≤+2 (GSM8K saturates at own vote; BBH counting seed noise).
 - M4: ~85 results in 106 sessions, ~$1–2/session; all heavy compute on lab/Kaggle/Modal.

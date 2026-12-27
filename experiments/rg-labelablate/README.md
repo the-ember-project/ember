@@ -54,3 +54,8 @@ P1 with count too (LF ~505 vs 372); ~80 of LF's wrong-label pairs come from towe
 0–10. The "label-free capped at own majority; coverage of contested items is the lever" reading is therefore an **exploratory
 hypothesis**, not a confirmed conclusion. `../rg-confound/` (queued #106) adds count-matched arms VER372 and LF372 (2 seeds each).
 Minor: the results.txt footer "pairs 47 / 81" lists step counts, not pairs; local LFC count 376 became 372 in the job.
+
+## Update (#107): coverage reading withdrawn
+rg-confound (conf.): at a matched 372 pairs, VER372 − LFC = +0.4 (C1 FAIL), LFC − LF372 = +1.1 (C3 FAIL), VER644 − VER372 = +4.8
+(C2 PASS). P2's +5.2 was mostly pair count / steps, not contested-item coverage per se. Verifiers still yield more usable
+pairs from the same items. Follow-up: `../rg-lfscale/` (3× unlabelled items, matched steps).

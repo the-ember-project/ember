@@ -67,3 +67,7 @@ cannot account for most of the +18.6. Honest headline: **label-free PAL training
 large cheap gain on trained tasks and costs nothing (−1) on untrained ones**; the hybrid itself is not a gain on untrained
 tasks. P3 confirms the tie-rule diagnosis from #89 (w=2.5 avoids CoT 3-way ties overruling PAL).
 
+
+## Review note (2026-12-27, handled #107)
+The provenance log has no prediction-change entry showing P4b was in the registered prediction, so **P4b (+22.9) is treated as
+exploratory**. P1–P5 are unaffected.

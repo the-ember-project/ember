@@ -40,6 +40,6 @@ If you intend to call multiple tools and there are no dependencies between the c
 - Default: MIXR-DPO, exact LoRA soup of ≥2 seeds (insurance, not gain). 2nd round with reference reset hurt; rounds saturate at the own vote.
 - Verbosity drift: lr 5e-5 past ~120 steps collapses into self-revision. Report cap hits (ntok ≥510) and final log-ratio margin (>~8 = danger) per arm; label-free monitor stopping picks good checkpoints.
 - Never let a surface feature separate chosen from rejected: length (LEN pairs → brevity), format (abstentions in rejected → code avoidance, #85; code-dominated chosen → "always code", #86). Print chosen vs rejected format share per task before training. One DPO model on mixed-format pairs shifts its *global* format prior.
-- Label-free DPO is capped at the model's own majority: a perfect filter on own-vote labels added only +0.6 on RG, verifier
-  coverage of contested items +5.2 (#105). Don't spend on label filters; look for external verifiers.
+- Label filters don't pay: a perfect filter on own-vote labels added +0.6 on RG (#105), +1.1 at matched count (#107). Per pair,
+  label source barely matters at 1.5B; the number of usable pairs/steps does (VER 644 vs 372: +4.8). Compare arms at matched count.
 - Before label-free training on a new task: trained-format greedy ≥ chance+10 and label precision ≳0.8 on saved samples (CoT at chance → lucky-guess labels, null). Prefer a tool-using format the model's own majority already gets right (PAL tracking +42).

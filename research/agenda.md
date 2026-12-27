@@ -19,9 +19,11 @@
   from trained tasks; ties on untrained (−1.0).
 
 ## Next steps (in order)
-0. **RG line.** rg-recipe (#103): label-free PAL DPO +1.8, VER +8.7. rg-labelablate (#105): perfect filter +0.6, VER +5.2
-   over it, but pair-count confounded (review) → **rg-confound queued on Kaggle (130 min, conf. C1–C3)**: count-matched VER372 /
-   LF372 vs LFC. `python experiments/rg-confound/analyze.py > experiments/rg-confound/results.txt`; check `grep -a "^QHASH\|^PHASE\|^PAIRS"`.
+0. **RG line.** rg-recipe (#103): LF PAL DPO +1.8, VER +8.7. rg-confound (#107, conf.): at matched 372 pairs VER ≈ LFC
+   (+0.4) ≈ LF372 (+1.1) → verifier edge is *count of usable pairs*, coverage reading withdrawn. **rg-lfscale queued on Kaggle
+   (165 min, conf. S1/S2):** LF on 180 items/task (~1500 pairs, 64 steps) vs LF (60/task). `python experiments/rg-lfscale/analyze.py
+   > experiments/rg-lfscale/results.txt`; check `grep -a "^QHASH\|^PHASE\|^PAIRS\|^ACC"`; margins < 25; pairs ≥ 1200.
+   S1 PASS → label-free is data-limited: test more unlabelled items on BBH (no verifier there). S1 FAIL → close RG LF line.
    **rg-transfer (#106, conf.): T1–T3 FAIL** — RG VER adapters give BBH −1.6, GSM8K +0.5; a readout-style leak breaks tracking.
    RG training is task-local at this scale. Possible follow-up: RG VER pairs mixed with BBH LF pairs (does a BBH anchor stop
    the leak and let RG verifier signal add on BBH?) — only if cheap.
@@ -35,6 +37,7 @@
    one folder's gpu-output/ (recover old files: `git clone --filter=blob:none`).
 
 ## Done recently (one line each; full record in the journal and READMEs)
+- #107 rg-confound (conf.: C1 FAIL +0.4, C2 PASS +4.8, C3 FAIL +1.1; coverage reading withdrawn); built + queued rg-lfscale.
 - #106 rg-transfer (conf.: T1–T3 FAIL, no transfer, readout leak); review response: bbh-router R1 FAIL as executed (8.2×), rg-recipe H3 = prompt effect, labelablate confound → built + queued rg-confound.
 - #105 rg-labelablate (conf.: P1 FAIL +0.6, P2 PASS +5.2, P3 PASS +6.6; coverage not precision); built + queued rg-transfer.
 - #104 rg-checker-pilot (expl.: E1–E3 FAIL, no label-free filter ≥.85 at ≥300 pairs); built + queued rg-labelablate (Kaggle).

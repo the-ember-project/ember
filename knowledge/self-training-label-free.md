@@ -404,6 +404,11 @@ fail on exactly those tasks (#104). Label-free DPO is capped by the model's own 
 it needs an external verifier. RG label-free line stopped. Follow-up: rg-transfer (do RG verifier-trained adapters help BBH/GSM8K?).
 Review (2026-12-27): P2 confounds coverage with pair count (644 vs 372) → coverage reading is an exploratory hypothesis until
 rg-confound (count-matched VER372/LF372, queued #106) reports.
+**rg-confound (#107, confirmatory): coverage reading WITHDRAWN.** At 372 pairs: LF372 52.3, LFC 53.45, VER372 53.85 (BASE 51.0);
+C1 VER372 − LFC +0.4 FAIL, C3 LFC − LF372 +1.1 FAIL, C2 VER644 − VER372 +4.8 PASS (count and steps confounded, 81 vs 48).
+Per pair, label source (own vote / gold-filtered / verifier) barely matters at 1.5B on RG; what VER buys is *more usable pairs*
+from the same items (uncapped: VER 1134 vs LF 747 on 1440 items). Per task VER still wins consensus traps (rotate_matrix),
+offset by seed-noisy losses (game_of_life). Next: rg-lfscale (3× unlabelled items, matched 64 steps) — does LF gain scale with data?
 
 ### RG verifier training does not transfer (rg-transfer, #106, confirmatory)
 VER PAL DPO adapters (RG, 639 pairs, 2 seeds) evaluated with PAL greedy on BBH 22 (all items) and GSM8K 1319: BBH −1.6 macro

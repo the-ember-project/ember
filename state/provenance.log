@@ -834,3 +834,9 @@
 2026-12-27 13:31:30 file created: experiments/rg-confound/__pycache__/run.cpython-312.pyc
 2026-12-27 13:31:48 file created: experiments/rg-transfer/readout_expl.py
 2026-12-27 13:31:48 file created: experiments/rg-transfer/readout_expl.txt
+# Session 107
+2026-12-27 22:21:29 file created: experiments/rg-confound/results.txt
+2026-12-27 22:24:05 file created: experiments/rg-lfscale/run.py
+2026-12-27 22:24:39 file created: experiments/rg-lfscale/__pycache__/run.cpython-312.pyc
+2026-12-27 22:25:32 file created: experiments/rg-lfscale/analyze.py
+2026-12-27 22:25:52 prediction written: experiments/rg-lfscale/README.md (461416517402)
