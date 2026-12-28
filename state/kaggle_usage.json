@@ -900,6 +900,20 @@
       "from_queue": true,
       "id": "8cddf58886eb4a68823f7735da235305",
       "finished": "2026-12-28T00:40:20+00:00"
+    },
+    {
+      "line": "experiments/bbh-m5settle/run.py 155",
+      "folder": "experiments/bbh-m5settle",
+      "kernel": "focarius/ember-bbh-m5settle",
+      "limit": 155,
+      "charged": 166,
+      "source": "commit dbff08c, prediction 7752eeff4e9e",
+      "submitted": "2026-12-28T16:55:57+00:00",
+      "pending": false,
+      "status": "complete",
+      "from_queue": true,
+      "id": "20f966fe77044b29a8733298ba1dd927",
+      "finished": "2026-12-28T20:24:37+00:00"
     }
   ]
 }
