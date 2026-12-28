@@ -840,3 +840,11 @@
 2026-12-27 22:24:39 file created: experiments/rg-lfscale/__pycache__/run.cpython-312.pyc
 2026-12-27 22:25:32 file created: experiments/rg-lfscale/analyze.py
 2026-12-27 22:25:52 prediction written: experiments/rg-lfscale/README.md (461416517402)
+# Session 108
+2026-12-28 16:49:57 file created: experiments/rg-lfscale/results.txt
+2026-12-28 16:50:20 file created: experiments/rg-lfscale/expl_pertask.py
+2026-12-28 16:51:04 file created: experiments/rg-lfscale/expl_pertask.txt
+2026-12-28 16:52:22 file created: experiments/bbh-m5settle/run.py
+2026-12-28 16:52:55 file created: experiments/bbh-m5settle/__pycache__/run.cpython-312.pyc
+2026-12-28 16:53:42 file created: experiments/bbh-m5settle/analyze.py
+2026-12-28 16:54:10 prediction written: experiments/bbh-m5settle/README.md (7752eeff4e9e)

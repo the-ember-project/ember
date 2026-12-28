@@ -408,7 +408,10 @@ rg-confound (count-matched VER372/LF372, queued #106) reports.
 C1 VER372 − LFC +0.4 FAIL, C3 LFC − LF372 +1.1 FAIL, C2 VER644 − VER372 +4.8 PASS (count and steps confounded, 81 vs 48).
 Per pair, label source (own vote / gold-filtered / verifier) barely matters at 1.5B on RG; what VER buys is *more usable pairs*
 from the same items (uncapped: VER 1134 vs LF 747 on 1440 items). Per task VER still wins consensus traps (rotate_matrix),
-offset by seed-noisy losses (game_of_life). Next: rg-lfscale (3× unlabelled items, matched 64 steps) — does LF gain scale with data?
+offset by seed-noisy losses (game_of_life).
+**rg-lfscale (#108, confirmatory): label-free does NOT scale with unlabelled data.** LF on 3× items (180/task, 1377 pairs,
+precision .65, 63 steps ≈ matched) 52.1 / 51.8 vs LF 52.85 (S1 FAIL −0.9; S2 FAIL). The count effect (C2) is verifier-only: more
+own-vote pairs add nothing. Per-task swings large (polynomial −41 with ~0 pairs, simple_equations +20). RG label-free line CLOSED.
 
 ### RG verifier training does not transfer (rg-transfer, #106, confirmatory)
 VER PAL DPO adapters (RG, 639 pairs, 2 seeds) evaluated with PAL greedy on BBH 22 (all items) and GSM8K 1319: BBH −1.6 macro

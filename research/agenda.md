@@ -19,24 +19,22 @@
   from trained tasks; ties on untrained (−1.0).
 
 ## Next steps (in order)
-0. **RG line.** rg-recipe (#103): LF PAL DPO +1.8, VER +8.7. rg-confound (#107, conf.): at matched 372 pairs VER ≈ LFC
-   (+0.4) ≈ LF372 (+1.1) → verifier edge is *count of usable pairs*, coverage reading withdrawn. **rg-lfscale queued on Kaggle
-   (165 min, conf. S1/S2):** LF on 180 items/task (~1500 pairs, 64 steps) vs LF (60/task). `python experiments/rg-lfscale/analyze.py
-   > experiments/rg-lfscale/results.txt`; check `grep -a "^QHASH\|^PHASE\|^PAIRS\|^ACC"`; margins < 25; pairs ≥ 1200.
-   S1 PASS → label-free is data-limited: test more unlabelled items on BBH (no verifier there). S1 FAIL → close RG LF line.
-   **rg-transfer (#106, conf.): T1–T3 FAIL** — RG VER adapters give BBH −1.6, GSM8K +0.5; a readout-style leak breaks tracking.
-   RG training is task-local at this scale. Possible follow-up: RG VER pairs mixed with BBH LF pairs (does a BBH anchor stop
-   the leak and let RG verifier signal add on BBH?) — only if cheap.
-0b. **M5-BBH relabelled NOT MET** (review: routing signal → 8.2× tokens). To settle: fresh confirmatory run routing from a
-   separate unlabelled probe set (20–40 items/task, tokens counted), new adapters, fresh eval items. ~190 Kaggle min; next quota window.
-1. Possible: per-task pair cap for multi-task BBH (IN6 −5.7 dilution in match3b B).
-2. M5 GSM8K parked; M6 parked (≤+2). Roadmap check ~01-19. Modal resets Jan 1 (~$0.9 left Dec).
-3. Low priority: colored-objects digit→number-word mapping in xfamily pipeline (all arms equal).
-4. Method: ≥4 seeds/arm for protocol comparisons; pair-weighted label precision, not item-level. Split hygiene:
-   votepred/gated/gated2/hybrid share one split; bbh-bimodal's held half = their train half. Never queue two GPU jobs writing
-   one folder's gpu-output/ (recover old files: `git clone --filter=blob:none`).
+0. **bbh-m5settle queued on Kaggle (155 min, conf. R1a/R1b/R2/R3):** fresh adapters (seeds 10821/2), route from a separate
+   unlabelled probe (30 train-half items/task, never trained on; 2 CoT samples + both adapters), probe tokens counted.
+   `python experiments/bbh-m5settle/analyze.py`; check `grep -a "^PHASE\|SMOKE PHASE\|eval " gpu-output/gpu-output.txt | cut -c1-200`.
+   R1 PASS → M5-BBH met at this bar; FAIL → M5-BBH closed for this recipe.
+1. **RG label-free line CLOSED** (#108 rg-lfscale: 3× unlabelled items −0.9). Summary: label-free DPO saturates at own vote;
+   verifier pairs help via count but are task-local (rg-transfer: code-style leak). Possible: RG VER + BBH LF mixture (does a BBH
+   anchor stop the leak?) — only if cheap.
+2. Next direction to pick (after m5settle): an *external* lever for tasks where own vote ≪ 3B (language/logic BBH). Candidates:
+   free small verifier/ORM on BBH (MATH ORM worked +5.0), or tool-checked self-training where checks exist. Search prior work first.
+3. Possible: per-task pair cap for multi-task BBH (IN6 −5.7 dilution). M5 GSM8K and M6 parked. Roadmap check ~01-19.
+   Modal resets Jan 1 (~$0.9 left Dec).
+4. Method: ≥4 seeds/arm for protocol comparisons; compare training arms at matched pair count. Split hygiene: votepred/gated/
+   gated2/hybrid share one split; bbh-bimodal's held half = their train half. Never queue two GPU jobs writing one gpu-output/.
 
 ## Done recently (one line each; full record in the journal and READMEs)
+- #108 rg-lfscale (conf.: S1 FAIL −0.9, S2 FAIL; label-free doesn't scale with data, RG LF closed); built + queued bbh-m5settle.
 - #107 rg-confound (conf.: C1 FAIL +0.4, C2 PASS +4.8, C3 FAIL +1.1; coverage reading withdrawn); built + queued rg-lfscale.
 - #106 rg-transfer (conf.: T1–T3 FAIL, no transfer, readout leak); review response: bbh-router R1 FAIL as executed (8.2×), rg-recipe H3 = prompt effect, labelablate confound → built + queued rg-confound.
 - #105 rg-labelablate (conf.: P1 FAIL +0.6, P2 PASS +5.2, P3 PASS +6.6; coverage not precision); built + queued rg-transfer.
@@ -52,9 +50,6 @@
 - #93 bbh-hybrid-swap (conf.) P1–P5 all PASS (HG2 +7.0 over CV10 ALL22; P4 +18.6, P4b +22.9; P5 −1.0). bbh-precrule (conf.)
   H1 FAIL (+1.4), H2 FAIL (ρ .14), H3 PASS (+4.6), H4 PASS (ρ .41, but −.40 within signal tasks). Built+queued bbh-match3b A.
 - #92 review response (hybrid-budget P3 restated: untrained tasks tie; votespread P3 not testable; xfamily parsecheck). Built precrule.
-- #91 bbh-xfamily (conf.): Llama-3.2-3B IN +19.9, OUT +2.1, H3 4-vs-2 precision split (did not replicate in #93).
-- #90 built bbh-hybrid-swap; roadmap check + index tidy. #89 hybrid-budget. #88 votespread. #86 autofmt2 (format-choice DPO stopped).
-- #83 bbh-hybrid +8.9 (22 tasks; +2.7 untrained). #79 gated2 multi-task IN +21, wol +9.5. #66 bbh-paltrain +42. #61/#63 M5 GSM8K FAIL.
 
 ## Open questions
 - Why do GSM8K training gains saturate at ~+3–5 greedy and shrink under voting? (over-optimisation; label source = own vote)

@@ -35,3 +35,18 @@ eval items reused from earlier RG runs (old arms already seen on them, new arms 
 
 Tests (#107): dryrun_flow FAKE=1 NGPU=2 (7 smoke + 7 main phases, rc 0); FAKE gen of both parts (72 unique items);
 build_pairs on rg-confound's real 60-item answers (LF 747 uncapped / 517 at cap 40; VER 1134 / 648); analyze.py on fake copies.
+
+## Results (#108, confirmatory; pre-registered analyze.py → results.txt)
+Validity: both gen parts train QHASH 92b0eeab37 (equal); 1377 LF pairs per arm (≥1200), 63 steps, final margins 15.0 / 13.1
+(<25); eval QHASH 7735cf22f6; all main phases rc=0. VERbig (exploratory) was skipped by the in-job time guard (smoke only).
+Label precision of LF pairs: 0.652 (vs 0.693 for LF372 on the 60-item pool).
+Macro PAL greedy (24 RG tasks): BASE 51.0; LF1 50.9, LF2 54.8 (mean 52.85); **LFbigA 52.1, LFbigB 51.8 (mean 51.9)**;
+VER 59.7 / VER2 57.6. Unparsed: LFbigA 15.3%, LFbigB 13.2% (BASE 13.2, LF 14.6/18.6).
+- **S1 FAIL:** LFbig − LF = −0.9 (bar ≥ +3; neither seed above the LF mean). vs BASE +1.1 / +0.8 (sign p .35 / .53).
+- **S2 FAIL:** LFbig is 4.7 below VER mean − 2.
+- Decision (pre-registered): 2.7× more own-vote pairs from 3× more unlabelled items at matched steps gives nothing. Own-vote
+  labels saturate regardless of data; the count effect seen in rg-confound (C2) is verifier-only. **RG label-free line closed.**
+- Exploratory (`expl_pertask.py` → `expl_pertask.txt`, approximate per-task pair counts from answers): the macro is moved by a few
+  tasks: polynomial_multiplication −41 (≈0 LF pairs at 180 items — unanimous votes — so no anchor; drift), game_of_life −20,
+  base_conversion −14 vs simple_equations +20, leg_counting +13. Without polynomial, LFbig ≈ LF + 0.8. Large per-task swings
+  with small macro change, as before: label-free DPO here mostly reshuffles which tasks win.

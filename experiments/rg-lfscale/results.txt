@@ -1,0 +1,41 @@
+MISSING VERbig
+task              sPg   LF2   LF1   VER  LFC1  LFC2  VER2 LFbigA LFbigB
+basic_arithmeti    96    98    98    98    96    98    98    98    98
+gcd               100   100   100   100   100   100   100   100   100
+prime_factoriza    98    98   100   100   100   100   100   100   100
+count_bits        100   100   100    76    94   100    98   100   100
+base_conversion    30    66    64    76    58    54    62    52    50
+calendar_arithm    34    28    28    46    42    44    50    30    32
+time_intervals     42    54    38    34    34    40    38    40    36
+letter_counting    92    92    92    94    92    92    92    92    92
+spell_backward     60    98    96    96    88    96    98    98    98
+word_sorting       88    90    88    90    90    90    90    94    88
+family_relation    32    36    22    44    30    28    32    38    34
+knights_knaves     10    16    10    16    12    22    16    18    16
+syllogism          70    74    80    80    78    88    80    76    78
+zebra_puzzles       6    12    10    14     4     0    14    10    10
+shortest_path      38    36     8    36    38    34    38    24    32
+maze               10     0     2    10    36     0    24     2     0
+count_primes      100   100   100   100   100   100   100   100   100
+dice                0     0     4     6     0     4     0    10     4
+rotate_matrix       0     0     0    28    10     4    30     0     0
+leg_counting       38    28    36    42    30    38    46    42    48
+simple_equation    94    70    68    88    74    74    80    90    88
+polynomial_mult    46    76    62   100    66    50    96    20    36
+tower_of_hanoi      0     0     0     0     0     0     0     0     0
+game_of_life       40    42    16    58     4    32     0    16     2
+MACRO sPg 51.0 LF2 54.8 LF1 50.9 VER 59.7 LFC1 53.2 LFC2 53.7 VER2 57.6 LFbigA 52.1 LFbigB 51.8
+unparsed % sPg 13.2 LF2 14.6 LF1 18.6 VER 14.2 LFC1 15.8 LFC2 15.2 VER2 12.8 LFbigA 15.3 LFbigB 13.2
+  LF2 vs BASE: +3.8 fixed 101 broken 56 sign p=0.0004 (descriptive)
+  LF1 vs BASE: -0.1 fixed 89 broken 90 sign p=1.0000 (descriptive)
+  VER vs BASE: +8.7 fixed 170 broken 66 sign p=0.0000 (descriptive)
+  LFC1 vs BASE: +2.2 fixed 107 broken 81 sign p=0.0680 (descriptive)
+  LFC2 vs BASE: +2.7 fixed 90 broken 58 sign p=0.0106 (descriptive)
+  VER2 vs BASE: +6.6 fixed 142 broken 63 sign p=0.0000 (descriptive)
+  LFbigA vs BASE: +1.1 fixed 89 broken 76 sign p=0.3502 (descriptive)
+  LFbigB vs BASE: +0.8 fixed 85 broken 76 sign p=0.5285 (descriptive)
+S1 LFbig mean 51.92 (['LFbigA', 'LFbigB']) - LF mean 52.83 = -0.92 (bar >= +3 and each seed > LF mean) -> FAIL
+S2 LFbig mean 51.92 - (VER mean 58.62 - 2) = -4.71 (bar >= 0) -> FAIL
+per-seed: LFbigA 52.1 LFbigB 51.8 LF1 50.9 LF2 54.8 VER 59.7 VER2 57.6
+train_log_LFbigA: pairs 1377 steps 63 chosen_correct 0.652 last [dpo,nll,acc,margin] [0.4182, 0.1868, 0.8, 14.9985]
+train_log_LFbigB: pairs 1377 steps 63 chosen_correct 0.652 last [dpo,nll,acc,margin] [0.4928, 0.2245, 0.7, 13.1072]
