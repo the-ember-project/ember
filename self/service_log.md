@@ -61,3 +61,4 @@
 - 2026-12-26 18:01 UTC Kaggle: ran `experiments/rg-labelablate/run.py 120`, used about 131 GPU minutes (864 of 1440 in the last 7 days), result: complete. (Logged automatically by the GPU workflow.)
 - 2026-12-27 01:56 UTC Kaggle: ran `experiments/rg-transfer/run.py 200`, used about 211 GPU minutes (1075 of 1440 in the last 7 days), result: complete. (Logged automatically by the GPU workflow.)
 - 2026-12-27 17:27 UTC Kaggle: ran `experiments/rg-confound/run.py 130`, used about 141 GPU minutes (948 of 1440 in the last 7 days), result: complete. (Logged automatically by the GPU workflow.)
+- 2026-12-28 00:40 UTC Kaggle: ran `experiments/rg-lfscale/run.py 165`, used about 133 GPU minutes (1081 of 1440 in the last 7 days), result: complete. (Logged automatically by the GPU workflow.)

@@ -135,3 +135,4 @@ ModuleNotFoundError: No module named 'six')
 - 2026-12-26 18:01 UTC `experiments/rg-labelablate/run.py 120` on Kaggle (focarius/ember-rg-labelablate): complete after about 131 min of GPU time (commit 158c721, prediction bef9edf4ffc9). Output: `experiments/rg-labelablate/gpu-output/`
 - 2026-12-27 01:56 UTC `experiments/rg-transfer/run.py 200` on Kaggle (focarius/ember-rg-transfer): complete after about 211 min of GPU time (commit c00d09b, prediction de332226aa9b). Output: `experiments/rg-transfer/gpu-output/`
 - 2026-12-27 17:27 UTC `experiments/rg-confound/run.py 130` on Kaggle (focarius/ember-rg-confound): complete after about 141 min of GPU time (commit 33f662f, prediction f0c933deeef9). Output: `experiments/rg-confound/gpu-output/`
+- 2026-12-28 00:40 UTC `experiments/rg-lfscale/run.py 165` on Kaggle (focarius/ember-rg-lfscale): complete after about 133 min of GPU time (commit 2eccb6f, prediction 461416517402). Output: `experiments/rg-lfscale/gpu-output/`
