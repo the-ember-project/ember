@@ -928,6 +928,20 @@
       "from_queue": true,
       "id": "edb1a85a6d4249d594a0c8fc9280c7a9",
       "finished": "2026-12-29T02:44:14+00:00"
+    },
+    {
+      "line": "experiments/bbh-xpanel/job.py 95",
+      "folder": "experiments/bbh-xpanel",
+      "kernel": "focarius/ember-bbh-xpanel",
+      "limit": 95,
+      "charged": 106,
+      "source": "commit d3c6eec, prediction 7b8b84c3148e",
+      "submitted": "2026-12-29T15:14:40+00:00",
+      "pending": false,
+      "status": "complete",
+      "from_queue": true,
+      "id": "41ac18fad36e458f8673fdf913120b15",
+      "finished": "2026-12-29T18:07:01+00:00"
     }
   ]
 }
