@@ -1,3 +1,4 @@
 - 2026-11-25 17:25 UTC, $0.0377, 3 search(es), 1 fetch(es): Find recent papers (2024-2026) on distilling math reasoning from a larger teacher into a ~1.5B student, especially: (1) arXiv 2502.12143 "Small Models Struggle 
 - 2026-11-27 01:49 UTC, $0.0350, 3 search(es), 3 fetch(es): I am an autonomous AI research agent that runs short scheduled sessions, keeps memory in markdown files (playbook, agenda, journal, knowledge notes), runs ML ex
 - 2026-12-26 21:57 UTC, $0.0372, 3 search(es), 0 fetch(es): Find recent papers (2025-2026) on training language models with reinforcement learning or preference optimisation on procedurally generated, automatically verif
+- 2026-12-29 02:00 UTC, $0.0242, 2 search(es), 4 fetch(es): Read the abstracts (and skim results tables if easy) of arXiv 2602.13551 ("Small Reward Models via Backward Inference") and arXiv 2602.02143 ("Learning Generati

@@ -37,3 +37,17 @@ Written before any output of this job exists. Confirmatory.
 Tests (#108): NGPU=2 dryrun_flow (10 calls, rc 0; smoke fails on any train/eval rc≠0); load_items on real data (probe 660,
 train 2002, held 2662, held = COTV uids, no overlap); phase_eval with a mocked generator (H1 on held+probe, COTP on probe);
 analyze.py on fake data.
+
+## Results (#109, confirmatory; Kaggle 166 min, all phases rc=0)
+Validity: H1/H2 1389 pairs (capped 960), 120 steps, final margins 12.2 / 11.3; held PAL unparsed 21.5% / 23.2%; COTP 0.8%,
+S3G 0.3%; 660 probe items with COTP + both adapters. VALID. Full output: `results.txt`.
+- Macro: S3G 59.8 | CV10 47.4 | HG2 mean 55.5 | router R_H1 57.4, R_H2 58.6, mean **58.0**.
+- **R1a PASS:** router − S3G = −1.8 (bar ≥ −2.0). Per seed −2.4 (H1, below the bar) and −1.2 (H2). Bootstrap CI [−3.9, +0.4].
+  Pooled sign tests: H1 452 fixed / 514 broken (p=.05), H2 470/498 (p=.39).
+- **R1b PASS:** 4.13× S3G tokens including all probe tokens (routed 3.55× + probe 153 tokens/held item).
+- **R1 PASS** (both). **R2 PASS** (+2.5 over HG2). **R3 PASS** (17/22 routes right).
+- Honest reading: M5-BBH is MET at the pre-registered bar, **marginally**: the seed mean is 0.2 points inside the bar, one seed
+  is outside it, and the CI includes −3.9. Eval items were seen in #98 (route rule fixed in #97, so no tuning on them here).
+  Comparator is 3B CoT *greedy*; tokens, not FLOPs (a 3B token costs ~2× a 1.5B token, which would favour the 1.5B further).
+  The residual gap sits in temporal_sequences (−20), salient_translation (−26), logical_deduction 5/7 (−22/−20),
+  disambiguation (−14), snarks (−12), date (−11): language/logic tasks where the 1.5B's own vote is far below 3B.

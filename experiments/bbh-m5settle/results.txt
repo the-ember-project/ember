@@ -1,0 +1,38 @@
+held items 2662 (COTV 2662, S3G 2662, H [2662, 2662]); probe items 660 (COTP 660); tasks 22
+train H1: steps 120, pairs 1389 (capped_to 960), last (dpo,nll,acc,margin) [0.3114, 0.2898, 0.95, 12.2407]  [valid: pairs>=300, margin<25]
+H1 PAL unparsed held 21.5% (<=40)
+train H2: steps 120, pairs 1389 (capped_to 960), last (dpo,nll,acc,margin) [0.381, 0.255, 0.925, 11.3298]  [valid: pairs>=300, margin<25]
+H2 PAL unparsed held 23.2% (<=40)
+COTP unparsed 0.8% | S3G unparsed 0.3%
+tracking_shuffled_objects_fi n_probe  30 agreeCoT 0.43 agreePAL 0.73 -> PAL ok | HG2 82.0 CV10 18.4 S3G 47.2
+tracking_shuffled_objects_se n_probe  30 agreeCoT 0.17 agreePAL 0.57 -> PAL ok | HG2 73.2 CV10 22.4 S3G 20.8
+object_counting              n_probe  30 agreeCoT 0.47 agreePAL 0.80 -> PAL ok | HG2 76.8 CV10 65.6 S3G 77.6
+reasoning_about_colored_obje n_probe  30 agreeCoT 0.37 agreePAL 0.80 -> PAL ok | HG2 66.8 CV10 44.0 S3G 68.0
+boolean_expressions          n_probe  30 agreeCoT 0.73 agreePAL 0.90 -> PAL ok | HG2 83.6 CV10 81.6 S3G 86.4
+multistep_arithmetic_two     n_probe  30 agreeCoT 0.07 agreePAL 0.97 -> PAL ok | HG2 98.8 CV10 76.0 S3G 84.8
+navigate                     n_probe  30 agreeCoT 0.73 agreePAL 0.77 -> PAL ok | HG2 74.0 CV10 68.0 S3G 80.8
+web_of_lies                  n_probe  30 agreeCoT 0.50 agreePAL 0.43 -> COT MISS | HG2 64.0 CV10 60.8 S3G 68.8
+logical_deduction_three_obje n_probe  30 agreeCoT 0.53 agreePAL 0.13 -> COT ok | HG2 44.8 CV10 60.0 S3G 60.0
+date_understanding           n_probe  30 agreeCoT 0.37 agreePAL 0.00 -> COT ok | HG2 44.8 CV10 53.6 S3G 64.8
+temporal_sequences           n_probe  30 agreeCoT 0.30 agreePAL 0.03 -> COT MISS | HG2 14.4 CV10 13.6 S3G 34.4
+penguins_in_a_table          n_probe  30 agreeCoT 0.43 agreePAL 0.87 -> PAL ok | HG2 82.9 CV10 69.9 S3G 83.6
+tracking_shuffled_objects_th n_probe  30 agreeCoT 0.37 agreePAL 0.90 -> PAL ok | HG2 82.4 CV10 32.8 S3G 67.2
+logical_deduction_five_objec n_probe  30 agreeCoT 0.20 agreePAL 0.07 -> COT ok | HG2 29.6 CV10 32.0 S3G 54.4
+logical_deduction_seven_obje n_probe  30 agreeCoT 0.17 agreePAL 0.30 -> PAL MISS | HG2 22.4 CV10 24.8 S3G 44.8
+disambiguation_qa            n_probe  30 agreeCoT 0.47 agreePAL 0.33 -> COT ok | HG2 46.0 CV10 50.4 S3G 64.0
+geometric_shapes             n_probe  30 agreeCoT 0.20 agreePAL 0.33 -> PAL MISS | HG2 17.2 CV10 20.8 S3G 22.4
+hyperbaton                   n_probe  30 agreeCoT 0.37 agreePAL 0.87 -> PAL ok | HG2 70.4 CV10 68.0 S3G 67.2
+movie_recommendation         n_probe  30 agreeCoT 0.30 agreePAL 0.20 -> COT ok | HG2 42.0 CV10 62.4 S3G 60.0
+ruin_names                   n_probe  30 agreeCoT 0.30 agreePAL 0.67 -> PAL ok | HG2 44.4 CV10 38.4 S3G 40.8
+salient_translation_error_de n_probe  30 agreeCoT 0.43 agreePAL 0.60 -> PAL MISS | HG2 13.2 CV10 24.0 S3G 50.4
+snarks                       n_probe  30 agreeCoT 0.77 agreePAL 0.50 -> COT ok | HG2 47.8 CV10 55.1 S3G 67.4
+macro: S3G 59.8, CV10 47.4, HG_H1 54.9, HG_H2 56.2, R_H1 57.4, R_H2 58.6 | router mean 58.0, HG2 mean 55.5
+tokens: routed 930/item (3.55x S3G 262); probe total 408129 = 153/held item; ALL 4.13x
+pooled R_H1 vs S3G: fixed 452 broken 514 p=0.0496 (descriptive); R_H1 - S3G -2.4
+pooled R_H2 vs S3G: fixed 470 broken 498 p=0.386 (descriptive); R_H2 - S3G -1.2
+R1a accuracy: router - S3G = -1.8 (>= -2.0): PASS
+R1b tokens incl. probe: 4.13x (<= 5.0): PASS
+R1 (both): PASS
+R2 router - max(HG2 55.5, CV10 47.4) = +2.5 (>= +1.0): PASS
+R3 probe route picks the better held method on 17/22 tasks (>= 16): PASS
+bootstrap 95% CI router - S3G: [-3.9, +0.4] (descriptive)

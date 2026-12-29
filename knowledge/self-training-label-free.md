@@ -375,6 +375,13 @@ not of Qwen's code prior. Spurious Rewards' family split concerned RLVR on math;
   cannot reach 3B there. Remaining lever = a better *program strategy*: logical deduction (perm search), date (datetime),
   temporal, web_of_lies are code-solvable, but 1.5B PAL is weak there and yields few own-vote pairs (2–16).
 
+## #98/#109: M5 on BBH met marginally by label-free routing (bbh-router, bbh-m5settle, conf.)
+- Two label-free multi-task PAL DPO adapters + a per-task route (PAL-hybrid vs CoT maj@10) set on a separate unlabelled probe
+  (30 items/task; 2 CoT samples + both adapters; route PAL if adapter agreement > CoT agreement): 58.0 vs 3B CoT greedy 59.8
+  (−1.8, bar −2; seeds −2.4/−1.2, CI [−3.9,+0.4]) at 4.13× tokens incl. probe (bbh-router's on-eval routing signal cost 8.2×).
+  Route right on 17/22 tasks. Residual gap = date, temporal, logical_deduction 5/7, disambiguation, salient, snarks
+  (−11 to −26): own vote far below 3B → next lever external (bbh-rmpilot: free 1.7B ORM vs own vote there).
+
 ## Reasoning Gym: label-free vs verifier labels (rg-recipe #103, confirmatory)
 Qwen2.5-1.5B PAL DPO, 24 RG tasks, fresh eval seeds (50/task). BASE PAL greedy 51.0; label-free own-vote (≥5/9) LF1 50.9 /
 LF2 54.8 (mean +1.8, H1 FAIL, seed spread 4 pts on identical pairs); verifier-labelled VER 59.7 (+8.7, H2a PASS). Label-free

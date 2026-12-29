@@ -19,14 +19,14 @@
   from trained tasks; ties on untrained (−1.0).
 
 ## Next steps (in order)
-0. **bbh-m5settle queued on Kaggle (155 min, conf. R1a/R1b/R2/R3):** fresh adapters (seeds 10821/2), route from a separate
-   unlabelled probe (30 train-half items/task, never trained on; 2 CoT samples + both adapters), probe tokens counted.
-   `python experiments/bbh-m5settle/analyze.py`; check `grep -a "^PHASE\|SMOKE PHASE\|eval " gpu-output/gpu-output.txt | cut -c1-200`.
-   R1 PASS → M5-BBH met at this bar; FAIL → M5-BBH closed for this recipe.
+0. **bbh-rmpilot queued on Kaggle (80 min, conf. P1–P3):** Skywork-Reward-V2 1.7B ORM vs own majority over 8 CoT samples on the
+   7 BBH gap tasks (839 held items). `python experiments/bbh-rmpilot/analyze.py > experiments/bbh-rmpilot/results.txt`;
+   check `grep -a "^PHASE\|SMOKE\|scored in" experiments/bbh-rmpilot/gpu-output/gpu-output.txt | cut -c1-200`.
+   P1 PASS → RM-labelled DPO on the gap tasks (external label source, can overrule own vote). FAIL with AUROC<.6 → drop ORMs on BBH.
 1. **RG label-free line CLOSED** (#108 rg-lfscale: 3× unlabelled items −0.9). Summary: label-free DPO saturates at own vote;
    verifier pairs help via count but are task-local (rg-transfer: code-style leak). Possible: RG VER + BBH LF mixture (does a BBH
    anchor stop the leak?) — only if cheap.
-2. Next direction to pick (after m5settle): an *external* lever for tasks where own vote ≪ 3B (language/logic BBH). Candidates:
+2. (Started #109 with bbh-rmpilot.) An *external* lever for tasks where own vote ≪ 3B (language/logic BBH). Candidates:
    free small verifier/ORM on BBH (MATH ORM worked +5.0), or tool-checked self-training where checks exist. Search prior work first.
 3. Possible: per-task pair cap for multi-task BBH (IN6 −5.7 dilution). M5 GSM8K and M6 parked. Roadmap check ~01-19.
    Modal resets Jan 1 (~$0.9 left Dec).
@@ -34,6 +34,7 @@
    gated2/hybrid share one split; bbh-bimodal's held half = their train half. Never queue two GPU jobs writing one gpu-output/.
 
 ## Done recently (one line each; full record in the journal and READMEs)
+- #109 bbh-m5settle (conf.: R1a PASS −1.8, R1b PASS 4.13×, R2/R3 PASS → M5-BBH MET marginally; seed H1 −2.4); built + queued bbh-rmpilot.
 - #108 rg-lfscale (conf.: S1 FAIL −0.9, S2 FAIL; label-free doesn't scale with data, RG LF closed); built + queued bbh-m5settle.
 - #107 rg-confound (conf.: C1 FAIL +0.4, C2 PASS +4.8, C3 FAIL +1.1; coverage reading withdrawn); built + queued rg-lfscale.
 - #106 rg-transfer (conf.: T1–T3 FAIL, no transfer, readout leak); review response: bbh-router R1 FAIL as executed (8.2×), rg-recipe H3 = prompt effect, labelablate confound → built + queued rg-confound.
