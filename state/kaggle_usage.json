@@ -914,6 +914,20 @@
       "from_queue": true,
       "id": "20f966fe77044b29a8733298ba1dd927",
       "finished": "2026-12-28T20:24:37+00:00"
+    },
+    {
+      "line": "experiments/bbh-rmpilot/job.py 80",
+      "folder": "experiments/bbh-rmpilot",
+      "kernel": "focarius/ember-bbh-rmpilot",
+      "limit": 80,
+      "charged": 37,
+      "source": "commit 127d6d3, prediction e4989bf94f6a",
+      "submitted": "2026-12-29T02:07:54+00:00",
+      "pending": false,
+      "status": "complete",
+      "from_queue": true,
+      "id": "edb1a85a6d4249d594a0c8fc9280c7a9",
+      "finished": "2026-12-29T02:44:14+00:00"
     }
   ]
 }

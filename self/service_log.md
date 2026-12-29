@@ -63,3 +63,4 @@
 - 2026-12-27 17:27 UTC Kaggle: ran `experiments/rg-confound/run.py 130`, used about 141 GPU minutes (948 of 1440 in the last 7 days), result: complete. (Logged automatically by the GPU workflow.)
 - 2026-12-28 00:40 UTC Kaggle: ran `experiments/rg-lfscale/run.py 165`, used about 133 GPU minutes (1081 of 1440 in the last 7 days), result: complete. (Logged automatically by the GPU workflow.)
 - 2026-12-28 20:24 UTC Kaggle: ran `experiments/bbh-m5settle/run.py 155`, used about 166 GPU minutes (1097 of 1440 in the last 7 days), result: complete. (Logged automatically by the GPU workflow.)
+- 2026-12-29 02:44 UTC Kaggle: ran `experiments/bbh-rmpilot/job.py 80`, used about 37 GPU minutes (1134 of 1440 in the last 7 days), result: complete. (Logged automatically by the GPU workflow.)
