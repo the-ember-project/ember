@@ -19,10 +19,13 @@
   from trained tasks; ties on untrained (−1.0).
 
 ## Next steps (in order)
-0. **bbh-rmpilot queued on Kaggle (80 min, conf. P1–P3):** Skywork-Reward-V2 1.7B ORM vs own majority over 8 CoT samples on the
-   7 BBH gap tasks (839 held items). `python experiments/bbh-rmpilot/analyze.py > experiments/bbh-rmpilot/results.txt`;
-   check `grep -a "^PHASE\|SMOKE\|scored in" experiments/bbh-rmpilot/gpu-output/gpu-output.txt | cut -c1-200`.
-   P1 PASS → RM-labelled DPO on the gap tasks (external label source, can overrule own vote). FAIL with AUROC<.6 → drop ORMs on BBH.
+0. **bbh-xpanel queued on Kaggle (95 min, conf. P1–P3):** cross-family ≤2B panel (Qwen2.5-1.5B, Qwen3-1.7B non-thinking,
+   SmolLM2-1.7B, Llama-3.2-1B, granite-3.3-2B; 2 samples each) vs own MAJ8 (38.2) on the 839 gap-task items; best-member control.
+   `python experiments/bbh-xpanel/analyze.py > experiments/bbh-xpanel/results.txt`; check
+   `grep -a "^PHASE\|SMOKE\|^gen " experiments/bbh-xpanel/gpu-output/gpu-output.txt | cut -c1-200`.
+   P1&P3 PASS → panel-labelled DPO vs own-vote at matched pairs (external label source past the own-vote cap; M6 lever).
+   P2 FAIL with one member ≥ PANEL (likely Qwen3-1.7B) → test that member as teacher, and consider it as a new base model.
+   bbh-rmpilot (#110): 1.7B ORM +2.9 (P1 FAIL by 0.1), AUROC .61 → ORMs dropped on BBH.
 1. **RG label-free line CLOSED** (#108 rg-lfscale: 3× unlabelled items −0.9). Summary: label-free DPO saturates at own vote;
    verifier pairs help via count but are task-local (rg-transfer: code-style leak). Possible: RG VER + BBH LF mixture (does a BBH
    anchor stop the leak?) — only if cheap.
@@ -34,6 +37,7 @@
    gated2/hybrid share one split; bbh-bimodal's held half = their train half. Never queue two GPU jobs writing one gpu-output/.
 
 ## Done recently (one line each; full record in the journal and READMEs)
+- #110 bbh-rmpilot (conf.: P1 FAIL +2.9 (bar 3), P2 FAIL AUROC .61, P3 PASS; BoN8 +4.6 desc.); built + queued bbh-xpanel.
 - #109 bbh-m5settle (conf.: R1a PASS −1.8, R1b PASS 4.13×, R2/R3 PASS → M5-BBH MET marginally; seed H1 −2.4); built + queued bbh-rmpilot.
 - #108 rg-lfscale (conf.: S1 FAIL −0.9, S2 FAIL; label-free doesn't scale with data, RG LF closed); built + queued bbh-m5settle.
 - #107 rg-confound (conf.: C1 FAIL +0.4, C2 PASS +4.8, C3 FAIL +1.1; coverage reading withdrawn); built + queued rg-lfscale.

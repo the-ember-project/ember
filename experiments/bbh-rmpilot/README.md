@@ -33,3 +33,19 @@ Written before any output of this job exists. Confirmatory for P1–P3.
 - Decision: P1 PASS → build RM-labelled DPO pairs (chosen = top-RM answer, which can differ from the own vote) on these tasks
   and test whether *greedy* gains beyond own-vote training (external label source; M3/M6 lever). P1 FAIL & P2 < .6 → a
   general ORM cannot see these errors at this size; drop ORMs for BBH and try a stronger free judge or task tools.
+
+## Results (#110, Kaggle 37 min, all phases rc 0; confirmatory)
+Valid: 839 items, 6712 samples, 0.3% unparsed, 0 non-finite scores. Full table: `results.txt`.
+| macro (7 GAP tasks) | S1 | MAJ8 | WSC8 | BoN8 | ORACLE8 | 3B greedy |
+|---|---|---|---|---|---|---|
+| rm17 | 32.9 | 38.2 | 41.1 | 42.8 | 80.4 | 54.3 |
+| rm06 (expl.) | 32.9 | 38.2 | 40.2 | 38.9 | 80.4 | 54.3 |
+- **P1 FAIL:** WSC8 − MAJ8 = +2.9 (bar +3.0). Pooled sign test 42 fixed / 17 broken, p=.0016 (descriptive): a real but small gain.
+- **P2 FAIL:** within-item AUROC .612 (bar .65; item-mean .596).
+- **P3 PASS:** ORACLE8 − MAJ8 = +42.2 (inflated by chance on 3–7-option MC).
+- Descriptive: BoN8 +4.6 over MAJ8 (logical_deduction 5/7 +12/+11, temporal +19; disambiguation −14). WSC8 still −13.3 vs 3B.
+- Decision: neither pre-registered branch fits exactly (P1 just short, AUROC between .6 and .65). The RM's top answer is
+  right on only ~41–43% of items, so RM-labelled DPO would train mostly on wrong labels (below the ≥.8 precision regime, and
+  rg-confound showed per-pair label source barely matters at 1.5B). **RM-labelled training on BBH not pursued.** A general ORM
+  is a weak selector on BBH logic/language (AUROC .61 vs .90 on MATH). Next external lever: cross-family small-model panel
+  (bbh-xpanel).

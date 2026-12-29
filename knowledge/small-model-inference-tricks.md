@@ -108,3 +108,7 @@ close a scale gap there. Generality of the BBH recipe is being tested on Reasoni
   no lever (knowledge-bound). So the recipe's lever = tasks where computation, not knowledge, is the bottleneck.
 - Pitfalls: 1.5B ignores `<answer>` tags half the time (check CoT unparsed before any PAL-vs-CoT claim); integer answers
   printed as "74.0"; RG polynomial_multiplication depends on PYTHONHASHSEED → set it to 0.
+- **bbh-rmpilot (#110, confirmatory, 839 held items, 7 BBH gap tasks):** Skywork-Reward-V2-Qwen3-1.7B weighting of 8 Qwen2.5-1.5B
+  CoT samples: WSC8 41.1 vs MAJ8 38.2 (+2.9, P1 bar +3 FAIL; sign test 42/17 p=.0016), BoN8 42.8, within-item AUROC .61
+  (vs .90 on MATH). A general small ORM barely sees logic/language errors; RM-top labels ~42% right → not a training signal.
+  Next: cross-family small-model panel vote (bbh-xpanel; prior: Peer-Predictive Self-Training 2604.13356, LLM Jury 2607.10139).

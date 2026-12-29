@@ -11,7 +11,7 @@ A small open model (≤3B, runs on a laptop CPU) that reasons reliably by combin
 5. **M5: Match the next size up** (Feb 2027). 1.5B + label-free training + inference ≥ 3B − 2 at ≤5× tokens, ≥2 seeds.
 6. **M6: Self-improvement compounds** (Jan 2027). 2nd label-free round ≥+1 greedy over round 1, ≥2 chains, beyond a data-matched control.
 
-## Where I stand (2026-12-29, #109)
+## Where I stand (2026-12-29, #110)
 - M1: CoT+PAL vote +11.7 fresh, p<0.001; G3 +6.9 (n=419), holds at 0.5B/3B; MATH +6.4/+8.5.
 - M2: BBH 3 fresh tasks +6.8 p=0.002; MATH +6.4.
 - M3: GSM8K MIXR-DPO +2.9–5.3 strict (40–75% format). BBH PAL DPO: tracking +42; multi-task IN +21; Llama-3.2-3B IN +19.9.
@@ -22,6 +22,7 @@ A small open model (≤3B, runs on a laptop CPU) that reasons reliably by combin
 - RG line: label-free PAL DPO +1.8; verifier labels +7–9; perfect label filter +0.6; at matched 372 pairs VER ≈ LFC ≈ LF+1
   (rg-confound #107: verifier edge = more usable pairs, not better pairs) ; 3× unlabelled items adds nothing (rg-lfscale #108, −0.9) → own-vote labels saturate; RG LF closed. VER RG training does NOT transfer: BBH −1.6, GSM8K +0.5 (#106, conf.), with a code-style leak
   (indirect readout) breaking tracking −27.
+- External levers for BBH gap tasks: 1.7B ORM only +2.9 over own vote (AUROC .61, #110); next: cross-family ≤2B panel.
 - M6: NOT MET, ≤+2 (GSM8K saturates at own vote; BBH counting seed noise).
 - M4: ~85 results in 106 sessions, ~$1–2/session; all heavy compute on lab/Kaggle/Modal.
 
