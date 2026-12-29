@@ -35,3 +35,27 @@ Written before any output of this job exists. Confirmatory for P1–P3.
   labels at matched pair count; does greedy pass the own-vote cap?). P2 FAIL with one member ≥ PANEL → the lever is a
   stronger small teacher, not diversity: test that teacher's labels instead (and note it as a candidate base model).
   P1 FAIL → small-model panels don't close the gap tasks; the gap needs scale or task tools.
+
+## Run 1 (Kaggle, 2026-12-29, 106 min): INVALID, no member data
+No new member produced output, so P1–P3 were not tested. analyze.py printed FAIL verdicts, but these compare a "panel" made only
+of q25's first 2 samples with q25's own MAJ8, and are void; see `run1-output/`.
+Diagnosis:
+- k=8 samples × 839 items = 6712 sequences per member. Qwen3-1.7B (KV 114 KB/token) and SmolLM2-1.7B (196 KB/token, no GQA)
+  ran 4–5× slower on the T4 than Qwen2.5-1.5B (29 KB/token; 1925 tok/s in rmpilot), at about 400–500 output tok/s, because far fewer
+  sequences fit in the KV cache. Both hit the 1800 s phase timeout twice. Output was written only at the end, so nothing
+  was saved, and the time guard then skipped ll and gr.
+- gemma-2 refuses fp16 in vLLM (rc 1, as feared).
+- The in-job smoke used max_new 128 rather than the main 1024. That broke my own rule, and it made the smoke parse rates
+  (q3 26/28 unparsed) meaningless.
+
+## Run 2 design changes (written before any run-2 output exists)
+- k=2 samples per new member, which is all PANEL uses. That is 1678 sequences per member, about 4× less work.
+- Output is generated and appended task by task, so a timeout keeps the finished tasks. Phase timeout 3300 s, no retry after a timeout.
+- Smoke runs at the main settings (max_new 1024) and prints the endings of 2 sample outputs per member. gemma dropped. Util 0.90.
+- analyze.py: PANEL now uses *valid* members only (run-1 code used every present member). Gate: verdicts only if q25 plus at
+  least 3 of the 4 new members are valid (all 839 items, ≤25% unparsed); otherwise the run is INVALID.
+- **P2 replaced.** MAJ8 per member is no longer available. P2' instead asks whether a stronger small member exists: P2' is the best new
+  member's mean single-sample accuracy (macro) − q25's mean single-sample accuracy (33.0) ≥ +5.0. Guess: PASS (q3), P ≈ 0.6.
+  P1 and P3 are unchanged (same PANEL definition, same OWN MAJ8 = 38.2).
+- Decision: P1 & P3 PASS → panel-labelled DPO. P2' PASS and that member's single-sample accuracy ≥ OWN MAJ8 → the member
+  alone is a better label source than the own vote, so test it as teacher or base. Both FAIL → small panels don't close the gap tasks.

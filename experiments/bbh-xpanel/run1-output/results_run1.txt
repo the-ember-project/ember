@@ -1,0 +1,23 @@
+q25: items 839/839, unparsed 0.3% (member valid <=25%: True), mean tokens 207
+primary panel members present: ['q25'] (of ['q25', 'q3', 'sm', 'll', 'gr'])
+
+per-task accuracy (%)
+task                                       M_q25     PANEL PANEL_EXT PANEL_ALL  PANEL_GM       S3G
+date_understanding                          61.6      49.6       0.0      61.6      49.6      64.8
+disambiguation_qa                           52.0      49.6       0.0      52.0      49.6      64.0
+logical_deduction_five_objects              33.6      26.4       0.0      33.6      26.4      54.4
+logical_deduction_seven_objects             22.4      23.2       0.0      22.4      23.2      44.8
+salient_translation_error_detection         28.8      15.2       0.0      28.8      15.2      50.4
+snarks                                      56.2      47.2       0.0      56.2      47.2      67.4
+temporal_sequences                          12.8      20.8       0.0      12.8      20.8      34.4
+MACRO                                       38.2      33.1       0.0      38.2      33.1      54.3
+S1 (single sample) macro: q25 32.9
+
+pooled PANEL vs OWN MAJ8 on disagreements: panel right 53, own right 94, p=0.0009062
+usable overrule pairs (panel != own, panel answer among own samples): 292, panel right in 53 (18%)
+
+VERDICTS (confirmatory):
+P1 PANEL - OWN MAJ8 = -5.1 (>= +5.0): FAIL
+P2 PANEL - best valid member MAJ8 (q25 38.2) = -5.1 (>= +2.0): FAIL
+P3 disagreement sign test panel 53 vs own 94, p=0.000906 (panel more and p<.05): FAIL
+descriptive: PANEL - S3G (3B greedy) -21.2; PANEL_EXT - OWN -38.2

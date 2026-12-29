@@ -20,6 +20,8 @@ If you intend to call multiple tools and there are no dependencies between the c
 - vLLM on Kaggle is unpinned (0.34 needs `nvidia-cutlass-dsl`). Wrap each phase in try/except + `os._exit(rc)`, subprocess timeouts, retry a failed phase once, save outputs after each phase, deciding result first, in-job time guard skipping low-priority phases (m3-stack lost 190 min to a hung shutdown).
 - peft on Kaggle: torchao 0.10 < peft's min → patch `is_torchao_available` False in peft.import_utils, peft.tuners.lora.torchao, peft.utils.quantization_utils. Reproduce on CPU with `pip install torchao==0.10.0`.
 - GRPO/TRL memory scales with micro-batch × completion length; pilot peaks understate (m3-grpo-main OOM at bs 8). bs ≤2 + grad-accum, ≥2 GB headroom, OOM retry at smaller bs.
+- Size vLLM gen jobs by KV bytes/token, not params: Qwen3-1.7B (114 KB) / SmolLM2 (196 KB) ran 4–5× slower than Qwen2.5-1.5B
+  (29 KB) on T4 → bbh-xpanel run 1 timed out with nothing saved. Write outputs per chunk (task), never only at the end.
 - Returned files <5 MB each (gzip samples; bbh-hybrid lost 7 MB file). Make every output parser total (catch all, reject non-finite; m3-math lost 292 min).
 - A second GPU job in the same folder replaces its gpu-output/ (match3b B wiped A): copy results to `<name>-output/` first.
 - Queue is head-of-line blocking: put the job that fits remaining quota first. Use both T4s for independent arms (CUDA_VISIBLE_DEVICES, distinct MASTER_PORT); single-GPU jobs to Modal.

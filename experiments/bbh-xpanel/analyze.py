@@ -32,11 +32,15 @@ for m in G:
     if ok and m in PRIMARY: valid.append(m)
     nt = [n for u in uids if u in G[m] for n in G[m][u]["ntok"]]
     out.append(f"{m}: items {len(uids)-len(miss)}/{len(uids)}, unparsed {un:.1f}% (member valid <=25%: {ok}), mean tokens {sum(nt)/max(1,len(nt)):.0f}")
-out.append(f"primary panel members present: {prim} (of {PRIMARY})")
+out.append(f"primary panel members present: {prim}; valid: {valid} (of {PRIMARY})")
+prim = [m for m in PRIMARY if m in valid]   # run 2: the panel uses valid members only (run-1 code used every present member)
+VALID_RUN = "q25" in valid and len(valid) >= 4   # run 2 gate: >=3 of the 4 new members valid, else no verdicts
 def sel(u):
     s = {}
     for m in G:
-        if u in G[m]: s[f"MAJ8_{m}"] = vote(G[m][u]["ans"]); s[f"S1_{m}"] = G[m][u]["ans"][0]
+        if u in G[m]:
+            s[f"MAJ8_{m}"] = vote(G[m][u]["ans"]); s[f"S1_{m}"] = G[m][u]["ans"][0]
+            if len(G[m][u]["ans"]) > 1: s[f"S1b_{m}"] = G[m][u]["ans"][1]
     s["PANEL"] = vote([a for m in prim for a in G[m][u]["ans"][:2]])
     s["PANEL_EXT"] = vote([a for m in prim if m != "q25" for a in G[m][u]["ans"][:2]])
     s["PANEL_ALL"] = vote([a for m in prim for a in G[m][u]["ans"]])
@@ -54,23 +58,32 @@ for u in uids:
             cov[0] += 1; cov[1] += pan == g
 keys = [k for k in per]
 macro = {k: 100 * sum(sum(per[k][t]) / len(per[k][t]) for t in tasks) / len(tasks) for k in keys if all(per[k][t] for t in tasks)}
-show = [f"MAJ8_{m}" for m in G] + ["PANEL", "PANEL_EXT", "PANEL_ALL", "PANEL_GM", "S3G"]
+show = [f"MAJ8_{m}" for m in G]  # MAJ8 = vote over all k samples (k=2 for new members in run 2)
+show = show + ["PANEL", "PANEL_EXT", "PANEL_ALL", "PANEL_GM", "S3G"]
 show = [k for k in show if k in macro]
 out.append("\nper-task accuracy (%)\n" + "task".ljust(38) + "".join(k.replace("MAJ8_", "M_")[:9].rjust(10) for k in show))
 for t in tasks: out.append(t.ljust(38) + "".join(f"{100*sum(per[k][t])/len(per[k][t]):10.1f}" for k in show))
 out.append("MACRO".ljust(38) + "".join(f"{macro[k]:10.1f}" for k in show))
 out.append("S1 (single sample) macro: " + ", ".join(f"{m} {macro['S1_'+m]:.1f}" for m in G))
+def sacc(m):   # mean single-sample accuracy (macro) over all of the member's samples
+    return 100 * sum(sum(sum(a == G[m][u]["gold"] for a in G[m][u]["ans"]) / len(G[m][u]["ans"]) for u in uids if G[m][u]["task"] == t)
+                     / sum(G[m][u]["task"] == t for u in uids) for t in tasks) / len(tasks) if all(u in G[m] for u in uids) else float("nan")
+SACC = {m: sacc(m) for m in G}
+out.append("mean single-sample accuracy (macro, all samples): " + ", ".join(f"{m} {v:.1f}" for m, v in SACC.items()))
 own = macro["MAJ8_q25"]; pan = macro["PANEL"]
-best = max(valid, key=lambda m: macro[f"MAJ8_{m}"]) if valid else None
 out.append(f"\npooled PANEL vs OWN MAJ8 on disagreements: panel right {fb[0]}, own right {fb[1]}, p={sign_p(*fb):.4g}")
 out.append(f"usable overrule pairs (panel != own, panel answer among own samples): {cov[0]}, panel right in {cov[1]}"
            f" ({100*cov[1]/max(1,cov[0]):.0f}%)")
-out.append("\nVERDICTS (confirmatory):")
-out.append(f"P1 PANEL - OWN MAJ8 = {pan-own:+.1f} (>= +5.0): {'PASS' if pan-own >= 5 else 'FAIL'}")
-if best:
-    d = pan - macro[f'MAJ8_{best}']
-    out.append(f"P2 PANEL - best valid member MAJ8 ({best} {macro[f'MAJ8_{best}']:.1f}) = {d:+.1f} (>= +2.0): {'PASS' if d >= 2 else 'FAIL'}")
-out.append(f"P3 disagreement sign test panel {fb[0]} vs own {fb[1]}, p={sign_p(*fb):.3g} (panel more and p<.05): "
-           f"{'PASS' if fb[0] > fb[1] and sign_p(*fb) < .05 else 'FAIL'}")
+if not VALID_RUN:
+    out.append(f"\nINVALID RUN: only {len(valid)} valid members {valid} (need q25 + >=3 new); no verdicts.")
+else:
+    out.append("\nVERDICTS (confirmatory, run 2):")
+    out.append(f"P1 PANEL - OWN MAJ8 = {pan-own:+.1f} (>= +5.0): {'PASS' if pan-own >= 5 else 'FAIL'}")
+    newv = [m for m in valid if m != "q25"]; bm = max(newv, key=lambda m: SACC[m])
+    d2 = SACC[bm] - SACC["q25"]
+    out.append(f"P2' best new member single-sample acc ({bm} {SACC[bm]:.1f}) - q25 ({SACC['q25']:.1f}) = {d2:+.1f} (>= +5.0): "
+               f"{'PASS' if d2 >= 5 else 'FAIL'}; descriptive: {bm} single-sample - OWN MAJ8 = {SACC[bm]-own:+.1f}")
+    out.append(f"P3 disagreement sign test panel {fb[0]} vs own {fb[1]}, p={sign_p(*fb):.3g} (panel more and p<.05): "
+               f"{'PASS' if fb[0] > fb[1] and sign_p(*fb) < .05 else 'FAIL'}")
 if "S3G" in macro: out.append(f"descriptive: PANEL - S3G (3B greedy) {pan-macro['S3G']:+.1f}; PANEL_EXT - OWN {macro['PANEL_EXT']-own:+.1f}")
 print("\n".join(out))
