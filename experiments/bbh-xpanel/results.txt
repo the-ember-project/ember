@@ -1,21 +1,28 @@
 q25: items 839/839, unparsed 0.3% (member valid <=25%: True), mean tokens 207
-primary panel members present: ['q25']; valid: ['q25'] (of ['q25', 'q3', 'sm', 'll', 'gr'])
+q3: items 839/839, unparsed 6.5% (member valid <=25%: True), mean tokens 595
+sm: items 839/839, unparsed 1.1% (member valid <=25%: True), mean tokens 260
+ll: items 839/839, unparsed 9.1% (member valid <=25%: True), mean tokens 141
+gr: items 839/839, unparsed 0.1% (member valid <=25%: True), mean tokens 213
+primary panel members present: ['q25', 'q3', 'sm', 'll', 'gr']; valid: ['q25', 'q3', 'sm', 'll', 'gr'] (of ['q25', 'q3', 'sm', 'll', 'gr'])
 
 per-task accuracy (%)
-task                                       M_q25     PANEL PANEL_EXT PANEL_ALL  PANEL_GM       S3G
-date_understanding                          61.6      49.6       0.0      61.6      49.6      64.8
-disambiguation_qa                           52.0      49.6       0.0      52.0      49.6      64.0
-logical_deduction_five_objects              33.6      26.4       0.0      33.6      26.4      54.4
-logical_deduction_seven_objects             22.4      23.2       0.0      22.4      23.2      44.8
-salient_translation_error_detection         28.8      15.2       0.0      28.8      15.2      50.4
-snarks                                      56.2      47.2       0.0      56.2      47.2      67.4
-temporal_sequences                          12.8      20.8       0.0      12.8      20.8      34.4
-MACRO                                       38.2      33.1       0.0      38.2      33.1      54.3
-S1 (single sample) macro: q25 32.9
-mean single-sample accuracy (macro, all samples): q25 33.0
+task                                       M_q25      M_q3      M_sm      M_ll      M_gr     PANEL PANEL_EXT PANEL_ALL  PANEL_GM       S3G
+date_understanding                          61.6      72.0      37.6      32.8      60.8      75.2      80.0      73.6      75.2      64.8
+disambiguation_qa                           52.0      44.0      42.4      40.8      52.8      49.6      53.6      52.8      49.6      64.0
+logical_deduction_five_objects              33.6      75.2      22.4      20.0      49.6      63.2      73.6      59.2      63.2      54.4
+logical_deduction_seven_objects             22.4      44.0      21.6      12.0      56.8      53.6      56.8      40.8      53.6      44.8
+salient_translation_error_detection         28.8      40.8      17.6      18.4      28.8      32.0      40.8      33.6      32.0      50.4
+snarks                                      56.2      60.7      48.3      43.8      48.3      56.2      55.1      53.9      56.2      67.4
+temporal_sequences                          12.8      47.2      15.2      20.8      40.8      36.8      39.2      30.4      36.8      34.4
+MACRO                                       38.2      54.8      29.3      26.9      48.3      52.4      57.0      49.2      52.4      54.3
+S1 (single sample) macro: q25 32.9, q3 53.0, sm 29.2, ll 24.9, gr 48.2
+mean single-sample accuracy (macro, all samples): q25 33.0, q3 51.7, sm 28.1, ll 24.7, gr 49.1
 
-pooled PANEL vs OWN MAJ8 on disagreements: panel right 53, own right 94, p=0.0009062
-usable overrule pairs (panel != own, panel answer among own samples): 292, panel right in 53 (18%)
+pooled PANEL vs OWN MAJ8 on disagreements: panel right 180, own right 56, p=2.298e-16
+usable overrule pairs (panel != own, panel answer among own samples): 301, panel right in 154 (51%)
 
-INVALID RUN: only 1 valid members ['q25'] (need q25 + >=3 new); no verdicts.
-descriptive: PANEL - S3G (3B greedy) -21.2; PANEL_EXT - OWN -38.2
+VERDICTS (confirmatory, run 2):
+P1 PANEL - OWN MAJ8 = +14.2 (>= +5.0): PASS
+P2' best new member single-sample acc (q3 51.7) - q25 (33.0) = +18.7 (>= +5.0): PASS; descriptive: q3 single-sample - OWN MAJ8 = +13.5
+P3 disagreement sign test panel 180 vs own 56, p=2.3e-16 (panel more and p<.05): PASS
+descriptive: PANEL - S3G (3B greedy) -1.9; PANEL_EXT - OWN +18.8

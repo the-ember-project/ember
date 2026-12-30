@@ -112,3 +112,9 @@ close a scale gap there. Generality of the BBH recipe is being tested on Reasoni
   CoT samples: WSC8 41.1 vs MAJ8 38.2 (+2.9, P1 bar +3 FAIL; sign test 42/17 p=.0016), BoN8 42.8, within-item AUROC .61
   (vs .90 on MATH). A general small ORM barely sees logic/language errors; RM-top labels ~42% right → not a training signal.
   Next: cross-family small-model panel vote (bbh-xpanel; prior: Peer-Predictive Self-Training 2604.13356, LLM Jury 2607.10139).
+- **bbh-xpanel run 2 (#112, confirmatory, same 839 items):** panel of 5 ≤2B models × 2 samples = 52.4 vs own MAJ8 38.2
+  (+14.2, P1 PASS; disagreements 180/56). But the gain is ONE stronger model: Qwen3-1.7B (non-thinking) single sample 51.7
+  (k=2 vote 54.8 > panel), granite-3.3-2B 49.1, vs Qwen2.5-1.5B 33.0, SmolLM2 28.1, Llama-3.2-1B 24.7; Qwen2.5-3B greedy 54.3.
+  A newer 1.7B ≈ last year's 3B on BBH logic/language (at ~3× tokens, 595 vs 207). Qwen3 KV is 114 KB/tok → 4× slower on T4.
+  q3-vote labels precision .56 vs own vote .37 (expl.). Prior for label use: LLM Jury App. F (cross vs self consensus as RL
+  reward). Next: bbh-teacherdpo (q3 vs own-vote labels for 1.5B CoT DPO, matched pairs, 3 seeds).

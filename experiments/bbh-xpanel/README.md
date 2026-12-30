@@ -59,3 +59,17 @@ Diagnosis:
   P1 and P3 are unchanged (same PANEL definition, same OWN MAJ8 = 38.2).
 - Decision: P1 & P3 PASS → panel-labelled DPO. P2' PASS and that member's single-sample accuracy ≥ OWN MAJ8 → the member
   alone is a better label source than the own vote, so test it as teacher or base. Both FAIL → small panels don't close the gap tasks.
+
+## Run 2 results (Kaggle, 2026-12-30, 57 min; confirmatory, analysed #112)
+Valid: all 5 members complete, unparsed q25 0.3%, q3 6.5% (276 cap hits, mean 595 tok), sm 1.1%, ll 9.1%, gr 0.1%.
+Macro (7 gap tasks, 839 held items): OWN MAJ8 38.2; member k=2 vote q3 54.8, gr 48.3, sm 29.3, ll 26.9; mean single-sample
+q25 33.0, **q3 51.7**, gr 49.1, sm 28.1, ll 24.7. **PANEL 52.4**, PANEL_EXT 57.0, 3B CoT greedy (S3G) 54.3.
+- **P1 PASS:** PANEL − OWN = +14.2 (bar +5).
+- **P2' PASS:** best new member single-sample (q3 51.7) − q25 (33.0) = +18.7 (bar +5).
+- **P3 PASS:** disagreements panel right 180 vs own 56, p = 2e-16.
+- Reading: the panel gain is mostly *one stronger model* (q3 k=2 vote 54.8 > PANEL 52.4; granite also strong), not diversity.
+  Qwen3-1.7B non-thinking single samples ≈ Qwen2.5-3B greedy on these tasks (at ~3× tokens). Usable overrule pairs: 301,
+  panel right on 51%.
+- Exploratory label stats (held items, `#112`): q3-label (vote of 2) precision .56 (pairable with own samples: 659 items,
+  .57) vs own-vote .37 (801 pairable); where they differ, q3 label right 50%. q3 labels when both samples agree: .69 (372).
+- Decision → bbh-teacherdpo: q3 labels vs own-vote labels for the 1.5B's CoT DPO at matched pair count.
