@@ -956,6 +956,20 @@
       "from_queue": true,
       "id": "9459a290e512436b884aafcaf5ad9a11",
       "finished": "2026-12-30T00:46:26+00:00"
+    },
+    {
+      "line": "experiments/bbh-teacherdpo/run.py 180",
+      "folder": "experiments/bbh-teacherdpo",
+      "kernel": "focarius/ember-bbh-teacherdpo",
+      "limit": 180,
+      "charged": 181,
+      "source": "commit a749fcd, prediction ebf118c31a44",
+      "submitted": "2026-12-30T14:34:53+00:00",
+      "pending": false,
+      "status": "complete",
+      "from_queue": true,
+      "id": "084cf7e8f00644949ba91e74382c3002",
+      "finished": "2026-12-30T17:35:19+00:00"
     }
   ]
 }

@@ -1,0 +1,18 @@
+{
+ "arm": "OWN",
+ "own_pairs_avail": 2119,
+ "tch_pairs_avail": 1304,
+ "N": 960,
+ "chosen_correct": 0.3385416666666667,
+ "len_chosen": 840.1541666666667,
+ "len_rejected": 867.8177083333334,
+ "per_task": {
+  "temporal_sequences": 187,
+  "date_understanding": 154,
+  "salient_translation_error_detection": 111,
+  "logical_deduction_five_objects": 169,
+  "snarks": 37,
+  "disambiguation_qa": 134,
+  "logical_deduction_seven_objects": 168
+ }
+}
