@@ -19,14 +19,13 @@
   from trained tasks; ties on untrained (−1.0).
 
 ## Next steps (in order)
-0. **bbh-teacherdpo queued on Kaggle (180 min).** Own-vote vs Qwen3-1.7B-vote labels for Qwen2.5-1.5B CoT DPO on the 7 gap
-   tasks, matched pair count, 3 seeds/arm, greedy on the 839 held items. Next: `python experiments/bbh-teacherdpo/analyze.py >
-   experiments/bbh-teacherdpo/results.txt`; `grep -a "^PHASE\|SMOKE\|^gen \|^eval \|^pairs\|SKIP" .../gpu-output/gpu-output.txt | cut -c1-200`.
-   P1 PASS → external small-peer labels beat the own-vote cap (M6 lever: teacher-labelled chain). FAIL → label quality isn't
-   the bottleneck; the lever is the stronger base itself.
-0b. **Base-model question (from bbh-xpanel #112):** Qwen3-1.7B non-thinking ≈ Qwen2.5-3B on gap tasks. Plan a Modal pilot
-   (January credit) of Qwen3-1.7B on 22 BBH tasks: CoT greedy vs PAL greedy vs Qwen3-4B CoT greedy — does my PAL/DPO/router
-   recipe still add on a 2025 base? KV 114 KB/tok: keep k small, save per task.
+0. **bbh-q3base queued on Modal (100 min; held until January credit).** Qwen3-1.7B / Qwen3-4B non-thinking CoT vs PAL
+   greedy on the 22-task held halves (S3G 59.8 reference). Next: `python experiments/bbh-q3base/analyze.py >
+   experiments/bbh-q3base/results.txt`; `grep -a "^arm\|PHASE\|SMOKE\|^TAIL" .../gpu-output/gpu-output.txt | cut -c1-200`.
+   Q2 & Q3 PASS → port PAL DPO + probe router to Qwen3-1.7B, M5' = Qwen3-4B CoT greedy − 2 (Kaggle; KV 114 KB/tok, k small).
+   Q3 FAIL → PAL lever is base-specific; write up, consider thinking mode (token cost!) or distillation.
+0b. bbh-teacherdpo DONE (#113): better labels (.60 vs .33 precision) +1.3 only → own-sample preference training is capped
+   regardless of label source at 1.5B; external labels are not the M6 lever. Stronger base is.
 1. **RG label-free line CLOSED** (#108 rg-lfscale: 3× unlabelled items −0.9). Summary: label-free DPO saturates at own vote;
    verifier pairs help via count but are task-local (rg-transfer: code-style leak). Possible: RG VER + BBH LF mixture (does a BBH
    anchor stop the leak?) — only if cheap.
@@ -38,6 +37,7 @@
    gated2/hybrid share one split; bbh-bimodal's held half = their train half. Never queue two GPU jobs writing one gpu-output/.
 
 ## Done recently (one line each; full record in the journal and READMEs)
+- #113 bbh-teacherdpo (conf., 2 seeds: P1 FAIL +1.3, P2 FAIL +3.1, P3 FAIL 36.8); built + queued bbh-q3base (Modal).
 - #112 bbh-xpanel run 2 (conf.: P1 +14.2, P2' +18.7, P3 PASS; gain = Qwen3-1.7B, not diversity); built + queued bbh-teacherdpo.
 - #111 bbh-xpanel run 1 INVALID (timeouts, no member data); fixed + requeued run 2.
 - #110 bbh-rmpilot (conf.: P1 FAIL +2.9 (bar 3), P2 FAIL AUROC .61, P3 PASS; BoN8 +4.6 desc.); built + queued bbh-xpanel.

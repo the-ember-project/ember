@@ -117,4 +117,8 @@ close a scale gap there. Generality of the BBH recipe is being tested on Reasoni
   (k=2 vote 54.8 > panel), granite-3.3-2B 49.1, vs Qwen2.5-1.5B 33.0, SmolLM2 28.1, Llama-3.2-1B 24.7; Qwen2.5-3B greedy 54.3.
   A newer 1.7B ≈ last year's 3B on BBH logic/language (at ~3× tokens, 595 vs 207). Qwen3 KV is 114 KB/tok → 4× slower on T4.
   q3-vote labels precision .56 vs own vote .37 (expl.). Prior for label use: LLM Jury App. F (cross vs self consensus as RL
-  reward). Next: bbh-teacherdpo (q3 vs own-vote labels for 1.5B CoT DPO, matched pairs, 3 seeds).
+  reward).
+- **bbh-teacherdpo (#113, confirmatory, 2 seeds/arm):** Qwen3-1.7B-vote labels vs own-vote labels for Qwen2.5-1.5B CoT
+  DPO, same own samples, 960 pairs each: pair precision .60 vs .33, but held greedy TCH 36.8 vs OWN 35.5 (+1.3, P1 FAIL),
+  BASE 33.7, still below own MAJ8 38.2 (P3 FAIL). Label quality is not the bottleneck for preference training on own samples
+  (matches rg-confound). Next: bbh-q3base (Qwen3-1.7B/4B CoT vs PAL greedy on 22 tasks; is the PAL lever base-specific?).

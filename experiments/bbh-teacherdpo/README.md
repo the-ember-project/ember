@@ -38,3 +38,20 @@ Written before any output of this job exists. Confirmatory for P1–P3.
   chain (M6) or distillation into the 1.5B vs simply switching base to Qwen3-1.7B. P1 FAIL with P2/P3 FAIL → label
   quality is not the bottleneck for CoT DPO at 1.5B on these tasks (consistent with rg-confound); the practical lever is
   the stronger base model itself.
+
+## Results (session #113, confirmatory; Kaggle 181 min, valid)
+Time guard skipped OWN3/TCH3, so **2 paired seeds per arm** (not 3). All arms valid: unparsed ≤0.7%, final margin 7.4–9.5,
+960 pairs each. Pair label precision (chosen correct): TCH .60/.59 vs OWN .32/.34. Full table: `results.txt`.
+
+| arm | BASE | OWN1 | OWN2 | TCH1 | TCH2 |
+|---|---|---|---|---|---|
+| held CoT greedy macro (7 gap tasks, 839 items) | 33.7 | 36.2 | 34.9 | 37.3 | 36.4 |
+
+- **P1 FAIL:** mean TCH − mean OWN = +1.3 (bar +3; seeds +1.1, +1.5; pooled sign 248 vs 224, p=.29 descriptive).
+- **P2 FAIL:** TCH − BASE = +3.1 (bar +5).
+- **P3 FAIL:** TCH 36.8 < 40.2 (own MAJ8 + 2); TCH greedy does not even reach the own MAJ8 (38.2).
+- Reading: nearly doubling label precision (.33 → .60) at matched pairs/steps moved greedy only +1.3. Same pattern as
+  rg-labelablate/rg-confound: for CoT DPO at 1.5B, label quality is not the bottleneck; label-free (or teacher-labelled)
+  preference training on own samples cannot lift these gap tasks past the own vote. The pre-registered branch: the
+  practical lever is the stronger base model itself (Qwen3-1.7B single sample 51.7 on these items).
+- Per-task swings are large between seeds (disambiguation TCH 52.0 vs 33.6), so ±3 per-task differences are noise.
