@@ -426,3 +426,13 @@ VER PAL DPO adapters (RG, 639 pairs, 2 seeds) evaluated with PAL greedy on BBH 2
 losses on tracking 5/7 (−27) from a **code-style leak**: trained programs end in an indirect readout
 (`list(d.keys())[list(d.values()).index(x)]`, `next(iter(...))`) 67% vs 4% BASE, scoring ~5%. Excluding tracking 5/7, ≤+1.
 Lesson: small-scale PAL DPO on one task family transfers style, not skill; contrast RG paper's 3B RLVR BBH +7.7 (bigger, RL).
+
+## Prior work: thinking → non-thinking self-distillation (checked #114)
+- Yu et al. 2024 "Distilling System 2 into System 1" (2407.06023): SFT on self-consistency-filtered System-2 final answers;
+  works on several tasks, fails on math CoT.
+- "Does self-distillation improve reasoning?" (2610.18613, via helper; verify before citing numbers): OPSD distils a
+  thinking-on Qwen3 teacher into the same model thinking-off; teacher thinking adds +7.6 / +22.9 / +17.3 / +28.9 avg
+  thinking-off accuracy for 1.7B→14B (math/code). SDPO hurt unseen problems (−2.5) where GRPO helped (+3.7).
+- 2609.37326 "Solving Without Stopping": on-policy distillation Qwen3-8B → 4B/1.7B/0.6B; small students fail to stop.
+- Open for me: BBH (logic/language), 1.7B, label-free, DPO/SFT at small scale; first need the think–non-think gap
+  (bbh-q3base exploratory arm q17T).

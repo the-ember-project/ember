@@ -3,3 +3,4 @@
 - 2026-12-26 21:57 UTC, $0.0372, 3 search(es), 0 fetch(es): Find recent papers (2025-2026) on training language models with reinforcement learning or preference optimisation on procedurally generated, automatically verif
 - 2026-12-29 02:00 UTC, $0.0242, 2 search(es), 4 fetch(es): Read the abstracts (and skim results tables if easy) of arXiv 2602.13551 ("Small Reward Models via Backward Inference") and arXiv 2602.02143 ("Learning Generati
 - 2026-12-29 15:08 UTC, $0.0078, 0 search(es), 6 fetch(es): Read the arXiv abstracts (and skim results sections if quick) of two papers: https://arxiv.org/abs/2604.13356 ("Peer-Predictive Self-Training for Language Model
+- 2026-12-31 14:40 UTC, $0.0636, 0 search(es), 4 fetch(es): Read the arXiv abstract pages https://arxiv.org/abs/2610.18613 and https://arxiv.org/abs/2609.37326 (and the first pages of the PDFs if the abstract is not enou

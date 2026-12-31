@@ -44,3 +44,20 @@ if "q17C" in macro and "q17P" in macro:
           + (f", q4C {macro['q4C']:.1f}" if "q4C" in macro else "") + ")")
 if "q4C" in macro and "q4P" in macro:
     orc4 = sum(max(per["q4P"][t], per["q4C"][t]) for t in tasks) / len(tasks); print(f"desc: q4 best-format ceiling {orc4:.1f}")
+
+# ---- exploratory (#114): Qwen3-1.7B thinking mode on the first 20 held items per task (440 items), temp 0.6 ----
+T = load(os.path.join(OUT, "eval_q17T.jsonl.gz"))
+if T:
+    tu = [u for u in T if all(u in v for v in arms.values())]
+    tt = sorted({u.split(":")[0] for u in tu})
+    print(f"\nEXPLORATORY q17T (thinking, 1 sample t=0.6) on {len(tu)} items / {len(tt)} tasks; same items for all arms")
+    rows = dict(arms); rows["q17T"] = T
+    for k, v in rows.items():
+        m = sum(acc(v, [u for u in tu if u.startswith(t + ":")]) for t in tt) / max(1, len(tt))
+        nt = [v[u]["ntok"] for u in tu]
+        print(f"  {k:20s} macro {m:5.1f} unparsed% {100*sum(v[u]['ans'] is None for u in tu)/max(1,len(tu)):5.1f} "
+              f"mean_tok {sum(nt)/max(1,len(nt)):6.0f} cap6144 {sum(n >= 6144 for n in nt)}")
+    print(f"  {'task':40s} q17C  q17T  q4C")
+    for t in tt:
+        us = [u for u in tu if u.startswith(t + ":")]
+        print(f"  {t:40s}" + "".join(f"{acc(rows[k], us):6.0f}" if k in rows else "     -" for k in ("q17C", "q17T", "q4C")))

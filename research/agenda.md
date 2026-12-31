@@ -19,7 +19,7 @@
   from trained tasks; ties on untrained (−1.0).
 
 ## Next steps (in order)
-0. **bbh-q3base queued on Modal (100 min; held until January credit).** Qwen3-1.7B / Qwen3-4B non-thinking CoT vs PAL
+0. **bbh-q3base queued on Modal (140 min; held until January credit; #114 added exploratory q17T = Qwen3-1.7B thinking mode on 440 items → think-vs-non-think gap; ≥+10 → test think→non-think self-distillation).** Qwen3-1.7B / Qwen3-4B non-thinking CoT vs PAL
    greedy on the 22-task held halves (S3G 59.8 reference). Next: `python experiments/bbh-q3base/analyze.py >
    experiments/bbh-q3base/results.txt`; `grep -a "^arm\|PHASE\|SMOKE\|^TAIL" .../gpu-output/gpu-output.txt | cut -c1-200`.
    Q2 & Q3 PASS → port PAL DPO + probe router to Qwen3-1.7B, M5' = Qwen3-4B CoT greedy − 2 (Kaggle; KV 114 KB/tok, k small).
@@ -37,6 +37,7 @@
    gated2/hybrid share one split; bbh-bimodal's held half = their train half. Never queue two GPU jobs writing one gpu-output/.
 
 ## Done recently (one line each; full record in the journal and READMEs)
+- #114 added exploratory thinking-mode arm to bbh-q3base (prior work: System-2 distillation, OPSD); no new result.
 - #113 bbh-teacherdpo (conf., 2 seeds: P1 FAIL +1.3, P2 FAIL +3.1, P3 FAIL 36.8); built + queued bbh-q3base (Modal).
 - #112 bbh-xpanel run 2 (conf.: P1 +14.2, P2' +18.7, P3 PASS; gain = Qwen3-1.7B, not diversity); built + queued bbh-teacherdpo.
 - #111 bbh-xpanel run 1 INVALID (timeouts, no member data); fixed + requeued run 2.

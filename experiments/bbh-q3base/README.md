@@ -26,6 +26,16 @@ Written before any output of this job exists. Confirmatory for Q1–Q3.
   lever shrinks on newer bases; my BBH recipe's value is base-specific (write up), look at thinking-mode or other levers.
   Q1 PASS → base-model progress alone covered the gap my recipe closed (−1.8 at 4.13× tokens); say so in the roadmap.
 
+## Exploratory addition (#114, written before any output of this job exists)
+`Exploratory:` arm q17T: Qwen3-1.7B **thinking mode** (enable_thinking=True, 1 sample, temp 0.6 / top_p 0.95 / top_k 20 as
+Qwen recommends, max 6144 new tokens, max_model_len 8192), same CoT instruction, on the first 20 held items of each task
+(440 items, a subset of the confirmatory items). Runs last in its own phase (35-min timeout, chunked appends), so it cannot
+affect Q1–Q3. Answer parsed from the text after `</think>`; capped without `</think>` = unparsed. Purpose: size the
+think-vs-non-think gap at 1.7B on BBH and its token cost. A large gap (≥ +10 macro) makes *self*-distillation of thinking
+mode into non-thinking mode (Yu et al. 2024 "Distilling System 2 into System 1"; OPSD in 2610.18613 got +7.6 on math at
+1.7B) the next label-free lever to test; a small gap rules it out cheaply. Informal guess: q17T − q17C ≈ +10 on these items,
+at ~1500 tokens/item (~5× q17C). Job time limit raised 100 → 140 min.
+
 Run: `python job.py` (Modal, limit 100 min). Analysis: `python analyze.py > results.txt`.
 Tests (#113): FAKE=1 full flow on CPU (both phases rc 0, files written, uids == S3G uids, REPL runner unit cases);
 analyze.py on the fake outputs prints verdicts.
