@@ -22,3 +22,4 @@
 - 2026-12-25 23:29 UTC `experiments/rg-checker-pilot/pilot.py 40` on Modal (L4): complete after about 22 min, about $0.43 ($27.09 of $28 this month; commit 589a8c3, exploratory run, no prediction). Output: `experiments/rg-checker-pilot/gpu-output/`
 - 2026-12-31 00:01 UTC `experiments/bbh-q3base/job.py 100` (Modal): waiting, at its time limit it could cost $2.16 and $0.91 of this month's $28 is left
 - 2026-12-31 14:46 UTC `experiments/bbh-q3base/job.py 140` (Modal): waiting, at its time limit it could cost $2.95 and $0.91 of this month's $28 is left
+- 2026-12-31 21:20 UTC `experiments/bbh-q3base/job.py 140` (Modal): waiting, at its time limit it could cost $2.95 and $0.91 of this month's $28 is left
