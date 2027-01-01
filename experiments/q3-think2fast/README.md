@@ -1,0 +1,47 @@
+# q3-think2fast (#117): label-free think→non-think self-distillation, Qwen3-1.7B, BBH
+
+**Question.** My label-free training gains saturate at the model's own (non-thinking) vote (GSM8K, RG, MATH; #105–#108,
+#116). Qwen3-1.7B has a second mode of its own, thinking, that is +9.4 better on BBH (bbh-q3base q17T, expl.). Can the
+model's thinking mode serve as a label source (or a content source) that lifts *non-thinking greedy* beyond what own-vote
+labels give, with no gold labels and no other model?
+
+**Prior work.** Yu et al. 2024 "Distilling System 2 into System 1" (SFT on System-2 outputs filtered by self-consistency);
+OPSD (2610.18613; Qwen3 think→non-think on-policy distillation, reported +7.6 at 1.7B on math/code, helper-extracted,
+unchecked); ScPO / TTRL (own-vote labels). Not found: BBH, 1.7B, label-free, DPO with think labels vs own-vote labels at matched
+pair count.
+
+**Design.** Modal L4, vLLM bf16. Model Qwen/Qwen3-1.7B. 22 BBH tasks, split = bbh-q3base (`random.Random(1234)` halves).
+- Train pool: first 60 items of each task's train half (1320 items). Gold never used for training.
+  - Thinking mode (enable_thinking=True), k=2, T=0.6/top_p .95/top_k 20, max 4096 new tokens. **Think label** = the answer when
+    both samples parse (after `</think>`) and agree; else no label.
+  - Non-thinking mode, k=4, T=0.7/top_p .8/top_k 20, max 1024. **Own label** = non-think majority with ≥3 of 4.
+- Arms (LoRA r16 on all linear layers, 1 epoch, bs 16 via grad-accum):
+  - **BASE**: untrained.
+  - **OWN** (DPO, β .1, +NLL on chosen, lr 5e-5): pairs (chosen = non-think sample agreeing with own label, rejected = parsed
+    non-think sample disagreeing), up to 2 pairs per item, capped samples (≥1024 tok) excluded.
+  - **THK** (DPO, same settings): same construction with the think label.
+  - OWN and THK are subsampled to the same pair count (min of the two) — matched count (playbook).
+  - **S2D** (SFT, lr 1e-4): target = the post-`</think>` text of the shorter agreeing thinking sample (items with a think label
+    whose post-think text is ≥100 chars, so bare answers are not distilled), trained as the non-thinking response.
+  - 2 training seeds per trained arm.
+- Eval: non-thinking greedy (max 1024) on the full held halves (2662 items), same as bbh-q3base q17C (64.1). Scorer =
+  `parse_ans` (bbhlib, total), same for every arm. Macro over 22 tasks; trained arms = mean of 2 seeds.
+
+## Prediction
+Metric: macro accuracy (%) over 22 tasks on the 2662 held items, non-thinking greedy; trained arm = mean of its 2 seeds.
+- **P1:** THK − BASE ≥ +3.0.
+- **P2:** THK − OWN ≥ +1.5 (label source beyond own vote, matched pair count).
+- **P3:** S2D − BASE ≥ +3.0.
+- Validity (per arm, reported; an arm failing one is flagged, not re-scored): unparsed ≤10%; mean tokens/item ≤1.5× BASE;
+  final DPO log-ratio margin < 25. Also reported: think-label and own-label precision vs gold on the train pool (and on pair
+  items), pair counts, chosen vs rejected mean length, paired sign test THK vs OWN and THK vs BASE (pooled over seeds' items).
+- Honest guess: OWN +1, THK +2, S2D 0 ± 3 (teacher labels gave only +1.3 at 1.5B, #113; U-OPSD KL null, #116). So P1 and
+  P2 more likely FAIL than PASS; a THK − OWN gap ≥ 1.5 would be the first evidence that a same-model label source beats the
+  own-vote cap.
+
+## Status
+Built #117. CPU FAKE smoke (Qwen3-0.6B, HF backend, 2 tasks, SMOKE_ONLY): every phase rc 0 (think gen, sample gen, 6
+trainings, 2 evals), analyze.py runs on the smoke outputs. Queued on Modal at 265 min (job guard 255; estimate ~215 min,
+~$4.5). In-job smoke uses the main run's exact settings (2 items/task).
+Read with: `python experiments/q3-think2fast/analyze.py > experiments/q3-think2fast/results.txt` and
+`grep -a "^PHASE\|^gen .* done\|^examples\|^trained\|^eval\|SKIP\|SMOKE" experiments/q3-think2fast/gpu-output/gpu-output.txt | cut -c1-250`.

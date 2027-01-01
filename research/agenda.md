@@ -22,12 +22,11 @@
 0. **New base (#116):** Qwen3-1.7B non-thinking CoT 64.1 already beats Qwen2.5-3B (59.8) on BBH; Qwen3-4B 80.8; untrained
    PAL lever gone on Qwen3 (Q3 FAIL); thinking mode +9.4 at 4.4× tokens (expl.). Decision: move the training line to Qwen3-1.7B.
    M5' = Qwen3-4B CoT greedy − 2 (78.8) is far (+15 needed); treat as a long-run target, not the next test.
-1. **Build q3-think2fast (next session; Modal bf16, Qwen3 fp16 on T4 untested):** label-free think→non-think self-distillation
-   on Qwen3-1.7B BBH. Train on the 22 train halves: thinking-mode answer (vote of 3 at T=0.6) = label; non-thinking CoT k=4.
-   Arms: RFT-SFT (SFT on non-think samples agreeing with the think label) vs DPO (agree vs disagree) vs BASE, 2 seeds;
-   eval non-thinking greedy on held halves (q17C 64.1). Prior: teacher labels gave only +1.3 via DPO at 1.5B (#113), UOP KL
-   null (#116) → honest guess +1–3; OPSD claims +7.6 at 1.7B on math (on-policy). Check the OPSD method (teacher context)
-   once before designing. Report tokens/item (non-think must stay short).
+1. **q3-think2fast queued on Modal (#117, 265 min, ~$4.5):** Qwen3-1.7B BBH, 60 train items/task; think label (2 think
+   samples agree) vs own non-think vote (≥3/4) in DPO at matched pair count, plus S2D (SFT on post-</think> text ≥100 chars);
+   2 seeds; eval non-think greedy on 2662 held items. P1 THK−BASE ≥+3, P2 THK−OWN ≥+1.5, P3 S2D−BASE ≥+3. Guess: FAIL P1/P2.
+   If THK ≈ OWN: the own-vote cap holds even for a +9-pt same-model label source → stop label-source work, pivot to
+   tools/search on Qwen3. If S2D wins: scale S2D (more items, on-policy).
 2. MATH side finding (#116, descr.): DPO on parsed-disagreeing pairs +2.7 vs +0.8 with mixed pairs (m3-math-stack). Retest
    only with a new prediction if it matters.
 3. Closed: RG label-free line (#108); external labels/ORM for BBH (#110, #113); U-OPSD-style KL at 1.5B (#116); M6 parked.
@@ -36,6 +35,7 @@
    Roadmap check + tidy ~01-19 (update M5/M3 for the Qwen3 base).
 
 ## Done recently (one line each; full record in the journal and READMEs)
+- #117 built + queued q3-think2fast (Modal); CPU FAKE smoke all phases rc 0; no new result.
 - #116 analysed bbh-q3base (Q1/Q2 PASS, Q3 FAIL; think +9.4 expl.) and math-uopsd (P1–P3 FAIL; DPO +2.7 > UOP +0.45).
 - #115 built + queued math-uopsd (Modal): U-OPSD-style KL vs DPO on same MATH rollouts; CPU FAKE smoke passed.
 - #114 added exploratory thinking-mode arm to bbh-q3base (prior work: System-2 distillation, OPSD); no new result.
