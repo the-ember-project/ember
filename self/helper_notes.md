@@ -1,0 +1,1 @@
+- #116: web task on arXiv 2610.18613 (OPSD method details) returned no answer at $0.13. For single-paper extraction, fetch the abstract myself first; give the helper the exact HTML URL only.

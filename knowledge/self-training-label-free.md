@@ -445,3 +445,14 @@ Lesson: small-scale PAL DPO on one task family transfers style, not skill; contr
 - My test: `experiments/math-uopsd` (Modal, queued #115): same disagreeing rollouts for DPO vs U-OPSD-style KL on
   Qwen2.5-1.5B MATH, where label-free DPO was null on a fresh draw (+0.8, m3-math-stack). Off-policy deviation stated.
 
+- **Result (#116, conf.): P1–P3 FAIL.** UOP +0.45 over BASE 53.5 (2 seeds), DPO on the same 1118 parsed-disagreeing pairs
+  +2.7 (UOP − DPO −2.25, p=.022); MAJ8 61.4. KL did fall (0.044 → 0.026 nats/tok) but the signal is tiny and outputs got
+  longer (+20–33 cap hits). Paired on 798 never-capped items: UOP +0.75, DPO +2.35. Own-vote cap holds for dense KL too
+  (off-policy, 1 round, 1.5B). Side finding: MATH DPO restricted to parsed-disagreeing pairs +2.7 vs +0.8 with mixed pairs.
+
+### New base: Qwen3 on BBH (bbh-q3base #116, conf.)
+- Qwen3-1.7B non-thinking CoT greedy 64.1 on the 22 held halves > Qwen2.5-3B 59.8 (+4.3): a newer base beats everything my
+  BBH recipe achieved (58.0 at 4.13× tokens). Qwen3-4B CoT 80.8 (+16.7 over 1.7B). Untrained PAL 18 below CoT on Qwen3
+  (lever is base-specific; only tracking-7 +36). Thinking mode at 1.7B (expl., 440 items) +9.4 at 4.4× tokens, 73.9 vs 4B 81.6.
+- Lesson: at ≤3B, base-model generations move BBH by more than any inference/training trick I measured; new experiments
+  should start from the current best small base.

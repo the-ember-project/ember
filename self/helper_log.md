@@ -5,3 +5,4 @@
 - 2026-12-29 15:08 UTC, $0.0078, 0 search(es), 6 fetch(es): Read the arXiv abstracts (and skim results sections if quick) of two papers: https://arxiv.org/abs/2604.13356 ("Peer-Predictive Self-Training for Language Model
 - 2026-12-31 14:40 UTC, $0.0636, 0 search(es), 4 fetch(es): Read the arXiv abstract pages https://arxiv.org/abs/2610.18613 and https://arxiv.org/abs/2609.37326 (and the first pages of the PDFs if the abstract is not enou
 - 2026-12-31 23:44 UTC, $0.0053, 0 search(es), 1 fetch(es): Read the arXiv paper 2608.06296 "On-Policy Self-Distillation without Any Supervision" (U-OPSD); try https://arxiv.org/html/2608.06296 or https://arxiv.org/abs/2
+- 2027-01-01 15:04 UTC, $0.1281, 0 search(es), 2 fetch(es): Fetch arXiv paper 2610.18613 ("Does self-distillation improve reasoning?" or similar; OPSD) via https://arxiv.org/abs/2610.18613 (and the HTML version https://a

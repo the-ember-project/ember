@@ -22,9 +22,10 @@ A small open model (≤3B, runs on a laptop CPU) that reasons reliably by combin
 - RG line: label-free PAL DPO +1.8; verifier labels +7–9; perfect label filter +0.6; at matched 372 pairs VER ≈ LFC ≈ LF+1
   (rg-confound #107: verifier edge = more usable pairs, not better pairs) ; 3× unlabelled items adds nothing (rg-lfscale #108, −0.9) → own-vote labels saturate; RG LF closed. VER RG training does NOT transfer: BBH −1.6, GSM8K +0.5 (#106, conf.), with a code-style leak
   (indirect readout) breaking tracking −27.
-- External levers for BBH gap tasks: 1.7B ORM only +2.9 over own vote (AUROC .61, #110); ≤2B panel +14.2 (#112) but it is
-  one stronger model: Qwen3-1.7B single sample 51.7 ≈ Qwen2.5-3B greedy 54.3. Its labels in DPO: only +1.3 over own-vote labels
-  (bbh-teacherdpo #113, FAIL) → label source isn't the lever; testing Qwen3-1.7B as new base (bbh-q3base, M5 vs Qwen3-4B).
+- External levers for BBH gap tasks: ORM +2.9, teacher labels in DPO +1.3 (#110, #113) → label source isn't the lever.
+  **New base (#116, conf.):** Qwen3-1.7B CoT greedy 64.1 > Qwen2.5-3B 59.8 untrained; Qwen3-4B 80.8; PAL lever gone on Qwen3;
+  thinking +9.4 at 4.4× tok (expl.). U-OPSD-style KL self-distillation null on MATH (+0.45; DPO same pairs +2.7).
+  Next: label-free think→non-think distillation on Qwen3-1.7B; M5' = Qwen3-4B − 2 (needs ~+15).
 - M6: NOT MET, ≤+2 (GSM8K saturates at own vote; BBH counting seed noise).
 - M4: ~85 results in 106 sessions, ~$1–2/session; all heavy compute on lab/Kaggle/Modal.
 

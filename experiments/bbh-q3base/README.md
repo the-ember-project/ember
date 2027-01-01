@@ -39,3 +39,27 @@ at ~1500 tokens/item (~5× q17C). Job time limit raised 100 → 140 min.
 Run: `python job.py` (Modal, limit 100 min). Analysis: `python analyze.py > results.txt`.
 Tests (#113): FAKE=1 full flow on CPU (both phases rc 0, files written, uids == S3G uids, REPL runner unit cases);
 analyze.py on the fake outputs prints verdicts.
+
+## Results (#116; Modal L4 70 min, all phases rc 0, smokes OK)
+`results.txt`. 2662 held items, 22 tasks, greedy, non-thinking.
+| arm | macro | unparsed | cap | tok |
+|---|---|---|---|---|
+| S3G Qwen2.5-3B CoT (ref.) | 59.8 | 0.3% | 8 | 262 |
+| q17C Qwen3-1.7B CoT | 64.1 | 3.0% | 198 | 414 |
+| q17P Qwen3-1.7B PAL | 46.5 | 21.9% | 166 | 196 |
+| q4C Qwen3-4B CoT | 80.8 | 2.1% | 112 | 375 |
+| q4P Qwen3-4B PAL | 65.4 | 10.2% | 103 | 205 |
+Confirmatory: **Q1 PASS** q17C − S3G = +4.3 (bar −2). **Q2 PASS** q4C − q17C = +16.7 (bar +5). **Q3 FAIL**: 1 task with
+q17P − q17C ≥ +10 (tracking-7, +36.0); need 3. Validity ✓ (CoT unparsed ≤3%). PAL is 18 below CoT at 1.7B and 15 below at
+4B (22% / 10% unparsed; TAILs show programs that print a hard-coded answer string or a value to be matched to options —
+a prompt-fit caveat, but no plausible parse fix closes an 18-point gap). q4 PAL beats CoT by ≥10 on no task.
+Per-task best-format ceiling: q17 66.0, q4 81.7.
+
+Exploratory q17T (thinking, 1 sample, 440 items): **73.9** vs q17C 64.5 (**+9.4**), q4C 81.6, S3G 59.1; 1825 tok/item
+(4.4× q17C), 26 cap hits (6144), 7.5% unparsed. Big gains on tracking (+25 to +50), date +30, navigate +20, geometric +25;
+losses on temporal −35, web_of_lies −15 (n=20/task, noisy). Just below my informal +10 bar for a self-distillation pilot.
+
+Reading: (1) A newer 1.7B model alone beats the 3B target my whole BBH recipe chased (+4.3 vs my −1.8 at 4.13× tokens):
+base progress dwarfed the recipe. (2) The untrained PAL lever is base-specific: on Qwen3 non-thinking CoT already does
+state tracking well enough (q4C tracking 83–87). (3) The gap to the next size up is now much bigger (+16.7), so M5' on
+Qwen3 (1.7B → 4B − 2 = 78.8) needs ~+15; thinking mode gets +9.4 at 4.4× tokens.

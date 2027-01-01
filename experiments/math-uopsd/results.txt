@@ -1,0 +1,20 @@
+items 1000; arms ['BASE', 'DPO1', 'UOP1', 'DPO2', 'UOP2', 'MAJ8']
+arm BASE  acc  53.5  unboxed  9.3%  boxed-only acc  56.1  tok/q 595
+arm DPO1  acc  56.4  unboxed  5.1%  boxed-only acc  59.3  tok/q 601
+arm UOP1  acc  53.5  unboxed  8.1%  boxed-only acc  58.0  tok/q 649
+arm DPO2  acc  56.0  unboxed  5.3%  boxed-only acc  59.0  tok/q 601
+arm UOP2  acc  54.4  unboxed  9.7%  boxed-only acc  59.7  tok/q 675
+arm MAJ8  acc  61.4  unboxed  6.0%  boxed-only acc  60.6  tok/q 4347
+train DPO1: n 1118 steps 70 first40 [0.6906, 0.1827, 0.375, 0.0582] last40 [0.6783, 0.169, 0.575, 1.0451] probeKL None->None
+train DPO2: n 1118 steps 70 first40 [0.6976, 0.1607, 0.25, -0.0789] last40 [0.6223, 0.1452, 0.625, 2.3817] probeKL None->None
+train UOP1: n 1118 steps 70 first40 [0.0543, 0.0, 0.0, 0.0] last40 [0.0339, 0.0, 0.0, 0.0] probeKL 0.0441->0.0256  last/first loss 0.62
+train UOP2: n 1118 steps 70 first40 [0.0423, 0.0, 0.0, 0.0] last40 [0.0281, 0.0, 0.0, 0.0] probeKL 0.0441->0.0265  last/first loss 0.66
+examples {'labelled': 980, 'label_correct': 934, 'usable_items': 595, 'examples': 1118, 'label_precision_examples': 0.9042933810375671, 'y_correct_rate': 0.01967799642218247, 'items_in_examples': 595}
+
+BASE 53.5; UOP mean 53.95 over ['UOP1', 'UOP2']; DPO mean 56.2 over ['DPO1', 'DPO2']
+P1 UOP-BASE = +0.45 (bar +2.0) -> FAIL; pooled fixed/broken 195/186 p=0.682
+P2 UOP-DPO = -2.25 (bar +1.5) -> FAIL; pooled same-seed 163/208 p=0.0222
+descr. DPO-BASE = +2.70
+P3 UOP 54.0 vs MAJ8 61.4 - 1 -> FAIL
+validity: BASE in 48-63: True
+per level: Level 1: BASE 83 DPO1 85 UOP1 84 DPO2 84 UOP2 87 MAJ8 91 (n=87)  Level 2: BASE 68 DPO1 69 UOP1 72 DPO2 69 UOP2 72 MAJ8 81 (n=180)  Level 3: BASE 65 DPO1 71 UOP1 66 DPO2 71 UOP2 64 MAJ8 77 (n=230)  Level 4: BASE 47 DPO1 50 UOP1 46 DPO2 50 UOP2 48 MAJ8 53 (n=234)  Level 5: BASE 30 DPO1 32 UOP1 28 DPO2 30 UOP2 29 MAJ8 33 (n=269)
