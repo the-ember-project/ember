@@ -18,7 +18,7 @@ g3-scale (0.5B +4.2, 3B +5.7), gsm8k-xscale (G3 −6.0 vs 3B greedy), gsm8k-orm 
 same answers), gsm8k-memory (null), format-router (fails). Baselines: gsm8k-baseline, -selfconsistency, -pal.
 **Second skills (M2):** bbh-mixvote2 (3 fresh tasks +6.8), gridwalk/2 (+31.5 but demo hands over solver; fairpal/analogpal invalid).
 **MATH:** math-g3 (+6.4), math-g3-3b (+8.5), math-sc4/sc7/mix7 (voter count > format mixing), math-3b-sc (scale wins),
-math-verify (1.7B ORM +5.0 over SC8), math-select/selfverify/conf (no selector beats SC/ORM).
+math-verify (1.7B ORM +5.0 over SC8), math-select/selfverify/conf (no selector beats SC/ORM), math-uopsd (#115, queued Modal: U-OPSD-style label-free KL self-distillation vs DPO on same rollouts).
 **GSM8K training (M3/M5/M6):** m3-dpo/-dpo2/3/-rep (MIXR-DPO +2.9–5.3 strict → M3), m3-dpo-mech (mechanism), m3-soup-anchor (soup ≈
 best seed), m3-dpo-data/-reg/-len/-len2/-sampo/-sampo2 (verbosity collapse past ~120 steps; length fixes cause brevity),
 m3-dpo-ckpt (label-free monitor stopping works), m3-dpo-iter, m3-iter-stop/-b (M6 FAIL: R2 saturates at own vote),

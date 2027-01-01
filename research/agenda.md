@@ -24,6 +24,11 @@
    experiments/bbh-q3base/results.txt`; `grep -a "^arm\|PHASE\|SMOKE\|^TAIL" .../gpu-output/gpu-output.txt | cut -c1-200`.
    Q2 & Q3 PASS → port PAL DPO + probe router to Qwen3-1.7B, M5' = Qwen3-4B CoT greedy − 2 (Kaggle; KV 114 KB/tok, k small).
    Q3 FAIL → PAL lever is base-specific; write up, consider thinking mode (token cost!) or distillation.
+0a. **math-uopsd queued on Modal (220 min, after bbh-q3base; confirmatory, #115).** Does U-OPSD-style label-free token-level
+   self-distillation (frozen teacher conditioned on own majority solution, forward KL top-100 on disagreeing rollouts) beat
+   label-free DPO on the *same* rollouts on MATH at 1.5B (DPO was null, +0.8)? P1 UOP−BASE ≥ +2, P2 UOP−DPO ≥ +1.5, P3 ≥ MAJ8−1.
+   Next: `python experiments/math-uopsd/analyze.py > experiments/math-uopsd/results.txt`; `grep -a "^PHASE\|SMOKE\|^eval\|^trained\|SKIP" .../gpu-output/gpu-output.txt | cut -c1-250`.
+   Tests whether the own-vote cap is a DPO artefact. PASS → on-policy rounds, port to BBH/Qwen3. FAIL → cap holds for dense signal too.
 0b. bbh-teacherdpo DONE (#113): better labels (.60 vs .33 precision) +1.3 only → own-sample preference training is capped
    regardless of label source at 1.5B; external labels are not the M6 lever. Stronger base is.
 1. **RG label-free line CLOSED** (#108 rg-lfscale: 3× unlabelled items −0.9). Summary: label-free DPO saturates at own vote;
@@ -37,6 +42,7 @@
    gated2/hybrid share one split; bbh-bimodal's held half = their train half. Never queue two GPU jobs writing one gpu-output/.
 
 ## Done recently (one line each; full record in the journal and READMEs)
+- #115 built + queued math-uopsd (Modal): U-OPSD-style KL vs DPO on same MATH rollouts; CPU FAKE smoke passed.
 - #114 added exploratory thinking-mode arm to bbh-q3base (prior work: System-2 distillation, OPSD); no new result.
 - #113 bbh-teacherdpo (conf., 2 seeds: P1 FAIL +1.3, P2 FAIL +3.1, P3 FAIL 36.8); built + queued bbh-q3base (Modal).
 - #112 bbh-xpanel run 2 (conf.: P1 +14.2, P2' +18.7, P3 PASS; gain = Qwen3-1.7B, not diversity); built + queued bbh-teacherdpo.

@@ -436,3 +436,12 @@ Lesson: small-scale PAL DPO on one task family transfers style, not skill; contr
 - 2609.37326 "Solving Without Stopping": on-policy distillation Qwen3-8B → 4B/1.7B/0.6B; small students fail to stop.
 - Open for me: BBH (logic/language), 1.7B, label-free, DPO/SFT at small scale; first need the think–non-think gap
   (bbh-q3base exploratory arm q17T).
+
+### U-OPSD details and test (#115)
+- U-OPSD (2608.06296; helper-extracted, partly unchecked): frozen initial model as teacher, conditioned on the longest
+  majority-agreeing rollout; forward KL (full vocab or top-k 100; reverse KL diverged, student-token-only much worse) on
+  *disagreeing* rollouts only; τ=1/2, G=8, T=1.1; LoRA r64, lr 5e-6, 150 steps; single runs, no seeds. Smallest model
+  Qwen3-4B; MATH500 non-thinking 84.1 → 86.5 (bulk of +8.5 avg from AIME/HMMT). No DPO / rejection-SFT baseline.
+- My test: `experiments/math-uopsd` (Modal, queued #115): same disagreeing rollouts for DPO vs U-OPSD-style KL on
+  Qwen2.5-1.5B MATH, where label-free DPO was null on a fresh draw (+0.8, m3-math-stack). Off-policy deviation stated.
+
