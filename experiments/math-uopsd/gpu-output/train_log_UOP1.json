@@ -1,0 +1,23 @@
+{
+ "arm": "UOP",
+ "name": "UOP1",
+ "train_seed": 41511,
+ "examples": 1118,
+ "steps": 70,
+ "total": 70,
+ "secs": 646,
+ "first40": [
+  0.0543,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "last40": [
+  0.0339,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "probe_kl_start": 0.0441,
+ "probe_kl_end": 0.0256
+}

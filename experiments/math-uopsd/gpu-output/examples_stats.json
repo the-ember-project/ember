@@ -1,0 +1,9 @@
+{
+ "labelled": 980,
+ "label_correct": 934,
+ "usable_items": 595,
+ "examples": 1118,
+ "label_precision_examples": 0.9042933810375671,
+ "y_correct_rate": 0.01967799642218247,
+ "items_in_examples": 595
+}

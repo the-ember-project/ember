@@ -306,6 +306,34 @@
       "id": "9d8082ed82f246db9a4588ea47da5a08",
       "minutes": 22,
       "finished": "2026-12-25T23:29:39+00:00"
+    },
+    {
+      "line": "experiments/bbh-q3base/job.py 140",
+      "folder": "experiments/bbh-q3base",
+      "limit": 140,
+      "source": "commit bfccaa9, prediction b05413f836b5",
+      "submitted": "2027-01-01T00:21:08+00:00",
+      "pending": false,
+      "dollars": 1.38,
+      "status": "complete",
+      "from_queue": true,
+      "id": "00a801bb31ba4866b698f57297c66c11",
+      "minutes": 70,
+      "finished": "2027-01-01T01:31:26+00:00"
+    },
+    {
+      "line": "experiments/math-uopsd/run.py 220",
+      "folder": "experiments/math-uopsd",
+      "limit": 220,
+      "source": "commit bfccaa9, prediction e7f9d5810653",
+      "submitted": "2027-01-01T01:31:26+00:00",
+      "pending": false,
+      "dollars": 2.79,
+      "status": "complete",
+      "from_queue": true,
+      "id": "84cfca10bb42461b89b8a3d7ccc1740d",
+      "minutes": 142,
+      "finished": "2027-01-01T03:53:06+00:00"
     }
   ]
 }

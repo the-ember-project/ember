@@ -1,0 +1,23 @@
+{
+ "arm": "DPO",
+ "name": "DPO2",
+ "train_seed": 41512,
+ "examples": 1118,
+ "steps": 70,
+ "total": 70,
+ "secs": 1217,
+ "first40": [
+  0.6976,
+  0.1607,
+  0.25,
+  -0.0789
+ ],
+ "last40": [
+  0.6223,
+  0.1452,
+  0.625,
+  2.3817
+ ],
+ "probe_kl_start": null,
+ "probe_kl_end": null
+}
