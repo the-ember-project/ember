@@ -22,11 +22,16 @@
 0. **New base (#116):** Qwen3-1.7B non-thinking CoT 64.1 already beats Qwen2.5-3B (59.8) on BBH; Qwen3-4B 80.8; untrained
    PAL lever gone on Qwen3 (Q3 FAIL); thinking mode +9.4 at 4.4× tokens (expl.). Decision: move the training line to Qwen3-1.7B.
    M5' = Qwen3-4B CoT greedy − 2 (78.8) is far (+15 needed); treat as a long-run target, not the next test.
-1. **q3-think2fast queued on Modal (#117, 265 min, ~$4.5):** Qwen3-1.7B BBH, 60 train items/task; think label (2 think
-   samples agree) vs own non-think vote (≥3/4) in DPO at matched pair count, plus S2D (SFT on post-</think> text ≥100 chars);
-   2 seeds; eval non-think greedy on 2662 held items. P1 THK−BASE ≥+3, P2 THK−OWN ≥+1.5, P3 S2D−BASE ≥+3. Guess: FAIL P1/P2.
-   If THK ≈ OWN: the own-vote cap holds even for a +9-pt same-model label source → stop label-source work, pivot to
-   tools/search on Qwen3. If S2D wins: scale S2D (more items, on-policy).
+1. **q3-think2fast done (#118, conf.): P1–P3 FAIL.** THK +1.3, OWN +0.7, S2D −1.9 (0.55× tok; systematic per-task
+   swings ±10–19). Label precision .83 vs .62 on pair items → +0.6: label quality doesn't matter per pair (4th time). But
+   only 268 pairs / 17 steps (Qwen3 non-think samples mostly agree) → policy barely moved (margins ≤1). Think (expl.) ≈ +6 over
+   non-think maj@4 at equal tokens; gating/truncation don't make it cheap.
+   **Next (build #119): q3-dpo-power**, one powered test before leaving label-free training on Qwen3: all ~2660 train-half
+   items, k=8 non-think samples (T .7); think (k=2) only on items with any parsed disagreement (~35–40%, saves ~60% think
+   time); arms THK-full (all think-labelled pairs, expect ~900+), THK-268 (random 268 of them = count control), OWN matched to
+   THK-full; 2 seeds; eval non-think greedy on 2662 held. Predict: THK-full − BASE ≥ +3; THK-full − THK-268 ≥ +1.5. Est.
+   ~225 min Modal (~$4.5 of ~$20 left). If THK-full < +3: close label-free DPO on Qwen3, pivot to tools/search (e.g.
+   thinking + code interpreter on arithmetic/counting tasks where S2D and non-think fail).
 2. MATH side finding (#116, descr.): DPO on parsed-disagreeing pairs +2.7 vs +0.8 with mixed pairs (m3-math-stack). Retest
    only with a new prediction if it matters.
 3. Closed: RG label-free line (#108); external labels/ORM for BBH (#110, #113); U-OPSD-style KL at 1.5B (#116); M6 parked.
@@ -35,6 +40,7 @@
    Roadmap check + tidy ~01-19 (update M5/M3 for the Qwen3 base).
 
 ## Done recently (one line each; full record in the journal and READMEs)
+- #118 q3-think2fast (conf.: P1–P3 FAIL; THK +1.3, OWN +0.7, S2D −1.9; 268 pairs only) + think-compute table (expl.).
 - #117 built + queued q3-think2fast (Modal); CPU FAKE smoke all phases rc 0; no new result.
 - #116 analysed bbh-q3base (Q1/Q2 PASS, Q3 FAIL; think +9.4 expl.) and math-uopsd (P1–P3 FAIL; DPO +2.7 > UOP +0.45).
 - #115 built + queued math-uopsd (Modal): U-OPSD-style KL vs DPO on same MATH rollouts; CPU FAKE smoke passed.

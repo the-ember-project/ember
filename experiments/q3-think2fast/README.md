@@ -45,3 +45,41 @@ trainings, 2 evals), analyze.py runs on the smoke outputs. Queued on Modal at 26
 ~$4.5). In-job smoke uses the main run's exact settings (2 items/task).
 Read with: `python experiments/q3-think2fast/analyze.py > experiments/q3-think2fast/results.txt` and
 `grep -a "^PHASE\|^gen .* done\|^examples\|^trained\|^eval\|SKIP\|SMOKE" experiments/q3-think2fast/gpu-output/gpu-output.txt | cut -c1-250`.
+Ran on Modal 2027-01-02 (191 min, ~$3.76), all phases rc 0, in-job smoke OK.
+
+## Results (#118) — confirmatory, all three predictions FAIL
+| arm | macro (2 seeds) | unparsed | tok/item | vs BASE |
+|---|---|---|---|---|
+| BASE | 64.50 | 3.0% | 416 | — |
+| OWN | 65.16 / 65.20 → 65.18 | 2.9 / 3.8% | 413 / 439 | +0.68 |
+| THK | 65.81 / 65.81 → 65.81 | 2.5 / 2.5% | 454 / 438 | +1.30 |
+| S2D | 62.61 / 62.56 → 62.59 | 0.4 / 0.2% | 235 / 226 (0.55×) | −1.91 |
+
+- **P1 FAIL** THK − BASE +1.30 (bar +3); pooled paired fixed/broken 636/560, p=.03 (pooled seeds count items twice).
+- **P2 FAIL** THK − OWN +0.63 (bar +1.5); 599/563, p=.30.
+- **P3 FAIL** S2D − BASE −1.91 (bar +3); 730/814, p=.035 (worse).
+- Validity: every arm unparsed ≤10%, tokens ≤1.5× BASE; DPO final margins 0.28–1.0 (far below 25).
+- Labels on the 1320-item pool: think label (2 agreeing think samples) on 920 items, 825 correct (.90); own label (≥3/4)
+  964 items, 776 correct (.80). **On the pair items** precision THK .83 vs OWN .62, yet the outcome gap is +0.6.
+- **Main caveat (weak training):** OWN had only 268 raw pairs (Qwen3 non-think samples mostly agree), so both DPO arms got
+  268 pairs = 17 steps; loss moved 0.69 → 0.66–0.69, margins ≤1. The policy barely moved. So this says "at 268 pairs the
+  label source doesn't matter", not that a better label source can't help at real training strength.
+- S2D (SFT on post-</think> text, 729 ex, 46 steps) moved the model a lot: tokens halved, unparsed → 0.3%. Its per-task
+  effects are systematic (seed-to-seed Spearman .84): + logical_deduction_7 +18.4, tracking_5 +16.8, disambiguation +10.8,
+  tracking_7 +8.0; − multistep_arithmetic −19.2, snarks −13.5, object_counting −11.6, penguins −11.0, ruin_names −10.0.
+  Reading (expl.): post-think summaries carry a compact state trace (good for tracking/deduction) but drop the arithmetic
+  steps. Per-task oracle max(BASE, S2D) would be only ≈ +2.7.
+- Think−non-think gap on the train pool per task vs S2D gain: Spearman .26 (p .24), vs THK gain .21 — weak.
+
+### Exploratory: thinking vs non-thinking compute on the 1320 train-pool items (gold used only to score)
+| policy | macro | tokens (× non-think single) |
+|---|---|---|
+| non-think single sample | 64.2 | 1.00 |
+| non-think maj@4 | 70.0 | 4.0 |
+| think single (unparsed counted wrong) | 70.8 | 4.1 |
+| think single, fall back to non-think if unparsed | 75.8 | 4.3 |
+| gate: 2 non-think agree → answer, else think (35% think) | 74.5 | 3.9 |
+| gate3 / gate4 (3 or 4 agree) | 77.2 / 77.7 | 5.4 / 6.6 |
+| think if it finishes ≤B tokens else non-think, B=1024/2048/3000 | 69.2 / 74.6 / 76.1 | 2.8 / 3.6 / 4.0 |
+Thinking beats non-think voting at equal tokens (+6), but nothing buys it cheaply: agreement gating saves ~nothing
+(hard items get long thoughts) and truncation budgets trade roughly linearly. 13% of think samples hit the 4096 cap.

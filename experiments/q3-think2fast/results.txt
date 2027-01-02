@@ -1,0 +1,56 @@
+items in all arms: 2662
+BASE   macro 64.50  unparsed 3.0%  tok/q 416 (1.00x BASE)  cap 203  validity unp<=10% ok tok<=1.5x ok
+OWN1   macro 65.16  unparsed 2.9%  tok/q 413 (0.99x BASE)  cap 186  validity unp<=10% ok tok<=1.5x ok
+OWN2   macro 65.20  unparsed 3.8%  tok/q 439 (1.06x BASE)  cap 194  validity unp<=10% ok tok<=1.5x ok
+S2D1   macro 62.61  unparsed 0.4%  tok/q 235 (0.57x BASE)  cap 22  validity unp<=10% ok tok<=1.5x ok
+S2D2   macro 62.56  unparsed 0.2%  tok/q 226 (0.54x BASE)  cap 8  validity unp<=10% ok tok<=1.5x ok
+THK1   macro 65.81  unparsed 2.5%  tok/q 454 (1.09x BASE)  cap 222  validity unp<=10% ok tok<=1.5x ok
+THK2   macro 65.81  unparsed 2.5%  tok/q 438 (1.05x BASE)  cap 176  validity unp<=10% ok tok<=1.5x ok
+THK: mean 65.81 over 2 seed(s), vs BASE +1.30
+OWN: mean 65.18 over 2 seed(s), vs BASE +0.68
+S2D: mean 62.59 over 2 seed(s), vs BASE -1.91
+P1 THK-BASE: +1.30 (bar +3.0) -> FAIL
+P2 THK-OWN: +0.63 (bar +1.5) -> FAIL
+P3 S2D-BASE: -1.91 (bar +3.0) -> FAIL
+paired THK vs OWN (pooled seeds): fixed 599 broken 563 sign p=0.3045
+paired THK vs BASE (pooled seeds): fixed 636 broken 560 sign p=0.0301
+paired OWN vs BASE (pooled seeds): fixed 581 broken 541 sign p=0.2443
+paired S2D vs BASE (pooled seeds): fixed 730 broken 814 sign p=0.0346
+
+per-task (BASE, THK mean, OWN mean, S2D mean):
+  boolean_expressions                 91.2  90.4  90.4  87.2
+  date_understanding                  74.4  76.8  76.8  72.0
+  disambiguation_qa                   41.6  44.4  41.2  52.4
+  geometric_shapes                    52.8  49.2  51.2  48.0
+  hyperbaton                          68.0  69.6  68.4  68.4
+  logical_deduction_five_objects      57.6  70.0  71.6  58.0
+  logical_deduction_seven_objects     38.4  34.8  36.4  56.8
+  logical_deduction_three_objects     93.6  93.2  93.2  84.4
+  movie_recommendation                41.6  33.2  35.6  40.4
+  multistep_arithmetic_two            92.8  88.0  84.0  73.6
+  navigate                            83.2  84.8  87.2  82.8
+  object_counting                     66.4  66.8  66.4  54.8
+  penguins_in_a_table                 89.0  90.4  90.4  78.1
+  reasoning_about_colored_objects     78.4  78.4  75.2  79.2
+  ruin_names                          48.0  46.0  51.2  38.0
+  salient_translation_error_detectio  44.8  46.4  44.8  45.6
+  snarks                              65.2  57.3  59.6  51.7
+  temporal_sequences                  36.8  45.6  46.0  30.4
+  tracking_shuffled_objects_five_obj  49.6  60.8  56.0  66.4
+  tracking_shuffled_objects_seven_ob  46.4  52.4  50.4  54.4
+  tracking_shuffled_objects_three_ob  64.0  73.6  65.6  67.2
+  web_of_lies                         95.2  95.6  92.4  87.2
+
+training data / logs:
+  examples_OWN1.json {"own_labelled": 964, "own_correct": 776, "thk_labelled": 920, "thk_correct": 825, "items": 1320, "base_sample_acc": 0.6479, "raw_pairs": {"own": 268, "thk": 395}, "examples": 268, "lab_precision": 0.6231, "chosen_tok": 389, "rejected_tok": 408, "tasks": {"disambiguation_qa": 20, "navigate": 6, "ruin_names": 19, "temporal_sequences": 3, "geometric_shapes": 27, "web_of_lies": 8, "logical_deduction_
+  examples_OWN2.json {"own_labelled": 964, "own_correct": 776, "thk_labelled": 920, "thk_correct": 825, "items": 1320, "base_sample_acc": 0.6479, "raw_pairs": {"own": 268, "thk": 395}, "examples": 268, "lab_precision": 0.6231, "chosen_tok": 389, "rejected_tok": 408, "tasks": {"disambiguation_qa": 20, "navigate": 6, "ruin_names": 19, "temporal_sequences": 3, "geometric_shapes": 27, "web_of_lies": 8, "logical_deduction_
+  examples_S2D1.json {"own_labelled": 964, "own_correct": 776, "thk_labelled": 920, "thk_correct": 825, "items": 1320, "base_sample_acc": 0.6479, "examples": 729, "lab_precision": 0.8711, "mean_chars": 729}
+  examples_S2D2.json {"own_labelled": 964, "own_correct": 776, "thk_labelled": 920, "thk_correct": 825, "items": 1320, "base_sample_acc": 0.6479, "examples": 729, "lab_precision": 0.8711, "mean_chars": 729}
+  examples_THK1.json {"own_labelled": 964, "own_correct": 776, "thk_labelled": 920, "thk_correct": 825, "items": 1320, "base_sample_acc": 0.6479, "raw_pairs": {"own": 268, "thk": 395}, "examples": 268, "lab_precision": 0.8321, "chosen_tok": 382, "rejected_tok": 389, "tasks": {"tracking_shuffled_ob": 69, "hyperbaton": 4, "disambiguation_qa": 16, "object_counting": 10, "geometric_shapes": 21, "multistep_arithmetic": 9, 
+  examples_THK2.json {"own_labelled": 964, "own_correct": 776, "thk_labelled": 920, "thk_correct": 825, "items": 1320, "base_sample_acc": 0.6479, "raw_pairs": {"own": 268, "thk": 395}, "examples": 268, "lab_precision": 0.8321, "chosen_tok": 382, "rejected_tok": 389, "tasks": {"tracking_shuffled_ob": 69, "hyperbaton": 4, "disambiguation_qa": 16, "object_counting": 10, "geometric_shapes": 21, "multistep_arithmetic": 9, 
+  train_log_OWN1.json {"arm": "OWN", "name": "OWN1", "train_seed": 11711, "examples": 268, "steps": 17, "secs": 320, "lr": 5e-05, "first40": [0.6822, 0.1312, 0.35, 0.2453], "last40": [0.6867, 0.1084, 0.5, 0.3534]}
+  train_log_OWN2.json {"arm": "OWN", "name": "OWN2", "train_seed": 11712, "examples": 268, "steps": 17, "secs": 316, "lr": 5e-05, "first40": [0.7024, 0.115, 0.225, -0.1724], "last40": [0.6752, 0.1478, 0.575, 0.6702]}
+  train_log_S2D1.json {"arm": "S2D", "name": "S2D1", "train_seed": 11711, "examples": 729, "steps": 46, "secs": 355, "lr": 0.0001, "first40": [0.8916, 0.8916, 0.0, 0.0], "last40": [0.3726, 0.3726, 0.0, 0.0]}
+  train_log_S2D2.json {"arm": "S2D", "name": "S2D2", "train_seed": 11712, "examples": 729, "steps": 46, "secs": 356, "lr": 0.0001, "first40": [0.836, 0.836, 0.0, 0.0], "last40": [0.3766, 0.3766, 0.0, 0.0]}
+  train_log_THK1.json {"arm": "THK", "name": "THK1", "train_seed": 11711, "examples": 268, "steps": 17, "secs": 317, "lr": 5e-05, "first40": [0.6954, 0.1035, 0.275, -0.0343], "last40": [0.6907, 0.1313, 0.5, 0.2833]}
+  train_log_THK2.json {"arm": "THK", "name": "THK2", "train_seed": 11712, "examples": 268, "steps": 17, "secs": 317, "lr": 5e-05, "first40": [0.7006, 0.1109, 0.25, -0.1295], "last40": [0.6606, 0.1134, 0.55, 0.9966]}

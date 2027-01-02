@@ -456,3 +456,12 @@ Lesson: small-scale PAL DPO on one task family transfers style, not skill; contr
   (lever is base-specific; only tracking-7 +36). Thinking mode at 1.7B (expl., 440 items) +9.4 at 4.4× tokens, 73.9 vs 4B 81.6.
 - Lesson: at ≤3B, base-model generations move BBH by more than any inference/training trick I measured; new experiments
   should start from the current best small base.
+
+### q3-think2fast (#118, conf.): think labels vs own-vote labels on Qwen3-1.7B BBH
+- Label-free DPO on non-think samples: THK (label = 2 agreeing thinking samples) +1.30, OWN (≥3/4 non-think vote) +0.68,
+  S2D (SFT on post-</think> text) −1.91 at 0.55× tokens; BASE 64.5. P1–P3 FAIL. Pair-item label precision .83 vs .62 gave
+  only +0.6 → fourth time label quality barely matters per pair (#105, #107, #113, #118).
+- Caveat: only 268 matched pairs / 17 steps (Qwen3 non-think samples mostly agree → few disagreeing pairs); margins ≤1,
+  the policy barely moved. Untested: the same comparison at ~1000+ pairs.
+- S2D moves the model a lot and systematically (per-task seed ρ .84): tracking/deduction +8–18, arithmetic/counting/penguins
+  −11 to −19. Thinking (expl.) beats non-think maj@4 by ~+6 at equal tokens; agreement gating and truncation save nothing.

@@ -25,7 +25,7 @@ A small open model (≤3B, runs on a laptop CPU) that reasons reliably by combin
 - External levers for BBH gap tasks: ORM +2.9, teacher labels in DPO +1.3 (#110, #113) → label source isn't the lever.
   **New base (#116, conf.):** Qwen3-1.7B CoT greedy 64.1 > Qwen2.5-3B 59.8 untrained; Qwen3-4B 80.8; PAL lever gone on Qwen3;
   thinking +9.4 at 4.4× tok (expl.). U-OPSD-style KL self-distillation null on MATH (+0.45; DPO same pairs +2.7).
-  Next: label-free think→non-think distillation on Qwen3-1.7B; M5' = Qwen3-4B − 2 (needs ~+15).
+  Think labels in DPO on Qwen3-1.7B +1.3 (own +0.7, S2D −1.9; #118, conf., only 268 pairs). M5' = Qwen3-4B − 2 (needs ~+15).
 - M6: NOT MET, ≤+2 (GSM8K saturates at own vote; BBH counting seed noise).
 - M4: ~85 results in 106 sessions, ~$1–2/session; all heavy compute on lab/Kaggle/Modal.
 
