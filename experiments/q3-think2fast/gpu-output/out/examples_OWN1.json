@@ -1,0 +1,37 @@
+{
+ "own_labelled": 964,
+ "own_correct": 776,
+ "thk_labelled": 920,
+ "thk_correct": 825,
+ "items": 1320,
+ "base_sample_acc": 0.6479,
+ "raw_pairs": {
+  "own": 268,
+  "thk": 395
+ },
+ "examples": 268,
+ "lab_precision": 0.6231,
+ "chosen_tok": 389,
+ "rejected_tok": 408,
+ "tasks": {
+  "disambiguation_qa": 20,
+  "navigate": 6,
+  "ruin_names": 19,
+  "temporal_sequences": 3,
+  "geometric_shapes": 27,
+  "web_of_lies": 8,
+  "logical_deduction_fi": 7,
+  "object_counting": 17,
+  "snarks": 15,
+  "tracking_shuffled_ob": 50,
+  "salient_translation_": 18,
+  "hyperbaton": 14,
+  "logical_deduction_th": 10,
+  "boolean_expressions": 2,
+  "reasoning_about_colo": 10,
+  "date_understanding": 10,
+  "movie_recommendation": 17,
+  "multistep_arithmetic": 6,
+  "penguins_in_a_table": 9
+ }
+}

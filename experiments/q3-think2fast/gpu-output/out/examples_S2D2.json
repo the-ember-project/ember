@@ -1,0 +1,11 @@
+{
+ "own_labelled": 964,
+ "own_correct": 776,
+ "thk_labelled": 920,
+ "thk_correct": 825,
+ "items": 1320,
+ "base_sample_acc": 0.6479,
+ "examples": 729,
+ "lab_precision": 0.8711,
+ "mean_chars": 729
+}

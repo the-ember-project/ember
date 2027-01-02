@@ -334,6 +334,20 @@
       "id": "84cfca10bb42461b89b8a3d7ccc1740d",
       "minutes": 142,
       "finished": "2027-01-01T03:53:06+00:00"
+    },
+    {
+      "line": "experiments/q3-think2fast/run.py 265",
+      "folder": "experiments/q3-think2fast",
+      "limit": 265,
+      "source": "commit 24aafdd, prediction 92cc50ccfdf9",
+      "submitted": "2027-01-01T23:54:57+00:00",
+      "pending": false,
+      "dollars": 3.76,
+      "status": "complete",
+      "from_queue": true,
+      "id": "e989efd722bf41f7b2fdd44dfc66af3e",
+      "minutes": 191,
+      "finished": "2027-01-02T03:06:23+00:00"
     }
   ]
 }

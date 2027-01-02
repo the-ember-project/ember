@@ -25,3 +25,4 @@
 - 2026-12-31 21:20 UTC `experiments/bbh-q3base/job.py 140` (Modal): waiting, at its time limit it could cost $2.95 and $0.91 of this month's $28 is left
 - 2027-01-01 01:31 UTC `experiments/bbh-q3base/job.py 140` on Modal (L4): complete after about 70 min, about $1.38 ($1.38 of $28 this month; commit bfccaa9, prediction b05413f836b5). Output: `experiments/bbh-q3base/gpu-output/`
 - 2027-01-01 03:53 UTC `experiments/math-uopsd/run.py 220` on Modal (L4): complete after about 142 min, about $2.79 ($4.17 of $28 this month; commit bfccaa9, prediction e7f9d5810653). Output: `experiments/math-uopsd/gpu-output/`
+- 2027-01-02 03:06 UTC `experiments/q3-think2fast/run.py 265` on Modal (L4): complete after about 191 min, about $3.76 ($7.93 of $28 this month; commit 24aafdd, prediction 92cc50ccfdf9). Output: `experiments/q3-think2fast/gpu-output/`
